@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing · Hellou</title>
+<meta name="description" content="Briefing de projeto da Hellou: umas perguntas rápidas para começarmos a sua marca.">
+<meta name="robots" content="noindex">
+<!-- ===== Monitoramento Hellou (mesmo do site) ===== -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2E3GCW7FXT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2E3GCW7FXT');</script>
+<script>(function(id){if(!id)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);})("zl5tcz0uqs");</script>
+<!-- ===== /Monitoramento ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Mooli&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Briefing Hellou: mesma linguagem do site (index.html): papel e creme, lavanda, lima, vinho, laranja;
+   Palmore (display), Mabry Pro (texto), Anonymous Pro (rótulos); botões retos em caixa alta; molduras inclinadas. */
+@font-face{font-family:Palmore;src:local("Palmore"),local("Palmore Regular");font-display:swap}
+@font-face{font-family:"Mabry Pro";src:local("Mabry Pro"),local("MabryPro-Regular");font-display:swap}
+@font-face{font-family:"Mabry Pro";font-weight:500;src:local("Mabry Pro Medium"),local("MabryPro-Medium");font-display:swap}
+:root{color-scheme:light;
+--lime:#E3E76F;--lime2:#E2F17C;--lav:#E9DCF5;--vin:#65100A;--brown:#702E25;--orange:#FF4A14;--cream:#FDFBF4;--pap:#F9FAF5;--pink:#F49AC1;--ink:#1E1E1E;
+--disp:Palmore,"Gloock",Georgia,serif;--sans:"Mabry Pro","Mooli",system-ui,sans-serif;--mono:"Anonymous Pro",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--pap);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;display:flex;flex-direction:column}
+a{color:inherit}h1,h2,h3,p{margin:0}
+.label{font:700 13px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.14em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.14em;text-decoration:none;background:var(--vin);color:var(--pap);border:0;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background-color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(30,30,30,.18)}.btn:active{transform:none;box-shadow:none}
+.btn.or{background:var(--orange);color:#fff}
+.btn.gh{background:transparent;color:var(--vin);box-shadow:inset 0 0 0 1.5px var(--vin)}
+.btn.tx{background:none;color:var(--vin);padding-inline:12px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.top{background:var(--lime);color:var(--vin);text-align:center;padding:8px 16px;font-size:12px}
+.nav{background:var(--pap);border-bottom:1px solid rgba(101,16,10,.15)}
+.nav .wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{font-family:var(--disp);font-size:30px;color:var(--vin);text-decoration:none;letter-spacing:.02em}
+#saved{margin-left:auto;color:var(--brown);font-size:11px;text-align:right}
+main{flex:1;display:flex;flex-direction:column}
+/* progresso: um segmento por capítulo */
+.prog{display:flex;gap:6px;max-width:1160px;width:100%;margin:0 auto;padding:18px max(5vw,16px) 0}
+.prog div{flex:1;display:flex;flex-direction:column;gap:6px}
+.prog i{height:6px;background:rgba(101,16,10,.12);position:relative;overflow:hidden}
+.prog i b{position:absolute;inset:0 auto 0 0;background:var(--orange);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.prog span{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brown);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog div.on span{color:var(--orange)}
+@media(max-width:700px){.prog span{display:none}.prog div.on span{display:block;position:absolute;left:max(5vw,16px);top:30px}.prog{position:relative;padding-bottom:22px}}
+/* palco */
+.stage{flex:1;max-width:1160px;width:100%;margin:0 auto;padding:40px max(5vw,16px) 140px}
+.q{max-width:760px;animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.q.wide{max-width:1040px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.q .label{color:var(--orange)}
+.q h1{font:clamp(32px,4.2vw,52px)/1.08 var(--disp);color:var(--vin);margin:12px 0 0}
+.q .sub{margin-top:12px;color:var(--brown);font-size:16px;max-width:60ch}
+.q .ex{margin-top:10px;color:#6b5a55;font-size:14px;font-style:italic}
+.field{margin-top:30px}
+textarea,input[type=text],input[type=email],input[type=url],input[type=date]{font:20px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--brown);padding:10px 2px;width:100%;border-radius:0;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:120px;resize:vertical}
+input:not([type=range]):focus,textarea:focus{outline:none;border-bottom-color:var(--orange);box-shadow:0 1.5px 0 var(--orange)}
+.flab{display:block;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--brown);margin:22px 0 2px}
+.mic{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:var(--lav);color:var(--vin);border:0;padding:10px 16px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;min-height:44px}
+.mic.on{background:var(--orange);color:#fff}.mic.on::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1.5px solid var(--vin);background:transparent;color:var(--vin);padding:10px 18px;font:16px var(--sans);cursor:pointer;min-height:48px;transition:background-color .2s,transform .2s;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{background:rgba(233,220,245,.6)}
+.chip[aria-pressed=true]{background:var(--vin);color:var(--pap)}
+.chip .st{font-size:18px;line-height:1;opacity:.35}
+.chip .st.on{opacity:1;color:var(--lime)}
+.chip[aria-pressed=false] .st{display:none}
+/* sliders */
+.sl{margin-top:30px;display:grid;gap:26px}
+.sl .row{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:16px;align-items:center}
+.sl .row span{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--vin)}
+.sl .row span:last-child{text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:repeating-linear-gradient(90deg,var(--vin) 0 2px,transparent 2px 25%),rgba(101,16,10,.25);background-size:100% 100%}
+input[type=range]::-moz-range-track{height:4px;background:rgba(101,16,10,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--orange);border:3px solid var(--pap);box-shadow:0 0 0 1.5px var(--vin);margin-top:-12px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--orange);border:3px solid var(--pap);box-shadow:0 0 0 1.5px var(--vin)}
+@media(max-width:600px){.sl .row{grid-template-columns:1fr 1fr}.sl .row input{grid-column:1/-1;grid-row:2}}
+/* isto ou aquilo */
+.pairs{margin-top:28px;max-width:880px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center}
+.opt{background:#fff;padding:12px;box-shadow:0 6px 18px rgba(30,30,30,.16);border:0;cursor:pointer;text-align:center;font:inherit;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s,outline-color .2s;outline:3px solid transparent;outline-offset:4px}
+.opt:nth-child(1){transform:rotate(-2deg)}.opt:nth-child(3){transform:rotate(2deg)}
+.opt:hover{transform:rotate(0) scale(1.02)}
+.opt.sel{outline-color:var(--orange);transform:rotate(0) scale(1.03)}
+.opt .art{aspect-ratio:4/3;background:var(--cream);display:grid;place-items:center;overflow:hidden;position:relative}
+.opt .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opt .cap{display:block;margin-top:10px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--vin)}
+.or-mid{display:flex;flex-direction:column;align-items:center;gap:10px}
+.or-mid em{font:italic 28px var(--disp);color:var(--orange)}
+.or-mid button{background:none;border:0;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--brown);cursor:pointer;padding:8px;min-height:44px;text-decoration:underline}
+.or-mid button.sel{color:var(--orange)}
+.pcount{margin-top:22px;display:flex;gap:6px;justify-content:center}
+.pcount i{width:28px;height:4px;background:rgba(101,16,10,.15)}.pcount i.d{background:var(--vin)}.pcount i.c{background:var(--orange)}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.or-mid{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:center}.opt .cap{font-size:10px}}
+/* artes de fallback do isto ou aquilo */
+.a-type{font-size:clamp(56px,9vw,96px);color:var(--vin);line-height:1}
+.sw{display:flex;gap:6px}.sw i{width:34px;height:70px}
+/* paleta */
+.pal{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.col{border:0;background:#fff;padding:8px 8px 10px;box-shadow:0 4px 12px rgba(30,30,30,.12);cursor:pointer;text-align:left;font:inherit;position:relative}
+.col i{display:block;height:64px;border:1px solid rgba(30,30,30,.08)}
+.col span{display:block;margin-top:8px;font-size:14px}
+.col small{display:block;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--brown);min-height:14px}
+.col.use{outline:3px solid var(--vin)}.col.use small{color:var(--vin)}
+.col.avoid i{opacity:.35;background-image:linear-gradient(135deg,transparent 47%,var(--orange) 47% 53%,transparent 53%)!important}.col.avoid small{color:var(--orange)}
+/* links */
+.links{margin-top:24px;display:grid;gap:14px}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.lk .tg{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){.lk{grid-template-columns:minmax(0,1fr)}}
+.lk .tg button{border:1.5px solid var(--vin);background:none;color:var(--vin);font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:8px 10px;min-height:44px;cursor:pointer}
+.lk .tg button[aria-pressed=true]{background:var(--vin);color:var(--pap)}
+.lk input.note{grid-column:1/-1;font-size:16px}
+/* upload */
+.drop{margin-top:28px;border:1.5px dashed var(--brown);background:var(--cream);padding:32px;text-align:center;cursor:pointer;display:block}
+.drop.over{background:var(--lav)}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.thumbs figure{margin:0;background:#fff;padding:6px;box-shadow:0 4px 12px rgba(30,30,30,.14);position:relative;width:110px}
+.thumbs img{display:block;width:100%;height:90px;object-fit:cover}
+.thumbs button{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:0;background:var(--vin);color:#fff;cursor:pointer}
+/* datas */
+.dt{display:grid;grid-template-columns:200px minmax(0,1fr) 44px;gap:12px;align-items:end;margin-top:16px}
+.dt button{height:44px;border:0;background:none;color:var(--vin);font-size:22px;cursor:pointer}
+@media(max-width:600px){.dt{grid-template-columns:minmax(0,1fr) 44px}.dt input[type=text]{grid-column:1/-1}}
+/* confirmar */
+.conf{margin-top:12px}
+/* barra inferior */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--pap);border-top:1px solid rgba(101,16,10,.15);z-index:10}
+.bar .wrap{max-width:1160px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:10px}
+.bar .hint{color:var(--brown);font-size:11px}
+.bar .sp{flex:1}
+@media(max-width:600px){.bar .hint{display:none}.btn{padding-inline:18px}}
+/* telas de abertura e fechamento */
+.hero{background:var(--lav);flex:1;display:flex;align-items:center}
+.hero .wrap{max-width:1160px;margin:0 auto;padding:64px max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:center;width:100%}
+.hero h1{font:clamp(48px,7vw,96px)/1 var(--disp);color:var(--vin)}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p.body{margin-top:22px;font-size:18px;max-width:52ch}
+.hero .btn{margin-top:30px}
+.chapters{background:var(--pap);padding:28px 30px;box-shadow:0 6px 18px rgba(30,30,30,.14);transform:rotate(2deg);position:relative}
+.chapters ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:c}
+.chapters li{counter-increment:c;display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(101,16,10,.2);font-size:17px}
+.chapters li::before{content:counter(c,decimal-leading-zero);font:700 13px var(--mono);color:var(--orange);padding-top:4px}
+.chapters .label{color:var(--vin)}
+.tag{position:absolute;right:-34px;top:-40px;width:92px;height:92px}
+.tag .ring{transform-origin:100px 100px;animation:spin 22s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:40px}.tag{right:-8px}}
+.checker{height:48px;background:repeating-conic-gradient(var(--orange) 0 25%,var(--lav) 0 50%) 0 0/48px 48px;opacity:.85;animation:slide 16s linear infinite}
+@keyframes slide{to{background-position:96px 0}}
+.stripes{height:34px;background:repeating-linear-gradient(90deg,var(--pink) 0 26px,var(--brown) 26px 52px);animation:slide2 14s linear infinite}
+@keyframes slide2{to{background-position:-104px 0}}
+/* revisão */
+.rev{margin-top:28px;display:grid;gap:22px}
+.rev section{background:#fff;padding:22px 24px;box-shadow:0 4px 14px rgba(30,30,30,.1)}
+.rev h2{font:24px var(--disp);color:var(--vin);display:flex;justify-content:space-between;gap:12px}
+.rev dl{margin:12px 0 0;display:grid;gap:10px}
+.rev dt{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--brown)}
+.rev dd{margin:2px 0 0;overflow-wrap:anywhere}
+.rev dd.empty{color:#9a8a85;font-style:italic}
+.rev .ed{background:none;border:0;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--orange);cursor:pointer;min-height:36px}
+.done{background:var(--lime2);flex:1;display:flex;align-items:center;text-align:center}
+.done .wrap{max-width:760px;margin:0 auto;padding:80px max(5vw,16px)}
+.done h1{font:clamp(56px,9vw,120px)/1 var(--disp);color:var(--vin)}
+.done p{margin-top:20px;font-size:18px;color:var(--vin)}
+.done ol{text-align:left;margin:32px auto 0;max-width:480px;padding-left:22px;color:var(--vin)}
+.done ol li{padding:6px 0;border-bottom:1px solid rgba(101,16,10,.25)}
+.err{color:var(--orange);margin-top:14px;min-height:20px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="top label" id="topline">Briefing de marca · uns 12 minutos · salva sozinho</p>
+<header class="nav"><div class="wrap"><a class="logo" href="/" aria-label="Hellou, site">HELLOU</a><span id="saved" class="label" aria-live="polite"></span></div></header>
+<main id="app"></main>
+<div class="bar" id="bar" hidden><div class="wrap"><button class="btn tx" id="back" type="button">← Voltar</button><span class="sp"></span><span class="hint label" id="hint">Enter para continuar</span><button class="btn tx" id="skip" type="button" hidden>Pular</button><button class="btn" id="next" type="button">Continuar →</button></div></div>
+
+<script>
+{
+/* ================= CONFIGURAÇÃO =================
+   ENDPOINT: URL do aplicativo web do Google Apps Script (arquivo briefing/apps-script.gs).
+   Vazio = modo demonstração: as respostas ficam só neste navegador. */
+const ENDPOINT='';
+const WHATS='5531995448017';
+/* Imagens do "isto ou aquilo": coloque os arquivos em /briefing/pares/ com estes nomes.
+   Enquanto um arquivo não existir, aparece a ilustração de reserva. */
+const PARES=[
+ {k:'letra',a:['Letra serifada','01-a.jpg','<span class="a-type" style="font-family:Gloock,serif">Aa</span>'],b:['Letra sem serifa','01-b.jpg','<span class="a-type" style="font-family:Mooli,sans-serif">Aa</span>']},
+ {k:'cor',a:['Neutra','02-a.jpg','<span class="sw"><i style="background:#1E1E1E"></i><i style="background:#9b958c"></i><i style="background:#e9e4da"></i></span>'],b:['Colorida','02-b.jpg','<span class="sw"><i style="background:#FF4A14"></i><i style="background:#E3E76F"></i><i style="background:#F49AC1"></i></span>']},
+ {k:'forma',a:['Orgânica','03-a.jpg','<svg width="120" height="90" viewBox="0 0 120 90"><path d="M20 50C10 20 50 5 70 18s45 10 35 40-55 35-70 20S26 66 20 50z" fill="#65100A"/></svg>'],b:['Geométrica','03-b.jpg','<svg width="120" height="90" viewBox="0 0 120 90"><rect x="12" y="20" width="44" height="44" fill="#65100A"/><circle cx="84" cy="42" r="24" fill="#FF4A14"/></svg>']},
+ {k:'detalhe',a:['Minimalista','04-a.jpg','<svg width="120" height="90" viewBox="0 0 120 90"><circle cx="60" cy="45" r="8" fill="#65100A"/></svg>'],b:['Cheia de detalhes','04-b.jpg','<svg width="120" height="90" viewBox="0 0 120 90" fill="none" stroke="#65100A" stroke-width="2"><circle cx="60" cy="45" r="36"/><circle cx="60" cy="45" r="26"/><path d="M24 45h72M60 9v72M35 20l50 50M85 20 35 70"/><circle cx="60" cy="45" r="8" fill="#FF4A14"/></svg>']},
+ {k:'tempo',a:['Clássica','05-a.jpg','<span class="a-type" style="font-family:Gloock,serif;font-size:44px;letter-spacing:.12em">EST. 1987</span>'],b:['Atual','05-b.jpg','<span class="a-type" style="font-family:Mooli,sans-serif;font-size:44px;letter-spacing:-.03em">now/</span>']},
+ {k:'tom',a:['Séria','06-a.jpg','<svg width="120" height="90" viewBox="0 0 120 90"><circle cx="60" cy="45" r="30" fill="none" stroke="#65100A" stroke-width="3"/><circle cx="50" cy="38" r="3" fill="#65100A"/><circle cx="70" cy="38" r="3" fill="#65100A"/><path d="M48 56h24" stroke="#65100A" stroke-width="3"/></svg>'],b:['Bem-humorada','06-b.jpg','<svg width="120" height="90" viewBox="0 0 120 90"><circle cx="60" cy="45" r="30" fill="#F6E7C8" stroke="#1E1E1E" stroke-width="3"/><ellipse cx="50" cy="38" rx="3" ry="5" fill="#1E1E1E"/><ellipse cx="70" cy="38" rx="3" ry="5" fill="#1E1E1E"/><path d="M45 52q15 14 30 0" fill="none" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/></svg>']},
+ {k:'assinatura',a:['Símbolo + nome','07-a.jpg','<svg width="160" height="90" viewBox="0 0 160 90"><circle cx="34" cy="45" r="20" fill="#FF4A14"/><text x="64" y="54" font-family="Gloock,serif" font-size="26" fill="#65100A">marca</text></svg>'],b:['Só o nome','07-b.jpg','<span class="a-type" style="font-family:Gloock,serif;font-size:52px">marca</span>']},
+ {k:'superficie',a:['Com textura','08-a.jpg','<span style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#65100A 0 3px,#d9b9a8 3px 9px)"></span>'],b:['Lisa e chapada','08-b.jpg','<span style="position:absolute;inset:0;background:#FF4A14"></span>']}
+];
+const CORES=[['Preto','#1E1E1E'],['Branco','#FFFFFF'],['Off-white','#F4EFE4'],['Cinza','#9B9B98'],['Bege','#D9C6A5'],['Marrom','#6B4228'],['Vinho','#65100A'],['Vermelho','#D62828'],['Laranja','#FF6A1F'],['Amarelo','#F5C928'],['Verde','#2E8B57'],['Verde-oliva','#6B6B2A'],['Azul','#2F6FD6'],['Azul-marinho','#1C2B4A'],['Lilás','#B79CDB'],['Rosa','#F49AC1'],['Dourado','#C9A14A'],['Prateado','#C4C7CC']];
+
+const CH={boas:'Boas-vindas',neg:'O negócio',agora:'Por que agora',pes:'Pessoas',per:'Personalidade',mer:'Mercado e visual',site:'Site',pres:'Presença mensal',uso:'Uso e prazos'};
+const Q=[
+ {ch:'boas',id:'confirma',t:'Confere se está tudo certo por aqui?',type:'confirm',fields:[['marca','Nome da marca',1],['nome','Seu nome',1],['email','Seu e-mail',0,'email'],['aprovador','Quem aprova o projeto (nome e função)',0]]},
+ {ch:'neg',id:'historia',t:'Tem alguma história por trás do nome?',type:'text',opt:1,mic:1,ex:'Ex.: “Era o apelido da minha avó, que fazia os doces que a gente vende até hoje.”'},
+ {ch:'neg',id:'oferta',t:'O que vocês fazem, numa frase?',type:'text',short:1,ex:'Ex.: “Vendemos produtos Apple com atendimento consultivo e suporte depois da compra.”'},
+ {ch:'neg',id:'tempo',t:'Há quanto tempo a marca existe?',type:'chips',max:1,opts:['Ainda vai nascer','Menos de 1 ano','1 a 3 anos','4 a 7 anos','Mais de 7 anos']},
+ {ch:'neg',id:'momento',t:'Em que momento a marca está?',type:'chips',max:1,opts:['Lançando agora','Crescendo e precisa acompanhar','Mudando de posicionamento','Renovando uma marca antiga','Expandindo para novos produtos ou lugares']},
+ {ch:'agora',id:'porque',t:'O que fez você buscar isso agora?',type:'text',mic:1,ex:'Ex.: “Um cliente comentou que a marca parecia simples demais para o que a gente vende.”'},
+ {ch:'agora',id:'objetivos',t:'O que você quer conquistar com a nova marca?',sub:'Escolha até 3.',type:'chips',max:3,opts:['Atrair clientes mais qualificados','Aumentar o valor percebido','Fortalecer o posicionamento','Modernizar a aparência','Organizar a comunicação','Preparar a marca para crescer','Lançar algo novo']},
+ {ch:'agora',id:'incomoda',t:'O que mais incomoda na marca hoje?',sub:'Marque quantas quiser.',type:'chips',max:0,other:1,opts:['Parece amadora','Não mostra o nível do negócio','Não tem padrão','Parece com a dos concorrentes','Não conversa com o público certo','Ainda não temos marca']},
+ {ch:'pes',id:'publico',t:'Quem compra de vocês?',type:'text',mic:1,ex:'Ex.: “Mulheres de 30 a 45 anos, que trabalham fora e procuram presentes com significado.”'},
+ {ch:'pes',id:'valores',t:'O que essas pessoas mais valorizam?',sub:'Escolha até 3.',type:'chips',max:3,other:1,opts:['Qualidade','Preço justo','Atendimento','Exclusividade','Confiança','Rapidez','Experiência','Status','Praticidade','Sustentabilidade']},
+ {ch:'pes',id:'escolha',t:'Por que escolhem vocês e não outra marca?',type:'text',mic:1,ex:'Ex.: “A gente explica cada produto com calma e continua ajudando depois da venda.”'},
+ {ch:'pes',id:'evitar',t:'Tem alguém que você prefere não atrair?',type:'text',opt:1,ex:'Ex.: “Quem só quer o menor preço e faz leilão de loja em loja.”'},
+ {ch:'per',id:'personalidade',t:'Onde a sua marca fica entre…',sub:'Arraste cada marcador. O meio também vale.',type:'sliders',pairs:[['Clássica','Atual'],['Séria','Bem-humorada'],['Acessível','Premium'],['Discreta','Ousada'],['Racional','Afetiva']]},
+ {ch:'per',id:'frase',t:'Que frase você adoraria ouvir de um cliente?',type:'text',mic:1,ex:'Ex.: “Comprar com vocês parece abrir um presente.”'},
+ {ch:'mer',id:'radar',t:'Que marcas estão no seu radar?',sub:'Concorrentes e marcas que você admira, de qualquer segmento. Cole o link, marque o que ela é para você e, se quiser, conte o que chama a atenção.',type:'links',max:6,tags:['Concorrente','Inspiração','Quero distância'],note:1,opt:1},
+ {ch:'mer',id:'diferente',t:'E o que a sua marca precisa fazer diferente dos concorrentes?',type:'text',mic:1,ex:'Ex.: “Parecer uma loja de luxo, não mais uma revenda.”'},
+ {ch:'mer',id:'estilo',t:'Isto ou aquilo?',sub:'Toque na opção que tem mais a ver com a sua marca. Na dúvida, “tanto faz”.',type:'pairs',wide:1},
+ {ch:'mer',id:'cores',t:'Que cores combinam com a marca?',sub:'Um toque: usar. Dois toques: evitar. Três: tanto faz.',type:'palette',opt:1,wide:1},
+ {ch:'mer',id:'cliches',t:'Algum clichê do seu segmento para fugir?',sub:'Marque quantos quiser.',type:'chips',max:0,other:1,opt:1,opts:['Ícone óbvio do segmento','Letra cursiva genérica','Folhinhas e ramos','Coroas e brasões','Dourado em tudo','Mascote fofo','Nome em inglês']},
+ {ch:'mer',id:'refs',t:'Quer mandar referências visuais?',sub:'Imagens, prints ou links do Pinterest. Opcional, mas ajuda muito.',type:'upload',opt:1},
+ {ch:'site',mod:'site',id:'paginas',t:'Que páginas o site precisa ter?',type:'chips',max:0,other:1,opts:['Início','Sobre','Serviços','Portfólio','Blog','Contato','Loja','Agendamento','Perguntas frequentes']},
+ {ch:'site',mod:'site',id:'conteudo',t:'Os textos e as fotos já existem?',type:'chips',max:1,opts:['Tenho tudo pronto','Tenho uma parte','Preciso de ajuda com isso']},
+ {ch:'site',mod:'site',id:'dominio',t:'E o endereço do site?',type:'chips',max:1,other:1,opts:['Já tenho um domínio','Preciso comprar','Não sei o que é isso']},
+ {ch:'site',mod:'site',id:'integracoes',t:'O site precisa se conectar com…',sub:'Marque quantos quiser.',type:'chips',max:0,other:1,opt:1,opts:['WhatsApp','Instagram','Agenda online','Formulário','Pagamento','Google Meu Negócio']},
+ {ch:'pres',mod:'pres',id:'redes',t:'Em quais redes a marca já está?',type:'chips',max:0,other:1,opts:['Instagram','TikTok','Facebook','LinkedIn','YouTube','Pinterest','Google Meu Negócio']},
+ {ch:'pres',mod:'pres',id:'frequencia',t:'Quantas vezes por semana você quer aparecer?',type:'chips',max:1,opts:['1 a 2','3 a 4','Todo dia','Ainda não sei']},
+ {ch:'pres',mod:'pres',id:'assuntos',t:'Sobre o que a marca gosta de falar?',type:'text',mic:1,ex:'Ex.: “Bastidores da produção, dicas de uso e histórias de clientes.”'},
+ {ch:'uso',id:'onde',t:'Onde a marca vai aparecer?',sub:'Toque para marcar. Toque de novo para pôr uma estrela no que vem primeiro.',type:'places',opts:['Instagram','WhatsApp','Site','Anúncios','Cartão de visita','Embalagem','Sacola','Etiqueta','Uniforme','Fachada ou letreiro','Loja ou escritório','Brindes','Papelaria','Apresentações']},
+ {ch:'uso',id:'datas',t:'Tem alguma data importante?',sub:'Lançamento, inauguração, evento. Opcional.',type:'dates',opt:1},
+ {ch:'uso',id:'mascote',t:'A marca tem ou pretende ter um mascote?',type:'chips',max:1,opts:['Sim','Não','Talvez']},
+ {ch:'uso',id:'mais',t:'Ficou faltando alguma coisa?',type:'text',opt:1,mic:1,ex:'Qualquer coisa que ajude: uma ideia, um medo, um sonho para a marca.'}
+];
+
+/* ================= estado ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pre={};try{const d=new URLSearchParams(location.search).get('d');if(d)pre=JSON.parse(decodeURIComponent(escape(atob(d.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){pre={}}
+const BID=pre.id||new URLSearchParams(location.search).get('id')||'';
+const SERVS=pre.s||[];const MODS={site:SERVS.some(s=>/site|lp/.test(s)),pres:SERVS.some(s=>/sm|pres/.test(s))};
+const LIST=Q.filter(q=>!q.mod||MODS[q.mod]);
+const CHS=[...new Set(LIST.map(q=>q.ch))];
+const KEY='hellou-briefing-'+(BID||'avulso');
+let S={i:-1,a:{},pi:0,started:null};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.a)S={...S,...j}}catch(e){}
+if(!S.a.confirma)S.a.confirma={marca:pre.m||'',nome:pre.n||'',email:pre.e||'',aprovador:pre.a||''};
+let files=[];
+const track=(n,p)=>{try{gtag('event',n,p)}catch(e){}try{clarity('event',n)}catch(e){}};
+
+let svT;function save(remote){try{localStorage.setItem(KEY,JSON.stringify({i:S.i,a:S.a,pi:S.pi,started:S.started}))}catch(e){}
+ $('#saved').textContent='Salvo ✓';clearTimeout(svT);svT=setTimeout(()=>$('#saved').textContent='',2400);
+ if(remote&&ENDPOINT&&BID)post({tipo:'rascunho',id:BID,respostas:S.a,etapa:LIST[S.i]?.id||''}).catch(()=>{})}
+const post=d=>fetch(ENDPOINT,{method:'POST',body:JSON.stringify(d),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'}).then(r=>r.json());
+
+/* ================= telas ================= */
+const app=$('#app');
+function progress(){const cur=LIST[S.i]?.ch;const ci=CHS.indexOf(cur);
+ return `<nav class="prog" aria-label="Progresso">${CHS.map((c,k)=>{const qs=LIST.filter(q=>q.ch===c);const done=k<ci?1:k>ci?0:(qs.findIndex(q=>q===LIST[S.i])+1)/qs.length;return `<div class="${k===ci?'on':''}"><i><b style="width:${Math.round(done*100)}%"></b></i><span>${String(k+1).padStart(2,'0')} ${esc(CH[c])}</span></div>`}).join('')}</nav>`}
+function welcome(){$('#bar').hidden=true;const nome=(S.a.confirma.nome||'').split(' ')[0];const resume=S.i>0;
+ app.innerHTML=`<section class="hero"><div class="wrap"><div><p class="label" style="color:var(--vin)">Briefing de marca${S.a.confirma.marca?' · '+esc(S.a.confirma.marca):''}</p>
+ <h1 style="margin-top:14px">Hellou${nome?', '+esc(nome):''}! <em>Bora</em> começar?</h1>
+ <p class="body">${resume?'Você parou na pergunta '+(S.i+1)+' de '+LIST.length+'. Tudo o que respondeu está salvo.':'São '+LIST.length+' perguntas curtas, uma por vez, quase todas de tocar e escolher. Leva uns 12 minutos, e você pode pausar quando quiser: fica tudo salvo neste aparelho.'}</p>
+ <button class="btn or" id="go" type="button">${resume?'Continuar de onde parei':'Começar'} →</button></div>
+ <div class="chapters"><svg class="tag" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#E3E76F"/><defs><path id="sr" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><g class="ring"><text fill="#FF4A14" font-family="Anonymous Pro, monospace" font-weight="700" font-size="17" letter-spacing="2"><textPath href="#sr" textLength="430" lengthAdjust="spacing">CREATIVE DESIGN STUDIO · CREATIVE DESIGN STUDIO ·</textPath></text></g><g fill="#FF4A14" transform="translate(100 100)">${[0,45,90,135,180,225,270,315].map(r=>`<ellipse cx="0" cy="-20" rx="10" ry="17" transform="rotate(${r})"/>`).join('')}<circle r="7" fill="#E3E76F"/></g></svg>
+ <p class="label">O caminho</p><ol>${CHS.map(c=>`<li>${esc(CH[c])}</li>`).join('')}</ol></div></div></section><div class="checker" aria-hidden="true"></div>`;
+ $('#go').onclick=()=>{if(!S.started){S.started=new Date().toISOString();track('briefing_inicio')}go(resume?S.i:0)}}
+
+function go(i){S.i=Math.max(0,Math.min(i,LIST.length));save(true);if(S.i>=LIST.length)return review();render();scrollTo(0,0)}
+function render(){const q=LIST[S.i];const n=S.i+1;$('#bar').hidden=false;
+ app.innerHTML=progress()+`<div class="stage"><div class="q ${q.wide?'wide':''}" id="q"><p class="label">${String(n).padStart(2,'0')} / ${LIST.length} · ${esc(CH[q.ch])}${q.opt?' · opcional':''}</p><h1 id="qt">${esc(q.t)}</h1>${q.sub?`<p class="sub">${esc(q.sub)}</p>`:''}${q.ex?`<p class="ex">${esc(q.ex)}</p>`:''}<div id="f"></div><p class="err" id="err" role="alert"></p></div></div>`;
+ $('#back').onclick=()=>S.i===0?welcome():go(S.i-1);W[q.type](q,$('#f'));$('#skip').hidden=!q.opt;$('#skip').onclick=()=>go(S.i+1);
+ $('#next').textContent=S.i===LIST.length-1?'Revisar respostas →':'Continuar →';$('#hint').textContent=q.type==='text'&&!q.short?'Ctrl + Enter para continuar':'Enter para continuar';
+ track('briefing_pergunta',{pergunta:q.id,n});const first=$('#f input,#f textarea');if(first&&matchMedia('(hover:hover)').matches)first.focus();
+ $('#next').onclick=next}
+function valid(q){const v=S.a[q.id];if(q.opt)return true;
+ if(q.type==='confirm')return q.fields.every(f=>!f[2]||(v?.[f[0]]||'').trim());
+ if(q.type==='text')return (v||'').trim().length>1;
+ if(q.type==='chips'||q.type==='places')return (v?.sel||[]).length>0||(v?.outro||'').trim();
+ if(q.type==='pairs')return Object.keys(v||{}).length>=PARES.length;
+ return true}
+function next(){const q=LIST[S.i];if(!valid(q)){$('#err').textContent=q.type==='pairs'?'Falta escolher em alguns pares (pode ser “tanto faz”).':'Responde essa rapidinho? Se não souber, escreve “não sei”.';return}go(S.i+1)}
+
+/* ================= tipos de pergunta ================= */
+const W={};
+W.confirm=(q,el)=>{const v=S.a[q.id];el.innerHTML=`<div class="conf">${q.fields.map(([k,l,req,t])=>`<label class="flab" for="c_${k}">${esc(l)}${req?'':' · opcional'}</label><input id="c_${k}" type="${t||'text'}" value="${esc(v[k]||'')}" data-k="${k}">`).join('')}</div>`;
+ el.querySelectorAll('input').forEach(i=>i.oninput=()=>{v[i.dataset.k]=i.value;save()})};
+W.text=(q,el)=>{const v=S.a[q.id]||'';el.innerHTML=`<div class="field">${q.short?`<input type="text" id="tx" value="${esc(v)}" aria-labelledby="qt">`:`<textarea id="tx" aria-labelledby="qt">${esc(v)}</textarea>`}${q.mic&&SR?`<button class="mic" id="mic" type="button">Responder falando</button>`:''}</div>`;
+ const tx=$('#tx');tx.oninput=()=>{S.a[q.id]=tx.value;save()};if(q.mic&&SR)$('#mic').onclick=()=>dictate(tx,q)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function dictate(tx,q){const b=$('#mic');if(rec){rec.stop();return}rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=false;
+ const base=tx.value?tx.value.replace(/\s*$/,' '):'';let said='';
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)said+=e.results[i][0].transcript+' ';tx.value=(base+said).trim();S.a[q.id]=tx.value;save()};
+ rec.onend=()=>{rec=null;b.classList.remove('on');b.textContent='Responder falando'};rec.onerror=()=>{$('#err').textContent='Não consegui ouvir. Confira a permissão do microfone ou digite.'};
+ rec.start();b.classList.add('on');b.textContent='Ouvindo… toque para parar';track('briefing_audio',{pergunta:q.id})}
+W.chips=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||{sel:[],outro:''};
+ const draw=()=>{el.innerHTML=`<div class="chips" role="group" aria-labelledby="qt">${q.opts.map(o=>`<button class="chip" type="button" aria-pressed="${v.sel.includes(o)}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>${q.other?`<label class="flab" for="ot">Outro</label><input type="text" id="ot" value="${esc(v.outro)}" placeholder="Escreva aqui, se quiser">`:''}`;
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(q.max===1){v.sel=[o];save();draw();setTimeout(()=>go(S.i+1),260);return}
+   if(v.sel.includes(o))v.sel=v.sel.filter(x=>x!==o);else{if(q.max&&v.sel.length>=q.max){$('#err').textContent='Até '+q.max+'. Desmarque uma para trocar.';return}v.sel.push(o)}$('#err').textContent='';save();draw()});
+  const ot=$('#ot');if(ot)ot.oninput=()=>{v.outro=ot.value;save()}};draw()};
+W.places=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||{sel:[],pri:[],outro:''};
+ const draw=()=>{el.innerHTML=`<div class="chips" role="group" aria-labelledby="qt">${q.opts.map(o=>{const on=v.sel.includes(o),p=v.pri.includes(o);return `<button class="chip" type="button" aria-pressed="${on}" data-o="${esc(o)}" aria-label="${esc(o)}${p?', prioridade':''}">${esc(o)}<span class="st ${p?'on':''}" aria-hidden="true">★</span></button>`}).join('')}</div><label class="flab" for="ot">Outro lugar</label><input type="text" id="ot" value="${esc(v.outro)}">`;
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(!v.sel.includes(o))v.sel.push(o);else if(!v.pri.includes(o))v.pri.push(o);else{v.sel=v.sel.filter(x=>x!==o);v.pri=v.pri.filter(x=>x!==o)}save();draw()});
+  $('#ot').oninput=e=>{v.outro=e.target.value;save()}};draw()};
+W.sliders=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||{};el.innerHTML=`<div class="sl">${q.pairs.map(([a,b],k)=>{const key=a+'–'+b;if(v[key]==null)v[key]=50;return `<div class="row"><span>${esc(a)}</span><input type="range" min="0" max="100" step="5" value="${v[key]}" data-k="${esc(key)}" aria-label="${esc(a)} ou ${esc(b)}"><span>${esc(b)}</span></div>`}).join('')}</div>`;
+ el.querySelectorAll('input').forEach(i=>i.oninput=()=>{v[i.dataset.k]=+i.value;save()});save()};
+W.links=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||[];if(!v.length)v.push({url:'',tag:'',nota:''});
+ const draw=()=>{el.innerHTML=`<div class="links">${v.map((r,k)=>`<div class="lk"><div><label class="flab" for="u${k}">Link ${k+1}</label><input type="url" id="u${k}" data-k="${k}" value="${esc(r.url)}" placeholder="instagram.com/… ou site"></div>${q.tags?`<div class="tg">${q.tags.map(t=>`<button type="button" data-k="${k}" data-t="${t}" aria-pressed="${r.tag===t}">${t}</button>`).join('')}</div>`:'<span></span>'}${q.note?`<input type="text" class="note" data-n="${k}" value="${esc(r.nota)}" placeholder="O que chama a sua atenção? (opcional)" aria-label="O que chama a sua atenção no link ${k+1}">`:''}</div>`).join('')}</div>${v.length<q.max?`<button class="btn gh" id="add" type="button" style="margin-top:18px">+ Outro link</button>`:''}`;
+  el.querySelectorAll('input[type=url]').forEach(i=>i.oninput=()=>{v[+i.dataset.k].url=i.value;save()});
+  el.querySelectorAll('input.note').forEach(i=>i.oninput=()=>{v[+i.dataset.n].nota=i.value;save()});
+  el.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{const r=v[+b.dataset.k];r.tag=r.tag===b.dataset.t?'':b.dataset.t;save();draw()});
+  const ad=$('#add');if(ad)ad.onclick=()=>{v.push({url:'',tag:'',nota:''});draw();el.querySelector(`#u${v.length-1}`).focus()}};draw()};
+W.pairs=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||{};
+ const draw=()=>{const p=PARES[S.pi];const opt=(side,[l,img,art])=>`<button class="opt ${v[p.k]===l?'sel':''}" type="button" data-v="${esc(l)}"><span class="art">${art}<img src="pares/${img}" alt="" onerror="this.remove()"></span><span class="cap">${esc(l)}</span></button>`;
+  el.innerHTML=`<div class="pairs"><div class="pair">${opt('a',p.a)}<div class="or-mid"><em>ou</em><button type="button" data-v="Tanto faz" class="${v[p.k]==='Tanto faz'?'sel':''}">Tanto faz</button></div>${opt('b',p.b)}</div><div class="pcount" aria-label="Par ${S.pi+1} de ${PARES.length}">${PARES.map((x,k)=>`<i class="${k===S.pi?'c':v[x.k]?'d':''}"></i>`).join('')}</div></div>`;
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v[p.k]=b.dataset.v;save();$('#err').textContent='';if(S.pi<PARES.length-1){S.pi++;setTimeout(draw,220)}else{draw();setTimeout(()=>go(S.i+1),300)}})};
+ const pb=$('#back');pb.onclick=()=>{if(S.pi>0){S.pi--;draw()}else go(S.i-1)};draw()};
+W.palette=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||{usar:[],evitar:[]};
+ const draw=()=>{el.innerHTML=`<div class="pal">${CORES.map(([n,h])=>{const st=v.usar.includes(n)?'use':v.evitar.includes(n)?'avoid':'';return `<button class="col ${st}" type="button" data-n="${esc(n)}" aria-label="${esc(n)}: ${st==='use'?'usar':st==='avoid'?'evitar':'tanto faz'}"><i style="background:${h}"></i><span>${esc(n)}</span><small>${st==='use'?'Usar':st==='avoid'?'Evitar':''}</small></button>`}).join('')}</div>`;
+  el.querySelectorAll('.col').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(v.usar.includes(n)){v.usar=v.usar.filter(x=>x!==n);v.evitar.push(n)}else if(v.evitar.includes(n))v.evitar=v.evitar.filter(x=>x!==n);else v.usar.push(n);save();draw()})};draw()};
+W.upload=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||{links:''};
+ const draw=()=>{el.innerHTML=`<label class="drop" id="drop"><input type="file" accept="image/*" multiple hidden id="fi"><span class="label" style="color:var(--vin)">Arraste imagens aqui ou toque para escolher</span><br><span style="font-size:14px;color:var(--brown)">Até 10 imagens. Elas vão junto quando você enviar o briefing.</span></label><div class="thumbs">${files.map((f,k)=>`<figure><img src="${f.url}" alt="${esc(f.nome)}"><button type="button" data-k="${k}" aria-label="Remover ${esc(f.nome)}">×</button></figure>`).join('')}</div><label class="flab" for="lk">Ou cole links (Pinterest, Instagram, sites), um por linha</label><textarea id="lk" style="min-height:90px;font-size:16px">${esc(v.links)}</textarea>`;
+  const fi=$('#fi'),dr=$('#drop');fi.onchange=()=>add(fi.files);dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');add(e.dataTransfer.files)};
+  el.querySelectorAll('figure button').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.k,1);draw()});$('#lk').oninput=e=>{v.links=e.target.value;save()}};
+ const add=fs=>{[...fs].filter(f=>f.type.startsWith('image/')).slice(0,10-files.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.82);files.push({nome:f.name.replace(/\.\w+$/,'')+'.jpg',url});draw()};im.src=r.result};r.readAsDataURL(f)})};draw()};
+W.dates=(q,el)=>{const v=S.a[q.id]=S.a[q.id]||[];if(!v.length)v.push({data:'',oque:''});
+ const draw=()=>{el.innerHTML=v.map((r,k)=>`<div class="dt"><div><label class="flab" for="d${k}">Data</label><input type="date" id="d${k}" data-k="${k}" value="${esc(r.data)}"></div><div><label class="flab" for="o${k}">O que acontece</label><input type="text" id="o${k}" data-o="${k}" value="${esc(r.oque)}" placeholder="Ex.: inauguração da loja"></div><button type="button" data-r="${k}" aria-label="Remover data">×</button></div>`).join('')+(v.length<4?`<button class="btn gh" id="add" type="button" style="margin-top:18px">+ Outra data</button>`:'');
+  el.querySelectorAll('input[type=date]').forEach(i=>i.oninput=()=>{v[+i.dataset.k].data=i.value;save()});el.querySelectorAll('input[data-o]').forEach(i=>i.oninput=()=>{v[+i.dataset.o].oque=i.value;save()});
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{v.splice(+b.dataset.r,1);if(!v.length)v.push({data:'',oque:''});save();draw()});const ad=$('#add');if(ad)ad.onclick=()=>{v.push({data:'',oque:''});draw()}};draw()};
+
+/* ================= revisão e envio ================= */
+function fmt(q){const v=S.a[q.id];if(v==null)return '';
+ switch(q.type){case 'confirm':return q.fields.map(([k,l])=>v[k]?l+': '+v[k]:'').filter(Boolean).join(' · ');
+ case 'text':return v;case 'chips':return [...(v.sel||[]),v.outro].filter(Boolean).join(', ');
+ case 'places':return [...(v.sel||[]).map(s=>(v.pri||[]).includes(s)?s+' ★':s),v.outro].filter(Boolean).join(', ');
+ case 'sliders':return Object.entries(v).map(([k,n])=>{const [a,b]=k.split('–');return n<40?a:n>60?b:'entre '+a.toLowerCase()+' e '+b.toLowerCase()}).join(' · ');
+ case 'links':return v.filter(r=>r.url).map(r=>r.url+(r.tag?' ('+r.tag.toLowerCase()+')':'')+(r.nota?' · '+r.nota:'')).join('\n');
+ case 'pairs':return PARES.map(p=>v[p.k]).filter(Boolean).join(' · ');
+ case 'palette':return [(v.usar||[]).length?'Usar: '+v.usar.join(', '):'',(v.evitar||[]).length?'Evitar: '+v.evitar.join(', '):''].filter(Boolean).join(' · ');
+ case 'upload':return [files.length?files.length+' imagem(ns)':'',v.links].filter(Boolean).join(' · ');
+ case 'dates':return v.filter(r=>r.data||r.oque).map(r=>(r.data?r.data.split('-').reverse().join('/'):'')+' '+r.oque).join(' · ')}return ''}
+function review(){$('#bar').hidden=false;$('#skip').hidden=true;$('#hint').textContent='';$('#next').textContent='Enviar briefing →';
+ app.innerHTML=`<div class="stage"><div class="q wide"><p class="label">Quase lá</p><h1>Dá uma olhada antes de enviar</h1><p class="sub">Toque em “editar” para mudar qualquer resposta.</p>
+ <div class="rev">${CHS.map(c=>`<section><h2>${esc(CH[c])}</h2><dl>${LIST.map((q,i)=>q.ch!==c?'':`<div><dt>${esc(q.t)} <button class="ed" type="button" data-i="${i}">editar</button></dt><dd class="${fmt(q)?'':'empty'}" style="white-space:pre-line">${esc(fmt(q)||'sem resposta')}</dd></div>`).join('')}</dl></section>`).join('')}</div><p class="err" id="err" role="alert"></p></div></div>`;
+ app.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(LIST[i].type==='pairs')S.pi=0;go(i)});
+ $('#back').onclick=()=>go(LIST.length-1);$('#next').onclick=send;track('briefing_revisao');scrollTo(0,0)}
+async function send(){const b=$('#next');b.disabled=true;b.textContent='Enviando…';
+ const resumo=LIST.map(q=>({capitulo:CH[q.ch],id:q.id,pergunta:q.t,resposta:fmt(q)}));
+ const payload={tipo:'final',id:BID,servicos:SERVS,inicio:S.started,fim:new Date().toISOString(),respostas:S.a,resumo,arquivos:files.map(f=>({nome:f.nome,b64:f.url.split(',')[1]}))};
+ try{if(ENDPOINT){const r=await post(payload);if(!r||!r.ok)throw new Error((r&&r.erro)||'falha')}
+  track('briefing_enviado',{minutos:S.started?Math.round((Date.now()-Date.parse(S.started))/6e4):0});
+  try{localStorage.setItem(KEY+'-enviado',new Date().toISOString());localStorage.removeItem(KEY)}catch(e){}done()}
+ catch(e){b.disabled=false;b.textContent='Tentar de novo →';$('#err').innerHTML='Não consegui enviar agora. Suas respostas continuam salvas aqui. Tente de novo em instantes ou <a href="https://wa.me/'+WHATS+'">chame a Helen no WhatsApp</a>.'}}
+function done(){$('#bar').hidden=true;const nome=(S.a.confirma?.nome||'').split(' ')[0];
+ app.innerHTML=`<section class="done"><div class="wrap"><p class="label" style="color:var(--orange)">Briefing recebido</p><h1 style="margin-top:12px">Obrigada${nome?', '+esc(nome):''}!</h1><p>Agora é com a gente. ${ENDPOINT?'':'(Modo demonstração: as respostas ficaram só neste navegador.)'}</p>
+ <ol><li>A Helen lê tudo com calma, em até 2 dias úteis.</li><li>Vocês marcam a imersão estratégica, ao vivo.</li><li>A Estratégia começa, e você acompanha cada etapa.</li></ol>
+ <p style="margin-top:28px"><a class="btn" href="https://wa.me/${WHATS}?text=${encodeURIComponent('Oi, Helen! Acabei de enviar o briefing'+(S.a.confirma?.marca?' da '+S.a.confirma.marca:'')+'.')}">Avisar no WhatsApp</a></p></div></section><div class="stripes" aria-hidden="true"></div>`;scrollTo(0,0)}
+
+/* ================= teclado e início ================= */
+addEventListener('keydown',e=>{if($('#bar').hidden||e.key!=='Enter')return;const t=e.target;const q=LIST[S.i];if(!q)return;
+ if(t.tagName==='TEXTAREA'&&!(e.ctrlKey||e.metaKey))return;if(t.tagName==='BUTTON'&&t!==$('#next'))return;e.preventDefault();next()});
+(async()=>{
+ if(ENDPOINT&&BID&&S.i<0){try{const r=await fetch(ENDPOINT+'?id='+encodeURIComponent(BID)).then(r=>r.json());if(r&&r.respostas){S.a={...S.a,...r.respostas};const k=LIST.findIndex(q=>q.id===r.etapa);if(k>0)S.i=k}}catch(e){}}
+ welcome()})();
+}
+</script>
+</body>
+</html>

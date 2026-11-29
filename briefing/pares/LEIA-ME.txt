@@ -1,0 +1,13 @@
+Imagens do "isto ou aquilo" do briefing.
+Salve 16 imagens JPG aqui, em formato paisagem (4:3, uns 1200 x 900 px), com estes nomes:
+
+01-a.jpg  Letra serifada        01-b.jpg  Letra sem serifa
+02-a.jpg  Neutra                02-b.jpg  Colorida
+03-a.jpg  Orgânica              03-b.jpg  Geométrica
+04-a.jpg  Minimalista           04-b.jpg  Cheia de detalhes
+05-a.jpg  Clássica              05-b.jpg  Atual
+06-a.jpg  Séria                 06-b.jpg  Bem-humorada
+07-a.jpg  Símbolo + nome        07-b.jpg  Só o nome
+08-a.jpg  Com textura           08-b.jpg  Lisa e chapada
+
+Enquanto uma imagem não existir, o briefing mostra uma ilustração de reserva no lugar.
