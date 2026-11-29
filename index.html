@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hellou · Marca, site e presença</title>
 <meta name="description" content="Hellou é um estúdio criativo e estratégico em Belo Horizonte: identidade visual, landing pages, sites e presença mensal para pequenos negócios.">
+<!-- ===== Monitoramento Hellou ===== -->
+<!-- Vercel Web Analytics + Speed Insights (só contam no domínio servido pela Vercel) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- Google Analytics 4 (mesma propriedade do site antigo no Framer) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2E3GCW7FXT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2E3GCW7FXT');</script>
+<!-- Microsoft Clarity (projeto "Hellou - Site") -->
+<script>(function(id){if(!id)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);})("zl5tcz0uqs");</script>
+<!-- ===== /Monitoramento ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Mooli&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -382,6 +393,24 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--o
     });
   });
 
+  /* monitoramento: conversões (GA4, Clarity e Vercel) */
+  const mark = (name, data) => {
+    data = data || {};
+    try { if (window.gtag) gtag('event', name, data); } catch(_){}
+    try { if (window.clarity) { clarity('event', name); Object.keys(data).forEach(k => clarity('set', k, String(data[k]))); } } catch(_){}
+    try { if (window.va) va('event', Object.assign({name: name}, data)); } catch(_){}
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (!a || a.dataset.form) return;
+    const area = a.closest('section[id], header, footer');
+    mark('clique_whatsapp', {local: area ? (area.id || area.tagName.toLowerCase()) : 'site'});
+  });
+  let svcReady = false; window.addEventListener('load', () => setTimeout(() => { svcReady = true; }, 0));
+  document.querySelectorAll('.svc-list details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open && svcReady) mark('ver_servico', {servico: d.querySelector('.name').textContent.trim()});
+  }));
+
   const form = document.getElementById('lead');
   const err = document.getElementById('f-err');
   form.addEventListener('submit', e => {
@@ -389,11 +418,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--o
     const v = id => document.getElementById(id).value.trim();
     if(!v('f-nome') || !v('f-neg') || !v('f-serv')){ err.textContent = 'Preencha seu nome, o nome do negócio e o que você precisa.'; return; }
     err.textContent = '';
+    mark('generate_lead', {servico: v('f-serv'), quando: v('f-quando')});
     const msg = 'Oi, Hellou! Sou ' + v('f-nome') + ', do ' + v('f-neg') + '.\n' +
       'Preciso de: ' + v('f-serv') + '\nQuero começar: ' + v('f-quando') +
       (v('f-link') ? '\nInstagram/site: ' + v('f-link') : '') +
       (v('f-msg') ? '\n\n' + v('f-msg') : '');
-    const a = document.createElement('a'); a.href = 'https://wa.me/5531995448017?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
+    const a = document.createElement('a'); a.href = 'https://wa.me/5531995448017?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; a.dataset.form = '1';
     document.body.appendChild(a); a.click(); a.remove();
     err.textContent = 'Se o WhatsApp não abriu, chame no (31) 99544-8017.';
   });
