@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hellou · Marca, site e presença</title>
+<title>Hellou · Estúdio de branding e sites em Belo Horizonte</title>
 <meta name="description" content="Hellou é um estúdio criativo e estratégico em Belo Horizonte: identidade visual, landing pages, sites e presença mensal para pequenos negócios.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Hellou Creative Design Studio">
+<meta property="og:url" content="https://hcdstudio.com.br/">
+<meta property="og:title" content="Hellou · Marca, site e presença para pequenos negócios">
+<meta property="og:description" content="Estúdio criativo e estratégico em Belo Horizonte: identidade visual, sites e presença mensal no Instagram, blog e Google.">
+<meta property="og:image" content="https://hcdstudio.com.br/img/og-hellou.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O valor do seu negócio merece ser percebido. Hellou, estúdio de design em Belo Horizonte.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hcdstudio.com.br/img/og-hellou.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://hcdstudio.com.br/#estudio","name":"Hellou Creative Design Studio","alternateName":"Hellou","url":"https://hcdstudio.com.br/","logo":"https://hcdstudio.com.br/apple-touch-icon.png","image":"https://hcdstudio.com.br/img/og-hellou.jpg","description":"Estúdio criativo e estratégico de identidade visual, sites e presença mensal para pequenos negócios.","telephone":"+55-31-99544-8017","email":"contato@hcdstudio.com.br","address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Belo Horizonte"},{"@type":"Country","name":"Brasil"}],"founder":{"@type":"Person","name":"Helen Louise"},"sameAs":["https://www.instagram.com/hellou.creativedesign/"],"knowsAbout":["Identidade visual","Branding","Landing page","Site institucional","Social media"]}
+</script>
 <meta name="theme-color" content="#8C162C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -17,23 +32,25 @@
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <!-- Google Analytics 4 (mesma propriedade do site antigo no Framer) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2E3GCW7FXT"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2E3GCW7FXT');</script>
-<!-- Microsoft Clarity (projeto "Hellou - Site") -->
-<script>(function(id){if(!id)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);})("zl5tcz0uqs");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var hcOk=null;try{hcOk=localStorage.getItem('hellou-cookies')}catch(_){}gtag('consent','default',{analytics_storage:hcOk==='sim'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-2E3GCW7FXT');</script>
+<!-- Microsoft Clarity (projeto "Hellou - Site"): só carrega depois do aceite de cookies -->
+<script>window.hcClarity=function(id){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);};try{if(localStorage.getItem('hellou-cookies')==='sim')hcClarity("zl5tcz0uqs")}catch(_){}</script>
 <!-- ===== /Monitoramento ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Mooli&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/mabry-pro-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/palmore.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Proposta "Estúdio em tempo real" (canvas Hellou, 30/11/2026). Tokens = style guide Hellou.
-   Fontes: Palmore (display), Mabry Pro (texto), Anonymous Pro (rótulos). Palmore e Mabry carregam do computador
-   quando instaladas; para o site no ar, adicionar os .woff2 em fonts/ e trocar os src abaixo. */
-@font-face{font-family:Palmore;src:local("Palmore"),local("Palmore Regular");font-display:swap}
-@font-face{font-family:"Mabry Pro";src:local("Mabry Pro"),local("MabryPro-Regular");font-display:swap}
-@font-face{font-family:"Mabry Pro";font-weight:500;src:local("Mabry Pro Medium"),local("MabryPro-Medium");font-display:swap}
+   Fontes: Palmore e Mabry Pro servidas de /fonts (woff2); Anonymous Pro pelo Google Fonts. */
+@font-face{font-family:Palmore;src:url("/fonts/palmore.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/fonts/mabry-pro-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/fonts/mabry-pro-medium.woff2") format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:light;
 --wine:#8C162C;--lime:#C7B73E;--orange:#F37521;--offwhite:#FDFBF4;--butter:#F8F4D1;--dark:#333;--black:#000;--rose:#F8B6B8;--yellow:#FBB94B;
 --orange-text:#B8530F;--lav:#E9DCF5;--pap:#F9FAF5;--ink:#1E1E1E;
---disp:Palmore,"Gloock",Georgia,serif;--sans:"Mabry Pro","Mooli",system-ui,sans-serif;--mono:"Anonymous Pro",ui-monospace,monospace}
+--disp:Palmore,Georgia,serif;--sans:"Mabry Pro",system-ui,sans-serif;--mono:"Anonymous Pro",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--offwhite);color:var(--dark);font:16px/1.55 var(--sans);overflow-x:clip}
@@ -188,15 +205,29 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
 footer a:hover{background-size:100% 1px}
 .big{margin:8px 0 -.16em;text-align:center;font:26vw/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+/* pular para o conteúdo, menu no celular, aviso de cookies */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--black);color:var(--butter);padding:12px 16px;text-decoration:none}
+.skip:focus{top:12px}
+.menu-btn{display:none;align-items:center;gap:8px;background:none;border:1px solid var(--black);min-height:44px;padding:0 14px;cursor:pointer;color:var(--black)}
+.menu-btn span{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin-inline:auto;background:var(--pap);color:var(--ink);border:1px solid var(--black);box-shadow:6px 6px 0 var(--wine);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.cookie p{flex:1 1 280px;font-size:14px;line-height:1.5}
+.cookie a{color:var(--wine)}
+.cookie .btns{display:flex;gap:8px}
+.cookie button{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 16px;cursor:pointer;border:1px solid var(--black)}
+.cookie .ok{background:var(--wine);color:var(--pap);border-color:var(--wine)}
+.cookie .no{background:transparent;color:var(--ink)}
+footer .legal{color:var(--wine)}
 /* revelar */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.on{opacity:1;transform:none}
-@media(max-width:860px){.nav ul{display:none}.sum{position:static;max-width:none}.selo{left:-12px;top:-30px;width:72px;height:72px}.pipe>div{border-right:0;border-bottom:1px solid var(--black)}.faq details p{padding-left:0}.sec{padding-block:72px}}
+@media(max-width:860px){.menu-btn{display:inline-flex}.nav nav{order:3;flex-basis:100%}.nav ul{display:none;flex-direction:column;gap:0;border-top:1px solid var(--black)}.nav ul.open{display:flex}.nav ul a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.15)}.nav .btn.blk{margin-left:auto}.sum{position:static;max-width:none}.selo{left:-12px;top:-30px;width:72px;height:72px}.pipe>div{border-right:0;border-bottom:1px solid var(--black)}.faq details p{padding-left:0}.sec{padding-block:72px}}
 @media(max-width:600px){.wrap{padding-inline:20px}.hero h1 em{font-size:13vw}.sys .wrap span:last-child{display:none}.opt{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}.opt .nm{font-size:22px}.faq summary{grid-template-columns:40px minmax(0,1fr) 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<a class="skip mono" href="#conteudo">Pular para o conteúdo</a>
 <div class="sys mono"><div class="wrap">
   <span><span class="dot blink" aria-hidden="true">●</span> Agenda aberta para 2027</span>
   <span>BH <time id="clock">--:--</time> · 19°55′S 43°56′W</span>
@@ -205,7 +236,8 @@ footer a:hover{background-size:100% 1px}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#topo" aria-label="Hellou, início">HELLOU</a>
-  <nav aria-label="Principal"><ul class="mono">
+  <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
+  <nav aria-label="Principal"><ul class="mono" id="menu">
     <li><a href="#servicos">[01] Serviços</a></li>
     <li><a href="#trabalhos">[02] Trabalhos</a></li>
     <li><a href="#sobre">[03] Sobre</a></li>
@@ -214,7 +246,7 @@ footer a:hover{background-size:100% 1px}
   <a class="btn blk" href="#briefing">Iniciar projeto →</a>
 </div></header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="hero" id="topo" aria-labelledby="h-hero">
   <div class="wrap">
     <div class="hero-top">
@@ -224,7 +256,7 @@ footer a:hover{background-size:100% 1px}
       </div>
       <div class="shot">
         <div class="vf">
-          <img class="ph" src="img/ensaio-hero.jpg" width="900" height="1350" alt="Helen Louise na poltrona com o notebook no colo, tomando café.">
+          <picture><source srcset="img/ensaio-hero-720.webp" type="image/webp"><img class="ph" src="img/ensaio-hero-720.jpg" width="720" height="1080" alt="Helen Louise na poltrona com o notebook no colo, tomando café." fetchpriority="high"></picture>
           <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
         </div>
         <p class="cap mono"><span>Helen_Louise.jpg</span><span>Fundadora · diretora de arte</span></p>
@@ -280,7 +312,7 @@ footer a:hover{background-size:100% 1px}
     <div class="cases">
       <article class="case">
         <div class="case-h mono"><span>Case_01 / Divina</span><span>● Publicado</span></div>
-        <img class="case-img" src="img/divina-cover.jpg" width="996" height="1000" alt="Embalagem azul da Divina Semijóias Católicas com papel de seda estampado." loading="lazy">
+        <picture><source srcset="img/divina-cover.webp" type="image/webp"><img class="case-img" src="img/divina-cover.jpg" width="996" height="1000" alt="Embalagem azul da Divina Semijóias Católicas com papel de seda estampado." loading="lazy" decoding="async"></picture>
         <div class="case-b">
           <h3>Divina Semijóias Católicas</h3>
           <dl class="mono"><dt>Escopo</dt><dd>Identidade visual</dd></dl>
@@ -302,7 +334,7 @@ footer a:hover{background-size:100% 1px}
   <div class="wrap">
     <div class="about-ph">
       <span class="tape" aria-hidden="true"></span>
-      <div class="fr"><img src="img/helen-sobre.jpg" width="507" height="668" alt="Helen Louise na poltrona com o notebook no colo, tomando café, ao lado de uma planta." loading="lazy"></div>
+      <div class="fr"><picture><source srcset="img/helen-sobre.webp" type="image/webp"><img src="img/helen-sobre.jpg" width="507" height="668" alt="Helen Louise na poltrona com o notebook no colo, tomando café, ao lado de uma planta." loading="lazy" decoding="async"></picture></div>
     </div>
     <div class="about-tx">
       <p class="mono idx">[03] Sobre</p>
@@ -363,10 +395,15 @@ footer a:hover{background-size:100% 1px}
       <a href="https://www.instagram.com/hellou.creativedesign/" target="_blank" rel="noopener">Instagram @hellou.creativedesign ↗</a>
       <a href="mailto:contato@hcdstudio.com.br">contato@hcdstudio.com.br</a>
     </span>
-    <span>© 2026 · Belo Horizonte, MG</span>
+    <span>© 2026 · Belo Horizonte, MG · <a class="legal" href="/privacidade">Privacidade</a></span>
   </div>
   <p class="big" aria-hidden="true">HELLOU</p>
 </footer>
+
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de análise (Google Analytics e Microsoft Clarity) para entender como o site é usado e melhorá-lo. <a href="/privacidade">Saiba mais</a>.</p>
+  <div class="btns"><button class="no" type="button" data-c="nao">Recusar</button><button class="ok" type="button" data-c="sim">Aceitar</button></div>
+</div>
 
 <script>
 {
@@ -383,6 +420,22 @@ footer a:hover{background-size:100% 1px}
     if (!a || a.dataset.form) return;
     const area = a.closest('section[id], header, footer');
     mark('clique_whatsapp', {local: area ? (area.id || area.tagName.toLowerCase()) : 'site'});
+  });
+
+  /* menu no celular */
+  const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  mb.addEventListener('click', () => { const o = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', o); menu.classList.toggle('open', o); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { mb.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); } });
+
+  /* aviso de cookies (LGPD) */
+  const ck = document.getElementById('cookie');
+  let choice = null; try { choice = localStorage.getItem('hellou-cookies'); } catch(_){}
+  if (!choice) ck.hidden = false;
+  ck.addEventListener('click', e => {
+    const b = e.target.closest('button[data-c]'); if (!b) return;
+    const v = b.dataset.c; try { localStorage.setItem('hellou-cookies', v); } catch(_){}
+    ck.hidden = true;
+    if (v === 'sim') { try { gtag('consent', 'update', {analytics_storage: 'granted'}); } catch(_){} try { hcClarity('zl5tcz0uqs'); } catch(_){} }
   });
 
   /* relógio de BH */
