@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /briefing/
-Disallow: /hellou-site/
 
 Sitemap: https://hcdstudio.com.br/sitemap.xml
