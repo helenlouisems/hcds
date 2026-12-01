@@ -75,7 +75,8 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:20;background:var(--offwhite);transition:box-shadow .3s}
 .nav.scrolled{box-shadow:0 1px 0 var(--black)}
 .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
-.logo{font:32px/1 var(--disp);color:var(--wine);text-decoration:none}
+.logo{display:block;line-height:0}
+.logo img{display:block;width:117px;height:auto}
 .nav ul{display:flex;flex-wrap:wrap;gap:24px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;color:var(--black)}
 .nav ul a:hover{color:var(--wine)}
@@ -204,7 +205,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
 footer a:hover{background-size:100% 1px}
-.big{margin:8px 0 -.16em;text-align:center;font:26vw/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.big{margin:32px 0 0;padding:0 32px 32px;line-height:0}
+.big img{display:block;width:100%;height:auto}
 /* pular para o conteúdo, menu no celular, aviso de cookies */
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--black);color:var(--butter);padding:12px 16px;text-decoration:none}
 .skip:focus{top:12px}
@@ -236,7 +238,7 @@ footer .legal{color:var(--wine)}
 </div></div>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#topo" aria-label="Hellou, início">HELLOU</a>
+  <a class="logo" href="#topo"><img src="img/logo-hellou.svg" width="117" height="32" alt="Hellou, início"></a>
   <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
   <nav aria-label="Principal"><ul class="mono" id="menu">
     <li><a href="#servicos">[01] Serviços</a></li>
@@ -397,7 +399,7 @@ footer .legal{color:var(--wine)}
     </span>
     <span>© 2026 · Belo Horizonte, MG · <a class="legal" href="/privacidade">Privacidade</a></span>
   </div>
-  <p class="big" aria-hidden="true">HELLOU</p>
+  <p class="big" aria-hidden="true"><img src="img/logo-hellou.svg" width="66" height="18" alt=""></p>
 </footer>
 
 <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
