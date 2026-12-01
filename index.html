@@ -84,7 +84,7 @@ a{color:inherit}
 .hero-top{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;padding-block:56px 40px}
 .hero-txt{flex:999 1 640px}
 .hero h1{font:500 clamp(46px,7vw,112px)/.92 var(--sans);letter-spacing:-.035em;text-transform:uppercase;color:var(--black);margin-top:20px}
-.hero h1 em{display:block;font:normal clamp(52px,7.6vw,128px)/.95 var(--disp);letter-spacing:-.02em;color:var(--orange);margin-top:4px;text-transform:none}
+.hero h1 em{display:block;font:normal clamp(84px,12.5vw,200px)/.88 var(--disp);letter-spacing:-.02em;color:var(--orange);margin-top:4px;text-transform:none}
 .shot{flex:1 1 300px;max-width:360px;position:relative}
 .shot .vf{position:relative;padding:12px;border:1px solid var(--black);background:var(--offwhite)}
 .shot img.ph{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
@@ -212,6 +212,7 @@ footer a:hover{background-size:100% 1px}
 .menu-btn span{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin-inline:auto;background:var(--pap);color:var(--ink);border:1px solid var(--black);box-shadow:6px 6px 0 var(--wine);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .cookie p{flex:1 1 280px;font-size:14px;line-height:1.5}
+.cookie[hidden]{display:none}
 .cookie a{color:var(--wine)}
 .cookie .btns{display:flex;gap:8px}
 .cookie button{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 16px;cursor:pointer;border:1px solid var(--black)}
@@ -222,7 +223,7 @@ footer .legal{color:var(--wine)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.on{opacity:1;transform:none}
 @media(max-width:860px){.menu-btn{display:inline-flex}.nav nav{order:3;flex-basis:100%}.nav ul{display:none;flex-direction:column;gap:0;border-top:1px solid var(--black)}.nav ul.open{display:flex}.nav ul a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.15)}.nav .btn.blk{margin-left:auto}.sum{position:static;max-width:none}.selo{left:-12px;top:-30px;width:72px;height:72px}.pipe>div{border-right:0;border-bottom:1px solid var(--black)}.faq details p{padding-left:0}.sec{padding-block:72px}}
-@media(max-width:600px){.wrap{padding-inline:20px}.hero h1 em{font-size:13vw}.sys .wrap span:last-child{display:none}.opt{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}.opt .nm{font-size:22px}.faq summary{grid-template-columns:40px minmax(0,1fr) 20px}}
+@media(max-width:600px){.wrap{padding-inline:20px}.hero h1 em{font-size:27vw}.sys .wrap span:last-child{display:none}.opt{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}.opt .nm{font-size:22px}.faq summary{grid-template-columns:40px minmax(0,1fr) 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -282,7 +283,7 @@ footer .legal{color:var(--wine)}
     <div class="svc-main">
       <p class="mono idx">[01] Serviços</p>
       <h2 class="h2" id="h-serv">Monte o seu projeto</h2>
-      <p class="lead">Marque o que faz sentido agora. O resumo ao lado vira o seu pedido de orçamento.</p>
+      <p class="lead">Marque o que faz sentido agora e monte o seu pedido de orçamento em um clique.</p>
       <div class="svc-list" id="svc">
         <button class="opt" type="button" aria-pressed="true" data-name="Identidade visual e branding" data-price="Sob consulta"><span class="mono code">01.1</span><span><span class="nm">Identidade visual e branding</span><span class="tg mono">Estratégia · identidade · guia de marca · 7–15 dias úteis por etapa</span></span><span class="box" aria-hidden="true"></span></button>
         <button class="opt" type="button" aria-pressed="false" data-name="Landing page" data-price="Sob consulta"><span class="mono code">01.2</span><span><span class="nm">Landing page</span><span class="tg mono">Uma página · um objetivo · responsiva</span></span><span class="box" aria-hidden="true"></span></button>
@@ -341,12 +342,12 @@ footer .legal{color:var(--wine)}
       <span class="pill">Hellouuu, eu sou a Helen! ✶</span>
       <h2 id="h-about">Apaixonada por criar soluções significativas.</h2>
       <div class="body">
-        <p>Formada em Design Gráfico há mais de 8 anos e, desde então, venho construindo minha trajetória através de diferentes caminhos do design, passando pelo universo gráfico, web e digital, sempre explorando novas formas de transformar ideias em algo que podemos sentir e enxergar.</p>
+        <p>Formada em Design Gráfico há mais de 9 anos e, desde então, venho construindo minha trajetória através de diferentes caminhos do design, passando pelo universo gráfico, web e digital, sempre explorando novas formas de transformar ideias em algo que podemos sentir e enxergar.</p>
         <p>Sou apaixonada por arte, história, tipografia, cores e por tudo aquilo que faz parte do universo visual. Gosto de observar os detalhes, experimentar possibilidades e encontrar beleza nas pequenas coisas.</p>
         <p>Para mim, o design vai muito além de criar algo bonito. É sobre contar histórias, transmitir sensações e dar forma a ideias que antes existiam apenas na imaginação.</p>
         <p>A Hellou nasce desse olhar: um espaço para criar, explorar e compartilhar projetos que carregam um pouco de quem eu sou e da maneira como enxergo o mundo.</p>
       </div>
-      <div class="chips mono"><span>+8 anos de design</span><span>Gráfico · web · digital</span><span>Atende todo o Brasil</span></div>
+      <div class="chips mono"><span>+9 anos de design</span><span>Gráfico · web · digital</span><span>Atende todo o Brasil</span></div>
     </div>
   </div>
 </section>
@@ -370,8 +371,7 @@ footer .legal{color:var(--wine)}
     <div class="side">
       <p class="mono idx">[05] Briefing</p>
       <h2 id="h-brief">VAMOS CONVERSAR.</h2>
-      <p>Três perguntas rápidas e a conversa já chega no WhatsApp da Helen com tudo que ela precisa.</p>
-      <p class="mono" style="color:var(--wine)">Ou direto: <a href="https://wa.me/5531995448017?text=Oi%2C%20Helen%21%20Vim%20pelo%20site%20da%20Hellou." target="_blank" rel="noopener">(31) 99544-8017</a></p>
+      <p>Três perguntas rápidas e a gente te leva direto para uma conversa, já com tudo o que precisamos para começar.</p>
     </div>
     <div class="term">
       <div class="term-h mono"><span>hellou@estudio ~ briefing</span><span id="step">Pergunta 1/3</span></div>
@@ -493,10 +493,10 @@ footer .legal{color:var(--wine)}
     if (step < Q.length) { ask(); input.focus({preventScroll:true}); return; }
     stepEl.textContent = 'Concluído';
     form.hidden = true;
-    say('Perfeito. Clique abaixo e a Helen recebe tudo isso no WhatsApp.', 'q');
+    say('Perfeito! Clique abaixo para continuar a conversa com a gente.', 'q');
     const a = document.createElement('a'); a.className = 'btn'; a.style.alignSelf = 'flex-start'; a.target = '_blank'; a.rel = 'noopener'; a.dataset.form = '1';
     a.href = WA + encodeURIComponent('Oi, Hellou! Sou do ' + ans[0] + '.\nPreciso de: ' + ans[1] + '\nQuero começar: ' + ans[2]);
-    a.textContent = 'Enviar pelo WhatsApp →';
+    a.textContent = 'Continuar a conversa →';
     a.addEventListener('click', () => mark('generate_lead', {servico: ans[1], quando: ans[2]}));
     const r = document.createElement('button'); r.type = 'button'; r.className = 'restart'; r.textContent = 'recomeçar';
     r.addEventListener('click', () => { log.innerHTML = ''; step = 0; ans = []; form.hidden = false; ask(); });
