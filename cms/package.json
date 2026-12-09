@@ -1,0 +1,13 @@
+{
+  "name": "hellou-cms",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "build": "sanity build ../hcds/studio -y", "dev": "sanity dev" },
+  "dependencies": {
+    "sanity": "^4",
+    "@sanity/vision": "^4",
+    "react": "^19",
+    "react-dom": "^19",
+    "styled-components": "^6"
+  }
+}

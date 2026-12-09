@@ -1,0 +1,99 @@
+/* Hellou · site (dez/2026). Tokens do design system Hellou. */
+@font-face{font-family:Palmore;src:url("/fonts/palmore.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Platform;src:url("/fonts/platform-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Platform;src:url("/fonts/platform-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/fonts/mabry-pro-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mabry Pro";src:url("/fonts/mabry-pro-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;
+--wine:#8C162C;--wine-d:#6E1F17;--lime:#C7B73E;--orange:#F37521;--orange-t:#B8530F;--yellow:#FBB94B;--rose:#F8B6B8;--lav:#E9DCF5;
+--butter:#F8F4D1;--straw:#EAE2B1;--off:#FDFBF4;--pap:#F9FAF5;--dark:#333;--ink:#1E1E1E;--black:#000;
+--disp:Palmore,Georgia,serif;--tit:Platform,"Mabry Pro",system-ui,sans-serif;--sans:"Mabry Pro",system-ui,sans-serif;--mono:"Anonymous Pro",ui-monospace,monospace;
+--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--off);color:var(--dark);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,figure,blockquote,dl,dd,ol,ul{margin:0}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:32px}
+@media (max-width:640px){.wrap{padding-inline:20px}}
+.mono{font:700 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:400}
+.tit{font-family:var(--tit);font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec{border-top:1px solid var(--black);padding-block:112px}
+@media (max-width:640px){.sec{padding-block:80px}}
+.kicker{color:var(--wine)}
+.h2{font:clamp(38px,4.6vw,64px)/1.05 var(--disp);color:var(--wine)}
+.lead{font-size:18px;line-height:1.55;max-width:60ch}
+.pill{display:inline-block;background:var(--lime);color:var(--wine);padding:6px 14px;font-size:17px}
+
+/* botões e links */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--wine);color:var(--pap);font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:18px 22px;text-decoration:none;border:0;cursor:pointer;transition:background-color .25s,transform .35s var(--ease)}
+.btn:hover{background:var(--wine-d);transform:translateY(-2px)}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr,.link:hover .arr{transform:translateX(4px)}
+.link{font:700 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .35s var(--ease)}
+.link:hover{background-size:100% 1px}
+
+/* menu */
+.nav{position:sticky;top:0;z-index:30;background:var(--off);border-bottom:1px solid var(--black);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 6px 0 rgba(140,22,44,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.logo{display:block;text-decoration:none;color:var(--wine);font:40px/1 var(--disp)}
+.logo img{height:30px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0}
+.nav ul a{text-decoration:none;color:var(--black)}
+.nav ul a:hover{color:var(--wine)}
+.menu-btn{display:none;background:none;border:1px solid var(--black);padding:12px 14px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav .btn{display:none}
+  .nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--off);border-bottom:1px solid var(--black)}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:18px 20px;border-top:1px solid var(--rose)}
+}
+
+/* faixa */
+.marquee{background:var(--rose);overflow:hidden}
+.marquee div{display:flex;width:max-content;padding:16px 0;font:500 28px/1 var(--sans);color:var(--wine);text-transform:uppercase;white-space:nowrap;animation:mq 30s linear infinite}
+.marquee span{padding-right:32px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.spin{animation:sp 18s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* cards e molduras */
+.frame{background:var(--pap);border:1px solid var(--black);padding:12px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.frame:hover{transform:rotate(0) scale(1.02)!important}
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:var(--rose);opacity:.9;transform:rotate(-4deg)}
+.card{background:var(--pap);border:1px solid var(--black);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+a.card{display:block;text-decoration:none;color:var(--ink)}
+.card:hover{transform:translateY(-6px);box-shadow:8px 8px 0 var(--orange)}
+.tag{display:inline-block;padding:4px 10px;font:700 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wine);background:var(--rose)}
+
+/* rodapé */
+footer{background:var(--lime);color:var(--wine);border-top:1px solid var(--black);overflow:hidden}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:40px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .big{margin:8px 0 -.16em;text-align:center;font:26vw/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+
+/* cookies */
+.cookie{position:fixed;z-index:50;left:16px;right:16px;bottom:16px;max-width:520px;background:var(--pap);border:1px solid var(--black);box-shadow:6px 6px 0 var(--wine);padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.cookie[hidden]{display:none}
+.cookie .btns{display:flex;gap:10px}
+.cookie button{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border:1px solid var(--black);cursor:pointer;background:var(--pap)}
+.cookie .ok{background:var(--wine);color:var(--pap);border-color:var(--wine)}
+
+/* entrada ao rolar */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
