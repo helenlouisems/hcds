@@ -8,7 +8,6 @@ export default defineConfig({
   title: 'Hellou · The Growth Edit',
   projectId: 'w56rlah1',
   dataset: 'production',
-  basePath: '/studio',
   plugins: [
     structureTool({
       structure: (S) =>
