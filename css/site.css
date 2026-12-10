@@ -43,14 +43,16 @@ a{color:inherit}
 .nav.scrolled{box-shadow:0 6px 0 rgba(140,22,44,.06)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
 .logo{display:block;text-decoration:none;color:var(--wine);font:40px/1 var(--disp)}
-.logo img{height:30px;width:auto}
+.logo{line-height:0}
+.logo img{display:block;height:30px;width:auto}
 .nav ul{display:flex;gap:28px;list-style:none;padding:0}
 .nav ul a{text-decoration:none;color:var(--black)}
 .nav ul a:hover{color:var(--wine)}
 .menu-btn{display:none;background:none;border:1px solid var(--black);padding:12px 14px;cursor:pointer}
 @media (max-width:900px){
-  .menu-btn{display:block}
-  .nav .btn{display:none}
+  .menu-btn{display:block;order:3}
+  .nav .btn{order:2;margin-left:auto;padding:13px 12px;font-size:11px;letter-spacing:.08em}
+  .nav .btn .arr{display:none}
   .nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--off);border-bottom:1px solid var(--black)}
   .nav ul.open{display:flex}
   .nav ul a{display:block;padding:18px 20px;border-top:1px solid var(--rose)}
@@ -79,7 +81,8 @@ footer{background:var(--lime);color:var(--wine);border-top:1px solid var(--black
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:40px}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer .big{margin:8px 0 -.16em;text-align:center;font:26vw/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+footer .big{margin:48px 0 0;padding:0 clamp(16px,3vw,40px) clamp(16px,3vw,40px);line-height:0}
+footer .big img{display:block;width:100%;height:auto}
 
 /* cookies */
 .cookie{position:fixed;z-index:50;left:16px;right:16px;bottom:16px;max-width:520px;background:var(--pap);border:1px solid var(--black);box-shadow:6px 6px 0 var(--wine);padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
@@ -97,3 +100,4 @@ footer .big{margin:8px 0 -.16em;text-align:center;font:26vw/1 var(--disp);letter
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+@media (max-width:420px){.logo img{height:26px}.nav .wrap{gap:10px}.nav .btn{font-size:10px;letter-spacing:.04em;padding:13px 10px}.menu-btn{padding:12px 11px}}

@@ -83,6 +83,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/blog",
       "destination": "/api/blog"
     },

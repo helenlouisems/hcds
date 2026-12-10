@@ -17,7 +17,10 @@
   var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   if (mb && menu) {
     mb.addEventListener('click', function () { var o = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', o); menu.classList.toggle('open', o); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) { mb.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); } });
+    var fecha = function () { mb.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); };
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) fecha(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { fecha(); mb.focus(); } });
+    document.addEventListener('click', function (e) { if (menu.classList.contains('open') && !e.target.closest('.nav')) fecha(); });
   }
 
   /* menu com sombra ao rolar */

@@ -161,14 +161,18 @@
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--wine);box-shadow:3px 3px 0 var(--wine)}
 .form .full{grid-column:1/-1}
 .form .btn{justify-content:center;font-size:13px}
-.form .ok{grid-column:1/-1;font-size:15px;color:var(--wine)}
+.form .ok{grid-column:1/-1;font-size:15px;color:var(--wine);background:var(--butter);border:1px solid var(--wine);padding:16px 18px}
+.form .ok:focus{outline:none}
+.form .ok .alt{margin-top:10px;font-size:14px;color:var(--ink)}
+.form .ok a,.form .ok button{all:unset;cursor:pointer;color:var(--wine);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.form .ok a:focus-visible,.form .ok button:focus-visible{outline:2px solid var(--orange)}
 </style>
 </head>
 <body>
 <a class="sr" href="#conteudo">Pular para o conteúdo</a>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Hellou, página inicial">HELLOU</a>
+    <a class="logo" href="/"><img src="/img/logo-hellou.svg" width="117" height="32" alt="Hellou, página inicial"></a>
     <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="mono" id="menu">
       <li><a href="#servicos">[01] Serviços</a></li>
@@ -365,7 +369,7 @@
       <label>MOMENTO DO NEGÓCIO<select name="momento"><option>Crescendo e a marca não acompanhou</option><option>Reposicionando ou mudando de fase</option><option>Lançando algo novo</option><option>Outro</option></select></label>
       <label class="full">MENSAGEM<textarea name="mensagem" rows="4"></textarea></label>
       <button class="btn full" type="submit">Enviar pelo WhatsApp <span class="arr">→</span></button>
-      <p class="ok" id="form-ok" hidden>Abrimos o WhatsApp com a sua mensagem. Se preferir, escreva para contato@hcdstudio.com.br.</p>
+      <div class="ok" id="form-ok" role="status" tabindex="-1" hidden><p><strong>Seu WhatsApp está sendo aberto com as informações do projeto.</strong> Revise a mensagem e toque em enviar para concluir o contato.</p><p class="alt">Não abriu? <a id="ok-web" href="#" target="_blank" rel="noopener">Abrir no WhatsApp Web</a> · <button type="button" id="ok-copiar">Copiar mensagem</button> · <a id="ok-mail" href="#">Enviar por e-mail</a></p></div>
     </form>
   </div>
 </section>
@@ -380,7 +384,7 @@
     </span>
     <span>© 2026 · Belo Horizonte, MG · <a href="/privacidade">Privacidade</a></span>
   </div>
-  <p class="big" aria-hidden="true">HELLOU</p>
+  <p class="big"><img src="/img/logo-hellou.svg" width="66" height="18" alt="Hellou" loading="lazy"></p>
 </footer>
 <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
   <p>Usamos cookies de análise (Google Analytics e Microsoft Clarity) para entender como o site é usado e melhorá-lo. <a href="/privacidade">Saiba mais</a>.</p>
@@ -415,9 +419,16 @@
     if(!String(d.get('nome')||'').trim()){f.nome.focus();return}
     var t='Oi, Helen! Vim pelo site da Hellou.\nNome: '+d.get('nome')+(d.get('empresa')?'\nEmpresa: '+d.get('empresa'):'')+(d.get('email')?'\nE-mail: '+d.get('email'):'')+(d.get('site')?'\nSite/Instagram: '+d.get('site'):'')+'\nInteresse: '+d.get('servico')+'\nMomento: '+d.get('momento')+(d.get('mensagem')?'\n\n'+d.get('mensagem'):'');
     if(window.hcMark)hcMark('generate_lead',{servico:d.get('servico'),momento:d.get('momento'),sinais:marcados().length,nivel:niveis[nivel(marcados().length)]});
-    window.open('https://wa.me/5531995448017?text='+encodeURIComponent(t),'_blank','noopener');
-    document.getElementById('form-ok').hidden=false;
+    var q=encodeURIComponent(t);
+    window.open('https://wa.me/5531995448017?text='+q,'_blank','noopener');
+    var ok=document.getElementById('form-ok');
+    document.getElementById('ok-web').href='https://web.whatsapp.com/send?phone=5531995448017&text='+q;
+    document.getElementById('ok-mail').href='mailto:contato@hcdstudio.com.br?subject='+encodeURIComponent('Contato pelo site · '+d.get('nome'))+'&body='+q;
+    var cp=document.getElementById('ok-copiar');
+    cp.onclick=function(){var done=function(){cp.textContent='Mensagem copiada ✓'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}a.remove()}};
+    ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
+  ['ok-web','ok-mail','ok-copiar'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){if(window.hcMark)hcMark('contato_alternativo',{via:id.slice(3)})})});
 
   /* últimos textos do blog (Sanity) */
   fetch('/api/posts?limit=3').then(function(r){return r.ok?r.json():null}).then(function(j){

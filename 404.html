@@ -25,7 +25,11 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 .logo{display:block;line-height:0}.logo img{display:block;width:117px;height:auto}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:14px 22px;font:700 12px "Anonymous Pro",monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:#000;color:#F8F4D1}
 .mono{font:700 12px "Anonymous Pro",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8C162C}
-main{max-width:760px;margin:0 auto;padding:72px 32px 96px}
+main{max-width:1160px;margin:0 auto;padding:72px 32px 96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,400px);gap:64px;align-items:center}
+.foto{margin:0;background:#F9FAF5;border:1px solid #000;padding:12px 12px 14px;box-shadow:10px 10px 0 #F8B6B8;transform:rotate(2deg)}
+.foto img{display:block;width:100%;height:auto;border:1px solid #000}
+.foto figcaption{margin-top:10px;font:700 11px "Anonymous Pro",monospace;letter-spacing:.1em;color:#8C162C}
+@media (max-width:820px){main{grid-template-columns:1fr;gap:48px;padding-top:56px}.foto{max-width:340px;justify-self:center}}
 h1{font:400 clamp(44px,7vw,88px)/.95 Palmore,Georgia,serif;color:#8C162C;margin:12px 0 24px;text-transform:uppercase}
 h2{font:400 26px/1.2 Palmore,Georgia,serif;color:#8C162C;margin:40px 0 8px;text-transform:uppercase}
 p,li{max-width:68ch}
@@ -35,12 +39,15 @@ footer a{color:#8C162C}
 </head>
 <body>
 <div class="sys">● Hellou Creative Design Studio · Belo Horizonte</div>
-<header><a class="logo" href="/"><img src="/img/logo-hellou.svg" width="117" height="32" alt="Hellou, início"></a><a class="btn" href="/#briefing">Iniciar projeto →</a></header>
+<header><a class="logo" href="/"><img src="/img/logo-hellou.svg" width="117" height="32" alt="Hellou, início"></a><a class="btn" href="/#contato">Iniciar projeto →</a></header>
 <main>
+<div>
 <p class="mono">Erro 404 · página não encontrada</p>
 <h1>Essa página saiu para um café.</h1>
-<p>O endereço que você abriu não existe (ou mudou de lugar). Que tal voltar para o início, ver os serviços ou falar direto com a Helen?</p>
+<p>O endereço que você abriu não existe (ou mudou de lugar). Que tal voltar para o início, ver os serviços ou falar direto no WhatsApp?</p>
 <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="/">Ir para o início</a><a class="btn" style="background:#8C162C;color:#F9FAF5" href="/#servicos">Ver serviços</a><a class="btn" style="background:#F37521;color:#000" href="https://wa.me/5531995448017?text=Oi%2C%20Helen%21%20Vim%20pelo%20site%20da%20Hellou.">WhatsApp</a></p>
+</div>
+<figure class="foto"><img src="/img/404-cafe.jpg" width="900" height="1260" alt="Xícara de café sobre uma mesa redonda clara, ao lado de uma cadeira vazia com almofada listrada"><figcaption>volto_ja.jpg</figcaption></figure>
 </main>
 <footer><a href="/">Voltar ao início</a> · <a href="https://www.instagram.com/hellou.creativedesign/">Instagram</a> · <a href="mailto:contato@hcdstudio.com.br">contato@hcdstudio.com.br</a></footer>
 </body>

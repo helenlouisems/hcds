@@ -15,8 +15,8 @@ export async function query(groq, params = {}) {
   return j.result;
 }
 
-export const POST_FIELDS = `titulo, "slug": slug.current, resumo, publicadoEm, leitura, seo,
-  "categoria": categoria->titulo, "cor": categoria->cor,
+export const POST_FIELDS = `titulo, "slug": slug.current, resumo, publicadoEm, _updatedAt, leitura, seo,
+  "categoria": categoria->titulo, "cor": categoria->cor, "catId": categoria._ref, "catSlug": categoria->slug.current,
   "capa": capa.asset->url, "alt": capa.alt`;
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -49,6 +49,16 @@ function spans(block) {
   }).join('');
 }
 
+export const slugify = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+// sumário: lista dos intertítulos (h2) do texto
+export function sumario(blocks = []) {
+  return blocks.filter((b) => b._type === 'block' && b.style === 'h2' && !b.listItem).map((b) => {
+    const t = (b.children || []).map((c) => c.text).join('');
+    return {id: slugify(t), t};
+  });
+}
+
 export function portableText(blocks = []) {
   let html = '', list = null;
   const close = () => { if (list) { html += `</${list}>`; list = null; } };
@@ -63,7 +73,8 @@ export function portableText(blocks = []) {
     if (b._type === 'block') {
       const s = b.style || 'normal';
       const tag = s === 'h2' ? 'h2' : s === 'h3' ? 'h3' : s === 'blockquote' ? 'blockquote' : 'p';
-      html += `<${tag}>${spans(b)}</${tag}>`;
+      const id = tag === 'h2' ? ` id="${slugify((b.children || []).map((c) => c.text).join(''))}"` : '';
+      html += `<${tag}${id}>${spans(b)}</${tag}>`;
     } else if (b._type === 'image' && b.asset) {
       const src = imageUrl(b.asset._ref);
       if (src) html += `<figure><img src="${src}?w=1200&auto=format" alt="${esc(b.alt)}" loading="lazy">${b.legenda ? `<figcaption class="mono">${esc(b.legenda)}</figcaption>` : ''}</figure>`;

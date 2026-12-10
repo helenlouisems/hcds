@@ -1,6 +1,6 @@
 // /blog (lista) e /blog/:slug (texto) · páginas do The Growth Edit geradas a partir do Sanity
 import {layout} from './_layout.js';
-import {query, POST_FIELDS, portableText, esc, dataBR} from './_sanity.js';
+import {query, POST_FIELDS, portableText, sumario, esc, dataBR} from './_sanity.js';
 
 const BLOG_CSS = `<style>
 .b-hero{background:var(--pap);border-bottom:1px solid var(--black)}
@@ -37,6 +37,24 @@ const BLOG_CSS = `<style>
 .fim{background:var(--rose);border-top:1px solid var(--black)}
 .fim .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:center;padding-block:72px}
 .fim h2{font:clamp(32px,4vw,52px)/1.05 var(--disp);color:var(--wine)}
+.fim .acoes{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.fim p.mono{margin-bottom:12px;color:var(--wine)}
+.fim .sub{margin-top:14px;max-width:52ch;font-size:17px}
+.toc{max-width:720px;margin:56px auto 0;padding-inline:32px}
+.toc details{border:1px solid var(--black);background:var(--off);box-shadow:5px 5px 0 var(--rose)}
+.toc summary{cursor:pointer;list-style:none;padding:16px 20px;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);display:flex;justify-content:space-between}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+"}
+.toc details[open] summary::after{content:"–"}
+.toc ol{margin:0;padding:4px 20px 18px 40px;font-size:16px;line-height:1.5}
+.toc li+li{margin-top:8px}
+.toc a{color:var(--ink);text-underline-offset:3px}
+.toc a:hover{color:var(--wine)}
+.texto h2{scroll-margin-top:96px}
+@media (max-width:640px){.texto{padding:48px 20px 88px;font-size:18px}.capa{padding-inline:16px;margin-top:40px}.toc{padding-inline:20px;margin-top:40px}.texto h2{font-size:28px}.texto blockquote{font-size:22px}.art-h .res{font-size:18px}}
+.mais{background:var(--pap);border-top:1px solid var(--black)}
+.mais .wrap{padding-block:72px 96px}
+.mais h2{margin:12px 0 36px;font:clamp(30px,3.6vw,44px)/1.05 var(--disp);color:var(--wine)}
 </style>
 `;
 
@@ -46,6 +64,13 @@ function shell({title, desc, url, og, body, extra = ''}) {
   const head = layout.head.replace(/\{\{|\}\}|\{(title|desc|url|og|extra|style)\}/g, (m, k) => (k ? vals[k] : m[0]));
   return head + layout.nav + body + layout.foot + '</body>\n</html>\n';
 }
+
+// para onde cada categoria leva: serviço da Hellou mais próximo do assunto
+const SERVICOS = {
+  marca: {kicker: 'Brand Strategy & Identity', h: 'Sua marca acompanhou o seu negócio?', sub: 'Estratégia, posicionamento e identidade visual para empresas que cresceram e precisam ser percebidas à altura.'},
+  digital: {kicker: 'Brand & Digital Experience', h: 'Seu site trabalha por você?', sub: 'Sites, landing pages e experiências digitais que explicam, geram confiança e conduzem para o contato.'},
+};
+const SVC_POR_CAT = {'site-e-experiencia': 'digital', 'trafego-e-conversao': 'digital'};
 
 function card(p) {
   const img = p.capa ? `<img src="${esc(p.capa)}?w=800&h=534&fit=crop&auto=format" width="800" height="534" alt="${esc(p.alt)}" loading="lazy">` : '';
@@ -72,10 +97,20 @@ export default async function handler(req, res) {
     }
     const url = `https://hcdstudio.com.br/blog/${p.slug}`;
     const og = p.capa ? `${p.capa}?w=1200&h=630&fit=crop&auto=format` : 'https://hcdstudio.com.br/img/og-hellou.jpg';
-    const ld = `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.titulo, description: p.resumo, datePublished: p.publicadoEm, image: og, url, author: {'@type': 'Person', name: 'Helen Louise'}, publisher: {'@id': 'https://hcdstudio.com.br/#estudio'}}).replace(/</g, '\\u003c')}</script>\n`;
+    const ld = `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.titulo, description: p.resumo, datePublished: p.publicadoEm, dateModified: p._updatedAt || p.publicadoEm, image: og, url, mainEntityOfPage: url, author: {'@type': 'Person', name: 'Helen Louise'}, publisher: {'@id': 'https://hcdstudio.com.br/#estudio'}}).replace(/</g, '\\u003c')}</script>\n`;
+    const itens = sumario(p.corpo || []);
+    const toc = itens.length >= 4 ? `<nav class="toc" aria-label="Sumário"><details${itens.length >= 6 ? '' : ' open'}><summary>Neste texto</summary><ol>${itens.map((i) => `<li><a href="#${i.id}">${esc(i.t.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ol></details></nav>` : '';
+    const svc = SERVICOS[SVC_POR_CAT[p.catSlug] || 'marca'];
+    // leia também: primeiro da mesma categoria, depois os mais recentes
+    const rel = await query(`{
+      "mesma": *[_type == "post" && defined(slug.current) && publicadoEm <= now() && slug.current != $slug && categoria._ref == $cat] | order(publicadoEm desc)[0...3]{${POST_FIELDS}},
+      "outros": *[_type == "post" && defined(slug.current) && publicadoEm <= now() && slug.current != $slug && categoria._ref != $cat] | order(publicadoEm desc)[0...3]{${POST_FIELDS}}
+    }`, {slug, cat: p.catId || ''}).catch(() => null);
+    const lista = rel ? [...(rel.mesma || []), ...(rel.outros || [])].slice(0, 3) : [];
+    const mais = lista.length ? `<section class="mais" aria-labelledby="h-mais"><div class="wrap"><p class="mono kicker">Continue lendo</p><h2 id="h-mais">LEIA TAMBÉM</h2><div class="posts">${lista.map(card).join('')}</div></div></section>` : '';
     const capa = p.capa ? `<div class="capa" data-reveal><div class="frame"><img src="${esc(p.capa)}?w=1600&auto=format" alt="${esc(p.alt)}"></div></div>` : '';
     const tag = p.categoria ? `<span class="tag" style="background:${esc(p.cor || '#F8B6B8')}">${esc(p.categoria)}</span>` : '';
-    const body = `<main id="conteudo"><article><header class="art-h"><div class="wrap"><p class="mono"><a class="link" href="/blog">← The Growth Edit</a></p><div style="margin-top:24px">${tag}</div><h1>${esc(p.titulo)}</h1><p class="res">${esc(p.resumo)}</p><p class="meta mono">${dataBR(p.publicadoEm)}${p.leitura ? ' · ' + p.leitura + ' min de leitura' : ''} · Por Helen Louise</p></div></header>${capa}<div class="texto">${portableText(p.corpo)}</div></article><section class="fim"><div class="wrap"><h2>Sua marca acompanhou o seu negócio?</h2><a class="btn" href="/#contato">Vamos conversar <span class="arr">→</span></a></div></section></main>`;
+    const body = `<main id="conteudo"><article><header class="art-h"><div class="wrap"><p class="mono"><a class="link" href="/blog">← The Growth Edit</a></p><div style="margin-top:24px">${tag}</div><h1>${esc(p.titulo)}</h1><p class="res">${esc(p.resumo)}</p><p class="meta mono">${dataBR(p.publicadoEm)}${p.leitura ? ' · ' + p.leitura + ' min de leitura' : ''} · Por Helen Louise</p></div></header>${capa}${toc}<div class="texto">${portableText(p.corpo)}</div></article>${mais}<section class="fim"><div class="wrap"><div><p class="mono">${esc(svc.kicker)}</p><h2>${esc(svc.h)}</h2><p class="sub">${esc(svc.sub)}</p></div><div class="acoes"><a class="btn" href="/#contato" data-hc="blog_cta_contato">Vamos conversar <span class="arr">→</span></a><a class="link" href="/#servicos" data-hc="blog_cta_servico">Ver o serviço <span class="arr">→</span></a></div></div></section></main>`;
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
     return res.status(200).send(shell({title: (p.seo || p.titulo) + ' · Hellou', desc: p.resumo || '', url, og, body, extra: ld}));
   } catch (e) {
