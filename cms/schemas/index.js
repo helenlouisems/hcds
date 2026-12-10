@@ -23,6 +23,7 @@ const categoria = defineType({
           {title: 'Lima', value: '#C7B73E'},
           {title: 'Amarelo', value: '#FBB94B'},
           {title: 'Lavanda', value: '#E9DCF5'},
+          {title: 'Laranja', value: '#F5A06B'},
         ],
         layout: 'radio',
       },
