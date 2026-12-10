@@ -118,6 +118,15 @@
 .case-card h3{margin-top:10px;font:32px/1.1 var(--tit);color:var(--wine)}
 .case-card p{margin-top:16px;font-size:15px}
 .case-card .soon{display:inline-block;margin-top:20px;color:var(--orange-t)}
+.case-card .lock{position:relative;overflow:hidden;border-bottom:1px solid var(--black)}
+.case-card .lock img{display:block;border-bottom:0;filter:grayscale(1) contrast(.85) brightness(1.08);opacity:.55;transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.case-card .lock::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(140,22,44,.07) 14px 15px);pointer-events:none}
+.case-card:hover .lock img{filter:grayscale(.75) contrast(.9);opacity:.7}
+.case-card .selo{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);background:var(--pap);border:2px solid var(--wine);box-shadow:4px 4px 0 var(--wine);color:var(--wine);padding:12px 18px;text-align:center;font:700 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.case-card .selo small{display:block;margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:none;color:var(--ink)}
+.case-card .selo .bar{display:block;margin:10px auto 0;width:120px;height:6px;border:1px solid var(--wine);background:linear-gradient(90deg,var(--wine) 0 62%,transparent 62%)}
+@media (prefers-reduced-motion:no-preference){.case-card .selo .dots::after{content:"";animation:hcdots 1.6s steps(4) infinite}}
+@keyframes hcdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 /* sobre */
 .sobre{background:var(--lav)}
 .sobre .wrap{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
@@ -184,7 +193,7 @@
         <i></i><i></i><i></i>
         <img class="selo spin" src="/img/selo-hellou.svg" width="100" height="100" alt="" aria-hidden="true">
       </div>
-      <p class="cap mono">Helen_Louise.jpg<br>Fundadora · Diretora de arte</p>
+      <p class="cap mono">Helen_Louise.jpg<br>Fundadora · Estratégia e direção criativa</p>
     </div>
   </div>
   <div class="wrap">
@@ -214,14 +223,14 @@
       <div class="hd mono"><span>Ficha_de_sinais.txt</span><span><span id="n-sinais">0</span> / 6</span></div>
       <div class="stamp mono" aria-hidden="true">Pré-diagnóstico</div>
       <ul id="sinais">
-        <li><button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O cliente só entende o seu valor depois da reunião. Antes dela, a marca não ajudou.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Site, Instagram e proposta comercial parecem de três empresas diferentes.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>A identidade foi feita às pressas no começo. Funcionou. Até agora.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O site ainda descreve o negócio de três anos atrás e não ajuda ninguém a decidir.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>A comunicação diz o mesmo que todo o seu segmento. O diferencial fica por sua conta.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Você sabe que precisa se posicionar melhor, mas não sabe por onde começar.</span></button></li>
+        <li><button type="button" data-s="Valor só fica claro na reunião" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O cliente só entende o seu valor depois da reunião. Antes dela, a marca não ajudou.</span></button></li>
+        <li><button type="button" data-s="Site, Instagram e proposta desalinhados" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Site, Instagram e proposta comercial parecem de três empresas diferentes.</span></button></li>
+        <li><button type="button" data-s="Identidade feita às pressas" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>A identidade foi feita às pressas no começo. Funcionou. Até agora.</span></button></li>
+        <li><button type="button" data-s="Site desatualizado" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O site ainda descreve o negócio de três anos atrás e não ajuda ninguém a decidir.</span></button></li>
+        <li><button type="button" data-s="Comunicação igual à do segmento" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>A comunicação diz o mesmo que todo o seu segmento. O diferencial fica por sua conta.</span></button></li>
+        <li><button type="button" data-s="Não sabe por onde começar" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Você sabe que precisa se posicionar melhor, mas não sabe por onde começar.</span></button></li>
       </ul>
-      <div class="ft"><span id="veredito" aria-live="polite">Nenhum marcado? Ótimo sinal. Ou ainda não olhou com calma.</span><a class="link" href="#contato">Vamos conversar <span class="arr">→</span></a></div>
+      <div class="ft"><span id="veredito" aria-live="polite">Sua marca pode estar acompanhando o seu negócio. Que tal avaliar os próximos desafios?</span><a class="link" id="ficha-cta" href="#contato"><span id="ficha-cta-t">Vamos conversar</span> <span class="arr">→</span></a></div>
     </div>
   </div>
 </section>
@@ -299,7 +308,7 @@
         </div>
       </a>
       <article class="card case-card" data-reveal>
-        <img src="/img/istore-capa.jpg" width="1800" height="1200" alt="Sacola azul-marinho da iStore by Vini sobre uma mesa, em ambiente noturno" loading="lazy">
+        <div class="lock"><img src="/img/istore-capa.jpg" width="1800" height="1200" alt="Sacola azul-marinho da iStore by Vini sobre uma mesa, em ambiente noturno" loading="lazy"><p class="selo" aria-hidden="true">✶ Case em breve ✶<small>carregando<span class="dots"></span></small><span class="bar"></span></p></div>
         <div class="bd">
           <p class="mono kicker" style="font-size:11px">Estratégia · Naming · Identidade visual</p>
           <h3>iStore by Vini</h3>
@@ -382,9 +391,18 @@
 (function(){
   /* ficha de sinais */
   var bs=[].slice.call(document.querySelectorAll('#sinais button')),n=document.getElementById('n-sinais'),v=document.getElementById('veredito');
-  var frases=['Nenhum marcado? Ótimo sinal. Ou ainda não olhou com calma.','Um sinal já merece atenção.','Sua marca está começando a ficar para trás.','Sua marca já ficou para trás. Dá para resolver.'];
-  function upd(){var k=bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length;n.textContent=k;v.textContent=frases[k===0?0:k===1?1:k<=3?2:3];return k}
-  bs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');var k=upd();if(window.hcMark)hcMark('ficha_sinais',{marcados:k})})});
+  var frases=['Sua marca pode estar acompanhando o seu negócio. Que tal avaliar os próximos desafios?','Alguns pontos merecem atenção antes de se tornarem obstáculos.','Existem sinais de desalinhamento entre a empresa e a presença da marca.','Sua marca provavelmente precisa de uma revisão mais estruturada.'];
+  var niveis=['nenhum','atencao','desalinhamento','revisao'],ctaT=document.getElementById('ficha-cta-t');
+  function marcados(){return bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.s})}
+  function nivel(k){return k===0?0:k<=2?1:k<=4?2:3}
+  function upd(){var k=marcados().length;n.textContent=k;v.textContent=frases[nivel(k)];ctaT.textContent=k?'Quero entender o que precisa mudar':'Vamos conversar';return k}
+  bs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');var k=upd();if(window.hcMark)hcMark('ficha_sinais',{marcados:k,nivel:niveis[nivel(k)]})})});
+  /* CTA da ficha: leva os sinais marcados para o formulário */
+  document.getElementById('ficha-cta').addEventListener('click',function(){
+    var m=marcados(),k=m.length;if(window.hcMark)hcMark('ficha_cta',{marcados:k,nivel:niveis[nivel(k)]});
+    var ta=document.querySelector('#form-contato textarea[name=mensagem]');
+    if(k&&ta&&!ta.value.trim())ta.value='No pré-diagnóstico do site, marquei '+k+' de 6 sinais: '+m.join('; ')+'.';
+  });
 
   /* serviço escolhido nos cards já vem marcado no formulário */
   var sel=document.querySelector('#form-contato select[name=servico]');
@@ -396,7 +414,7 @@
     e.preventDefault();var d=new FormData(f);
     if(!String(d.get('nome')||'').trim()){f.nome.focus();return}
     var t='Oi, Helen! Vim pelo site da Hellou.\nNome: '+d.get('nome')+(d.get('empresa')?'\nEmpresa: '+d.get('empresa'):'')+(d.get('email')?'\nE-mail: '+d.get('email'):'')+(d.get('site')?'\nSite/Instagram: '+d.get('site'):'')+'\nInteresse: '+d.get('servico')+'\nMomento: '+d.get('momento')+(d.get('mensagem')?'\n\n'+d.get('mensagem'):'');
-    if(window.hcMark)hcMark('generate_lead',{servico:d.get('servico'),momento:d.get('momento')});
+    if(window.hcMark)hcMark('generate_lead',{servico:d.get('servico'),momento:d.get('momento'),sinais:marcados().length,nivel:niveis[nivel(marcados().length)]});
     window.open('https://wa.me/5531995448017?text='+encodeURIComponent(t),'_blank','noopener');
     document.getElementById('form-ok').hidden=false;
   });
