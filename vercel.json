@@ -144,6 +144,16 @@
       "source": "/rebranding",
       "destination": "/identidade-visual",
       "permanent": false
+    },
+    {
+      "source": "/briefing",
+      "destination": "https://tally.so/r/2j4XjM",
+      "permanent": false
+    },
+    {
+      "source": "/briefing/:path*",
+      "destination": "https://tally.so/r/2j4XjM",
+      "permanent": false
     }
   ],
   "rewrites": [

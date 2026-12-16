@@ -2,5 +2,8 @@
   "name": "hellou-site",
   "private": true,
   "type": "module",
-  "description": "Site da Hellou (hcdstudio.com.br): páginas estáticas, blog lido do Sanity em /api e o Studio do Sanity em /studio."
+  "description": "Site da Hellou (hcdstudio.com.br): páginas estáticas, blog lido do Sanity em /api e o Studio do Sanity em /studio.",
+  "dependencies": {
+    "@vercel/functions": "^2.0.0"
+  }
 }
