@@ -79,6 +79,66 @@
       "source": "/hellou-site",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#sobre",
+      "permanent": true
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "/#sobre",
+      "permanent": true
+    },
+    {
+      "source": "/sobre",
+      "destination": "/#sobre",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contato",
+      "permanent": true
+    },
+    {
+      "source": "/contato",
+      "destination": "/#contato",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#projetos",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/#projetos",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#projetos",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/#projetos",
+      "permanent": true
+    },
+    {
+      "source": "/projetos",
+      "destination": "/#projetos",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#servicos",
+      "permanent": true
+    },
+    {
+      "source": "/servicos",
+      "destination": "/#servicos",
+      "permanent": true
     }
   ],
   "rewrites": [

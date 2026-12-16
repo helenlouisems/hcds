@@ -4,6 +4,9 @@ import {query} from './_sanity.js';
 const FIXAS = [
   ['https://hcdstudio.com.br/', '1.0'],
   ['https://hcdstudio.com.br/projetos/divina', '0.8'],
+  ['https://hcdstudio.com.br/identidade-visual', '0.9'],
+  ['https://hcdstudio.com.br/site-para-pequenas-empresas', '0.9'],
+  ['https://hcdstudio.com.br/rebranding', '0.9'],
   ['https://hcdstudio.com.br/blog', '0.7'],
   ['https://hcdstudio.com.br/privacidade', '0.3'],
 ];
@@ -17,7 +20,7 @@ export default async function handler(req, res) {
   const ultimo = posts.reduce((m, p) => (dia(p._updatedAt) > m ? dia(p._updatedAt) : m), '2026-12-10');
   const url = (loc, mod, pr) => `  <url><loc>${loc}</loc><lastmod>${mod}</lastmod><priority>${pr}</priority></url>`;
   const linhas = [
-    ...FIXAS.map(([loc, pr]) => url(loc, loc.endsWith('/blog') ? ultimo : '2026-12-10', pr)),
+    ...FIXAS.map(([loc, pr]) => url(loc, loc.endsWith('/blog') ? ultimo : '2026-12-16', pr)),
     ...posts.map((p) => url(`https://hcdstudio.com.br/blog/${p.slug}`, dia(p._updatedAt || p.publicadoEm), '0.6')),
   ];
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
