@@ -139,6 +139,11 @@
       "source": "/servicos",
       "destination": "/#servicos",
       "permanent": true
+    },
+    {
+      "source": "/rebranding",
+      "destination": "/identidade-visual",
+      "permanent": false
     }
   ],
   "rewrites": [

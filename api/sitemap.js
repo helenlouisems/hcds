@@ -6,7 +6,6 @@ const FIXAS = [
   ['https://hcdstudio.com.br/projetos/divina', '0.8'],
   ['https://hcdstudio.com.br/identidade-visual', '0.9'],
   ['https://hcdstudio.com.br/site-para-pequenas-empresas', '0.9'],
-  ['https://hcdstudio.com.br/rebranding', '0.9'],
   ['https://hcdstudio.com.br/blog', '0.7'],
   ['https://hcdstudio.com.br/privacidade', '0.3'],
 ];
