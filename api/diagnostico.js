@@ -126,11 +126,11 @@ async function processa(p) {
   } catch (e) {
     console.error('diagnostico', e);
     // falhou a geração ou o envio: avisa a Hellou com os dados do lead e manda ao lead um aviso honesto
-    try { await email({to: [COPIA], subject: `⚠ Mini diagnóstico não gerado · ${p.negocio}`, html: leadHTML(p, 'O relatório automático falhou: ' + String(e.message || e).slice(0, 300) + '. Responda ao lead manualmente.')}); } catch (_) {}
+    try { await email({to: [COPIA], subject: `⚠ Mini diagnóstico não gerado · ${p.negocio}`, html: leadHTML(p, 'O relatório automático falhou: ' + String(e.message || e).slice(0, 300) + '. Responda ao lead manualmente.')}); } catch (e2) { console.error('diagnostico aviso hellou', e2); }
     try {
       await email({to: [p.email], subject: `Recebemos o seu pedido · ${p.negocio}`,
         text: `Oi, ${p.nome.split(' ')[0]}!\n\nRecebemos o seu pedido de mini diagnóstico, mas a leitura automática não terminou desta vez. A Helen vai te mandar o relatório em até 2 dias úteis.\n\nHellou · hcdstudio.com.br`});
-    } catch (_) {}
+    } catch (e3) { console.error('diagnostico aviso lead', e3); }
   }
 }
 
