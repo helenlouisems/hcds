@@ -1,0 +1,21 @@
+---
+// Menu do site. Única variação existente: a home usa âncoras locais (#servicos),
+// as demais páginas e o blog usam /#servicos. HTML copiado das páginas atuais, sem mudanças.
+interface Props { ancorasLocais?: boolean }
+const {ancorasLocais = false} = Astro.props;
+const prefixo = ancorasLocais ? '' : '/';
+---
+<a class="sr" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-hellou.svg" width="117" height="32" alt="Hellou, página inicial"></a>
+    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="mono" id="menu">
+      <li><a href={`${prefixo}#servicos`}>[01] Serviços</a></li>
+      <li><a href={`${prefixo}#projetos`}>[02] Projetos</a></li>
+      <li><a href={`${prefixo}#sobre`}>[03] Sobre</a></li>
+      <li><a href="/blog">[04] Conteúdo</a></li>
+    </ul>
+    <a class="btn" href={`${prefixo}#contato`}>Vamos conversar <span class="arr">→</span></a>
+  </div>
+</header>

@@ -1,37 +1,16 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case Divina Semijoias Católicas · Hellou</title>
-<meta name="description" content="Como a Divina trocou um logo feito às pressas por uma marca que só ela poderia ter: diagnóstico, conceito, símbolo, cores e embalagem.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Hellou Creative Design Studio">
-<meta property="og:url" content="https://hcdstudio.com.br/projetos/divina">
-<meta property="og:title" content="Case Divina Semijoias Católicas · Hellou">
-<meta property="og:description" content="Como a Divina trocou um logo feito às pressas por uma marca que só ela poderia ter: diagnóstico, conceito, símbolo, cores e embalagem.">
-<meta property="og:image" content="https://hcdstudio.com.br/img/divina/sacola.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hcdstudio.com.br/img/divina/sacola.jpg">
-<meta name="theme-color" content="#8C162C">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://hcdstudio.com.br/projetos/divina">
-<!-- ===== Monitoramento Hellou ===== -->
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<script src="/js/consent.js?v=1"></script>
-<!-- ===== /Monitoramento ===== -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&display=swap" rel="stylesheet">
-<link rel="preload" href="/fonts/palmore.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/mabry-pro-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
+---
+// Case Divina · primeira página migrada para Astro (fase 6a).
+// Conteúdo e CSS copiados de public/projetos/divina.html sem alterações.
+// O CSS usa is:inline: o Astro não aplica escopo nem reescreve seletores.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Case Divina Semijoias Católicas · Hellou"
+  description="Como a Divina trocou um logo feito às pressas por uma marca que só ela poderia ter: diagnóstico, conceito, símbolo, cores e embalagem."
+  path="/projetos/divina"
+  ogImage="/img/divina/sacola.jpg"
+>
+<style is:inline slot="estilos">
 .c-top{background:var(--lime);color:var(--wine)}
 .c-top .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:12px}
 .c-top a{text-decoration:none}
@@ -73,22 +52,6 @@
 .prox .btn{background:var(--pap);color:var(--wine)}
 .prox .btn:hover{background:var(--rose)}
 </style>
-</head>
-<body>
-<a class="sr" href="#conteudo">Pular para o conteúdo</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="/"><img src="/img/logo-hellou.svg" width="117" height="32" alt="Hellou, página inicial"></a>
-    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul class="mono" id="menu">
-      <li><a href="/#servicos">[01] Serviços</a></li>
-      <li><a href="/#projetos">[02] Projetos</a></li>
-      <li><a href="/#sobre">[03] Sobre</a></li>
-      <li><a href="/blog">[04] Conteúdo</a></li>
-    </ul>
-    <a class="btn" href="/#contato">Vamos conversar <span class="arr">→</span></a>
-  </div>
-</header>
 <div class="c-top mono"><div class="wrap"><a href="/#projetos">← Todos os projetos</a><span>Case 01</span></div></div>
 <main id="conteudo">
 <section class="abre">
@@ -206,22 +169,4 @@
   </div>
 </section>
 </main>
-<footer>
-  <div class="wrap row mono">
-    <span>Estratégia · Identidade · Experiência digital</span>
-    <span style="display:flex;flex-wrap:wrap;gap:8px 20px">
-      <a href="https://wa.me/5531995448017?text=Oi%2C%20Helen%21%20Vim%20pelo%20site%20da%20Hellou." target="_blank" rel="noopener">WhatsApp (31) 99544-8017</a>
-      <a href="https://www.instagram.com/hellou.creativedesign/" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="mailto:contato@hcdstudio.com.br">contato@hcdstudio.com.br</a>
-    </span>
-    <span>© 2026 · Belo Horizonte, MG · <a href="/privacidade">Privacidade</a></span>
-  </div>
-  <p class="big"><img src="/img/logo-hellou.svg" width="66" height="18" alt="Hellou" loading="lazy"></p>
-</footer>
-<div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies opcionais de análise (Google Analytics e Microsoft Clarity), para entender como o site é usado e melhorá-lo, e de publicidade (Meta Pixel), para medir e direcionar os anúncios da Hellou no Facebook e no Instagram. Você escolhe o que liberar. <a href="/privacidade">Saiba mais</a>.</p>
-  <div class="btns"><button class="no" type="button" data-c="nenhum">Recusar opcionais</button><button class="no" type="button" data-c="analise">Só análise</button><button class="ok" type="button" data-c="todos">Aceitar todos</button></div>
-</div>
-<script src="/js/site.js?v=2" defer></script>
-</body>
-</html>
+</BaseLayout>

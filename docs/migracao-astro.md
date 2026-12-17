@@ -45,6 +45,7 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 4. [x] Configurar Astro + Vercel (fundação)
 5. [x] Validar a fundação numa prévia da Vercel (build, rotas e inspeção visual em desktop e celular)
 6. [ ] Migrar a estrutura visual (menu, rodapé, aviso de cookies) e as páginas estáticas
+   - [x] 6a: componentes `Nav`, `Footer` e `CookieBanner` e a página-piloto `/projetos/divina` (HTML normalizado idêntico; idêntica pixel a pixel em desktop e celular; testes de navegação e consentimento aprovados)
 7. [ ] Validar antes de mexer no diagnóstico e no blog
 
 ## Validação da fundação na prévia (17/12/2026)
@@ -85,3 +86,6 @@ Cada dificuldade, a causa, a solução e o que vira regra para os sites de clien
 | 7 | 4 alertas do `npm audit` | `css-what` antigo dentro do `svgo` (opcional no Astro) | Risco avaliado e aceito temporariamente (ver acima) | Avaliar se o código vulnerável roda de fato antes de "corrigir"; nunca usar `audit fix --force` sem revisar |
 | 8 | Prévias protegidas por login | A proteção da Vercel cobre todos os domínios `*.vercel.app` | Testes por navegador logado ou pela API da Vercel | Ferramentas externas (Meta, validadores de SEO) não acessam a prévia; testá-las só no domínio final |
 | 9 | Link de compartilhamento criado sem aviso | As consultas a prévias protegidas pela API da Vercel criam ou reutilizam automaticamente um link temporário (23 h) que dá acesso a quem o tiver | Link usado só durante a inspeção e revogado ao final, sem gerar outro; o deploy ficou sem nenhum link ativo | Avisar antes de consultar prévias protegidas pela API; usar o link só pelo tempo necessário, nunca compartilhá-lo e revogá-lo ao terminar |
+| 10 | O Astro processa e reescreve `<style>` (escopo, minificação, mudança de posição) | Comportamento padrão do Astro para estilos de componentes | CSS das páginas migradas com `<style is:inline>`: fica exatamente como estava e no mesmo lugar | Ao migrar um site existente, usar `is:inline` no CSS da página; deixar escopo e otimização para quando o visual puder mudar |
+| 11 | Risco de erro ao redigitar páginas e componentes | Cópia manual de HTML longo introduz diferenças sutis | Conteúdo, CSS e componentes extraídos do arquivo original por script; só as variações reais (âncoras do menu da home) viraram parâmetro | Migrar copiando por script e comparando; nunca redigitar conteúdo de cliente |
+| 12 | Comparar páginas migradas sem esconder diferenças relevantes | Uma página gerada pelo Astro nunca fica idêntica byte a byte (linhas em branco, fim de arquivo) | Verificador com HTML normalizado só para as páginas migradas (tags, atributos, textos, CSS, scripts e comentários; tolera apenas espaço entre blocos) e byte a byte para o resto; o próprio verificador foi testado com alterações propositais | Todo projeto de migração ganha um verificador de paridade antes da primeira página convertida |
