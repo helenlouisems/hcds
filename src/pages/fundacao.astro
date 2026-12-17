@@ -1,0 +1,12 @@
+---
+// Página técnica, só para validar a fundação (layout, CSS, fontes e consentimento).
+// Fica fora do Google (noindex) e deve ser apagada antes do merge na main.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Fundação Astro · Hellou" description="Página técnica de validação da migração." path="/fundacao" noindex>
+  <main class="wrap" style="padding-block:96px">
+    <p class="mono">Fundação Astro</p>
+    <h1 style="font:400 clamp(44px,7vw,88px)/.95 var(--disp);color:var(--wine);margin-top:16px">Hellou em Astro</h1>
+    <p style="margin-top:24px;max-width:60ch">Página técnica para validar o layout-base, o CSS, as fontes e o consentimento. Apagar antes do merge.</p>
+  </main>
+</BaseLayout>

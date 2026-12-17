@@ -1,0 +1,56 @@
+---
+// Layout-base da Hellou. Reproduz o <head> comum das páginas atuais (monitoramento,
+// consentimento, fontes e CSS). Menu, rodapé e aviso de cookies entram na fase de páginas.
+interface Props {
+  title: string;
+  description: string;
+  path: string; // caminho canônico, por exemplo "/" ou "/identidade-visual"
+  ogImage?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+const {title, description, path, ogImage = '/img/og-hellou.jpg', noindex = false, bodyClass} = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL(ogImage, Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex, nofollow">}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Hellou Creative Design Studio">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={og}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={og}>
+<meta name="theme-color" content="#8C162C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href={canonical}>
+<slot name="head" />
+<!-- ===== Monitoramento Hellou ===== -->
+<script is:inline>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script is:inline defer src="/_vercel/insights/script.js"></script>
+<script is:inline defer src="/_vercel/speed-insights/script.js"></script>
+<script is:inline src="/js/consent.js?v=1"></script>
+<!-- ===== /Monitoramento ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/palmore.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/mabry-pro-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=2">
+</head>
+<body class={bodyClass}>
+<slot />
+<script is:inline src="/js/site.js?v=2" defer></script>
+</body>
+</html>

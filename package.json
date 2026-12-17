@@ -2,8 +2,18 @@
   "name": "hellou-site",
   "private": true,
   "type": "module",
-  "description": "Site da Hellou (hcdstudio.com.br): páginas estáticas, blog lido do Sanity em /api e o Studio do Sanity em /studio.",
+  "description": "Site da Hellou (hcdstudio.com.br): Astro (estático) com o site atual em public/, blog lido do Sanity em /api e o Studio do Sanity em /studio.",
   "dependencies": {
-    "@vercel/functions": "^2.0.0"
+    "@vercel/functions": "^2.0.0",
+    "astro": "7.5.2"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:paridade": "node scripts/paridade.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
