@@ -15,6 +15,7 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 | Tema | Decisão |
 |---|---|
 | Framework | Astro 7.5.2, versão fixada |
+| Node | 26.x (LTS "Lithium"), fixado em `package.json` e `.nvmrc`; é a versão padrão da Vercel e a mesma da produção |
 | Modo | Estático e sem adaptador nesta fase, para não mexer em `/api` |
 | Blog | Continua dinâmico. Reavaliar geração estática com webhook só se o volume de posts crescer |
 | Banco de dados | Nenhum (sem Supabase sem necessidade comprovada) |
@@ -42,12 +43,45 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 2. [x] Investigar `_arquivos-de-trabalho/`: está público em produção (sitemap antigo e builds antigos do Studio, sem chaves). Na branch `astro` deixa de ser publicado. Na `main`, a decisão está pendente.
 3. [x] Criar a branch `astro`
 4. [x] Configurar Astro + Vercel (fundação)
-5. [ ] Validar a fundação numa prévia da Vercel (ver pendências)
+5. [x] Validar a fundação numa prévia da Vercel (build, rotas e inspeção visual em desktop e celular)
 6. [ ] Migrar a estrutura visual (menu, rodapé, aviso de cookies) e as páginas estáticas
 7. [ ] Validar antes de mexer no diagnóstico e no blog
 
-## Pendências de validação da fundação (só numa prévia da Vercel)
-- As funções em `/api` continuam publicadas com o preset Astro? (`/blog`, `/blog/<slug>`, `/sitemap.xml`, `/api/posts`)
-- O `/studio` continua abrindo?
-- As URLs limpas, os redirects e o 404 funcionam como em produção?
-- O `waitUntil` do diagnóstico se comporta igual (teste com os dois e-mails)
+## Validação da fundação na prévia (17/12/2026)
+Prévia da branch `astro` (commit `de1c47b`), protegida por login da Vercel e com `noindex`.
+- [x] Build concluído sem erros (`npm ci` + `astro build`, 8 s)
+- [x] Funções em `/api` publicadas com o preset Astro: `/blog`, `/blog/<slug>`, `/sitemap.xml`, `/api/posts` e `/api/diagnostico` (405 em GET, como em produção)
+- [x] `/studio` abre
+- [x] Redirects (`/sobre`, `/briefing`) e 404 funcionam como em produção
+- [x] `_arquivos-de-trabalho/` não é mais publicada (404)
+- [x] Inspeção visual comparativa com a produção em desktop (1440×900) e celular (390×844), nas 9 páginas: mesmas alturas, imagens, fontes e status; única diferença é a barra de comentários da Vercel, que só existe em prévias
+- [ ] Envio dos formulários, consentimento com os scripts reais e Lighthouse (no domínio final ou numa próxima prévia)
+- [ ] `waitUntil` do diagnóstico com os dois e-mails (depende de chaves no ambiente Preview)
+
+## Pendências anteriores à migração (para etapa futura)
+- **Selo giratório extrapola a largura no celular:** em `/identidade-visual`, `/site-para-pequenas-empresas` e `/diagnostico`, o `img.selo` animado avança de 8 a 25 px além da borda (conforme o ângulo da rotação), gerando rolagem horizontal leve. Acontece igualmente na produção, portanto não foi introduzido pela migração. Corrigir na fase de componentes, num commit próprio.
+
+## Riscos avaliados e aceitos temporariamente
+### `npm audit`: 4 alertas de severidade moderada (17/12/2026)
+- **Origem única:** `css-what` 7.0.0, pela cadeia `astro 7.5.2 → svgo 4.1.0 → css-select 6.0.0 → css-what`. Os 4 alertas (`css-what`, `css-select`, `svgo`, `astro`) são o mesmo problema.
+- **Avisos:** GHSA-4x64-245j-54h4 (injeção de CSS em seletores), GHSA-2xp8-p559-r942 e GHSA-9j36-46c5-8qff (estouro de pilha com seletores muito aninhados). CVSS 5.3.
+- **Risco de exploração:** considerado baixo no contexto atual, pois o recurso associado à dependência vulnerável não está habilitado e não há fluxo de upload de SVG por usuários. A avaliação deverá ser revista quando houver atualização compatível do Astro/SVGO ou mudança na configuração.
+- **Correção:** ainda não existe sem risco. A versão corrigida (`css-what` 8.1.0) é uma versão major nova, e o `svgo` 4.1.0 (o mais recente) ainda exige a 7.x.
+- **Não usar `npm audit fix --force`:** ele "corrige" voltando o Astro para a 5.15.9, duas versões major atrás.
+- **Não usar `overrides` para forçar a 8.1.0:** só silencia o alerta, com risco de quebrar o `svgo`.
+- **Condições para manter o risco aceito:** não ligar o `svgOptimizer`; rodar `npm audit` a cada atualização do Astro ou do `svgo` e reavaliar quando houver versão corrigida.
+
+## Diário da migração
+Cada dificuldade, a causa, a solução e o que vira regra para os sites de clientes.
+
+| # | Dificuldade | Causa | Solução | Regra para sites de clientes |
+|---|---|---|---|---|
+| 1 | Pasta de arquivos de trabalho publicada em produção | O site estático publicava a raiz inteira, e o `.vercelignore` só ignorava `cms/` | No Astro, só `public/` e as páginas vão para o ar | Não guardar arquivos de trabalho em pastas publicadas; conferir o que foi ao ar no primeiro deploy |
+| 2 | Ordem dos scripts de consentimento | O Astro agrupa e reordena os `<script>` | `is:inline` em todos os scripts de rastreamento | Consentimento e rastreadores sempre com `is:inline`, no `<head>` |
+| 3 | Diagnóstico sem como ser testado na prévia | As chaves da Anthropic e da Resend existem só em Production | Teste adiado; decidir sobre chaves de Preview limitadas à branch | Definir, na criação do projeto, quais variáveis existem em Preview |
+| 4 | Push bloqueado a partir do ambiente do Claude | O ambiente só permite baixar do GitHub | Push feito pelo GitHub Desktop | Publicação sempre feita pela pessoa responsável pelo projeto |
+| 5 | Sem acesso ao painel da Vercel para conferir as prévias | Não foi possível localizar o app autenticador do 2FA | Prévia validada pela API da Vercel, que acessa deploys protegidos | Guardar 2FA e códigos de recuperação de cada conta em um gerenciador de senhas, nunca no repositório ou na documentação |
+| 6 | Versão do Node "solta" | `engines` com `>=` deixava a Vercel trocar de versão major sozinha | `engines` fixado em `26.x` e `.nvmrc` com `26` | Todo projeto nasce com a versão LTS do Node fixada |
+| 7 | 4 alertas do `npm audit` | `css-what` antigo dentro do `svgo` (opcional no Astro) | Risco avaliado e aceito temporariamente (ver acima) | Avaliar se o código vulnerável roda de fato antes de "corrigir"; nunca usar `audit fix --force` sem revisar |
+| 8 | Prévias protegidas por login | A proteção da Vercel cobre todos os domínios `*.vercel.app` | Testes por navegador logado ou pela API da Vercel | Ferramentas externas (Meta, validadores de SEO) não acessam a prévia; testá-las só no domínio final |
+| 9 | Link de compartilhamento criado sem aviso | As consultas a prévias protegidas pela API da Vercel criam ou reutilizam automaticamente um link temporário (23 h) que dá acesso a quem o tiver | Link usado só durante a inspeção e revogado ao final, sem gerar outro; o deploy ficou sem nenhum link ativo | Avisar antes de consultar prévias protegidas pela API; usar o link só pelo tempo necessário, nunca compartilhá-lo e revogá-lo ao terminar |
