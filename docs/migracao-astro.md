@@ -46,7 +46,8 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 5. [x] Validar a fundação numa prévia da Vercel (build, rotas e inspeção visual em desktop e celular)
 6. [ ] Migrar a estrutura visual (menu, rodapé, aviso de cookies) e as páginas estáticas
    - [x] 6a: componentes `Nav`, `Footer` e `CookieBanner` e a página-piloto `/projetos/divina` (HTML normalizado idêntico; idêntica pixel a pixel em desktop e celular; testes de navegação e consentimento aprovados; confirmada também na prévia da Vercel do commit `75a2229`)
-   - [ ] 6b: `/identidade-visual` (validada localmente: HTML normalizado idêntico, JSON-LD idêntico e válido, idêntica pixel a pixel em desktop e celular, navegação e consentimento aprovados; falta a prévia da Vercel)
+   - [x] 6b: `/identidade-visual` (HTML normalizado idêntico, JSON-LD idêntico e válido com `Service`, `FAQPage` e `BreadcrumbList`, idêntica pixel a pixel em desktop e celular, navegação e consentimento aprovados; confirmada também na prévia da Vercel do commit `a5a612a`)
+   - [ ] 6c: `/site-para-pequenas-empresas` (validada localmente: HTML normalizado idêntico, JSON-LD idêntico e válido, `data-svc` preservado, idêntica pixel a pixel em desktop e celular, navegação e consentimento aprovados; falta a prévia da Vercel)
 7. [ ] Validar antes de mexer no diagnóstico e no blog
 
 ## Validação da fundação na prévia (17/12/2026)

@@ -15,7 +15,7 @@ import {createHash} from 'node:crypto';
 const BASE = process.env.BASELINE || 'baseline-pre-astro';
 const DIST = 'dist';
 // Páginas já convertidas para src/pages/*.astro (caminho igual no build e na referência)
-const MIGRADAS = new Set(['projetos/divina.html', 'identidade-visual.html']);
+const MIGRADAS = new Set(['projetos/divina.html', 'identidade-visual.html', 'site-para-pequenas-empresas.html']);
 // O que não era servido como arquivo estático no site antigo (código, CMS, configuração)
 const FORA = [/^api\//, /^cms\//, /^_arquivos-de-trabalho\//, /^\./, /^(package(-lock)?\.json|vercel\.json)$/];
 // Novos no build que são esperados nesta fase
