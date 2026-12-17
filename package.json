@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/layout-blog.mjs --verificar",
+    "layout:blog": "astro build && node scripts/layout-blog.mjs --gerar",
     "preview": "astro preview",
     "check:paridade": "node scripts/paridade.mjs"
   },

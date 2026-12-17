@@ -1,0 +1,11 @@
+---
+// Página-modelo do layout do blog. Não é publicada: o build a renderiza com marcadores no lugar dos
+// campos, e scripts/layout-blog.mjs a recorta em api/_layout.js (cabeçalho, menu e rodapé que a
+// função api/blog.js usa) e a apaga de dist/. Ver docs/migracao-astro.md, "Layout do blog".
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="@@TITLE@@" description="@@DESC@@" path="/@@URL@@" ogImage="/@@OG@@">
+<Fragment slot="head">@@EXTRA@@</Fragment>
+<Fragment slot="estilos">@@STYLE@@</Fragment>
+@@CORPO@@
+</BaseLayout>
