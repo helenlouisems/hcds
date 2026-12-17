@@ -9,11 +9,15 @@ interface Props {
   description: string;
   path: string; // caminho canônico, por exemplo "/" ou "/identidade-visual"
   ogImage?: string;
-  noindex?: boolean;
+  noindex?: boolean; // gera <meta name="robots" content="noindex, nofollow">
+  // Conteúdo exato do <meta name="robots">, para preservar a diretiva original de uma página
+  // migrada (por exemplo, robots="noindex"). Quando informada, substitui o padrão de noindex.
+  robots?: string;
   bodyClass?: string;
   ancorasLocais?: boolean; // só a home usa âncoras locais no menu (#servicos)
 }
-const {title, description, path, ogImage = '/img/og-hellou.jpg', noindex = false, bodyClass, ancorasLocais = false} = Astro.props;
+const {title, description, path, ogImage = '/img/og-hellou.jpg', noindex = false, robots, bodyClass, ancorasLocais = false} = Astro.props;
+const robotsMeta = robots ?? (noindex ? 'noindex, nofollow' : undefined);
 const canonical = new URL(path, Astro.site).href;
 const og = new URL(ogImage, Astro.site).href;
 ---
@@ -24,7 +28,7 @@ const og = new URL(ogImage, Astro.site).href;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-{noindex && <meta name="robots" content="noindex, nofollow">}
+{robotsMeta && <meta name="robots" content={robotsMeta}>}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Hellou Creative Design Studio">
