@@ -32,16 +32,14 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2E3GCW7FXT"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var hcOk=null;try{hcOk=localStorage.getItem('hellou-cookies')}catch(_){}gtag('consent','default',{analytics_storage:hcOk==='sim'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());var hcIn=null;try{var q=new URLSearchParams(location.search).get('interno');if(q==='1')localStorage.setItem('hellou-interno','sim');if(q==='0')localStorage.removeItem('hellou-interno');hcIn=localStorage.getItem('hellou-interno')}catch(_){}gtag('config','G-2E3GCW7FXT',hcIn==='sim'?{traffic_type:'internal'}:{});</script>
-<script>window.hcClarity=function(id){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);};try{if(localStorage.getItem('hellou-cookies')==='sim')hcClarity("zl5tcz0uqs")}catch(_){}</script>
+<script src="/js/consent.js?v=1"></script>
 <!-- ===== /Monitoramento ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&display=swap" rel="stylesheet">
 <link rel="preload" href="/fonts/palmore.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/mabry-pro-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=2">
 <style>
 /* hero */
 .hero{background-color:var(--off);background-image:linear-gradient(90deg,var(--lav) 1px,transparent 1px);background-size:calc(100% / 12) 100%}
@@ -411,10 +409,10 @@
   <p class="big"><img src="/img/logo-hellou.svg" width="66" height="18" alt="Hellou" loading="lazy"></p>
 </footer>
 <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies de análise (Google Analytics e Microsoft Clarity) para entender como o site é usado e melhorá-lo. <a href="/privacidade">Saiba mais</a>.</p>
-  <div class="btns"><button class="no" type="button" data-c="nao">Recusar</button><button class="ok" type="button" data-c="sim">Aceitar</button></div>
+  <p>Usamos cookies opcionais de análise (Google Analytics e Microsoft Clarity), para entender como o site é usado e melhorá-lo, e de publicidade (Meta Pixel), para medir e direcionar os anúncios da Hellou no Facebook e no Instagram. Você escolhe o que liberar. <a href="/privacidade">Saiba mais</a>.</p>
+  <div class="btns"><button class="no" type="button" data-c="nenhum">Recusar opcionais</button><button class="no" type="button" data-c="analise">Só análise</button><button class="ok" type="button" data-c="todos">Aceitar todos</button></div>
 </div>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=2" defer></script>
 <script>
 (function(){
   /* ficha de sinais */

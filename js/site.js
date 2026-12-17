@@ -2,8 +2,9 @@
 (function () {
   var mark = window.hcMark = function (name, data) {
     data = data || {};
-    try { if (window.gtag) gtag('event', name, data); } catch (_) {}
-    try { if (window.clarity) { clarity('event', name); Object.keys(data).forEach(function (k) { clarity('set', k, String(data[k])); }); } } catch (_) {}
+    var analise = !!(window.hcConsent && hcConsent.permitido('analytics'));
+    try { if (analise && window.gtag) gtag('event', name, data); } catch (_) {}
+    try { if (analise && window.clarity) { clarity('event', name); Object.keys(data).forEach(function (k) { clarity('set', k, String(data[k])); }); } } catch (_) {}
     try { if (window.va) va('event', Object.assign({name: name}, data)); } catch (_) {}
   };
   document.addEventListener('click', function (e) {
@@ -27,18 +28,7 @@
   var nav = document.querySelector('.nav');
   if (nav) { var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); }; window.addEventListener('scroll', onScroll, {passive: true}); onScroll(); }
 
-  /* aviso de cookies (LGPD) */
-  var ck = document.getElementById('cookie');
-  if (ck) {
-    var choice = null; try { choice = localStorage.getItem('hellou-cookies'); } catch (_) {}
-    if (!choice) ck.hidden = false;
-    ck.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-c]'); if (!b) return;
-      var v = b.dataset.c; try { localStorage.setItem('hellou-cookies', v); } catch (_) {}
-      ck.hidden = true;
-      if (v === 'sim') { try { gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (_) {} try { hcClarity('zl5tcz0uqs'); } catch (_) {} }
-    });
-  }
+  /* aviso de cookies (LGPD): escolhas, revogação e carregamento ficam em /js/consent.js */
 
   /* entrada suave ao rolar */
   var targets = document.querySelectorAll('[data-reveal]');

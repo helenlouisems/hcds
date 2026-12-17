@@ -32,6 +32,7 @@ p,li{max-width:68ch}
 footer{background:#C7B73E;color:#8C162C;border-top:1px solid #000;padding:32px;text-align:center;font:700 12px "Anonymous Pro",monospace;letter-spacing:.12em;text-transform:uppercase}
 footer a{color:#8C162C}
 </style>
+<script src="/js/consent.js?v=1" data-apenas-gestao></script>
 </head>
 <body>
 <div class="sys">● Hellou Creative Design Studio · Belo Horizonte</div>
@@ -52,14 +53,15 @@ footer a{color:#8C162C}
 <li><strong>Dados de navegação</strong>, de forma agregada, para entender como o site é usado:
   <ul>
   <li><strong>Vercel Web Analytics e Speed Insights</strong>: contagem de visitas e desempenho das páginas, sem cookies e sem identificar você.</li>
-  <li><strong>Google Analytics 4</strong>: páginas visitadas, origem da visita, tipo de aparelho e cliques em botões. Usa cookies apenas se você aceitar no aviso do site; sem o aceite, o Google recebe somente sinais sem cookies.</li>
-  <li><strong>Microsoft Clarity</strong>: mapas de calor e gravações da navegação (cliques e rolagem), para encontrar partes do site que confundem. Só é carregado se você aceitar os cookies.</li>
+  <li><strong>Google Analytics 4</strong>: páginas visitadas, origem da visita, tipo de aparelho e cliques em botões. Só é carregado se você escolher “Só análise” ou “Aceitar todos” no aviso do site.</li>
+  <li><strong>Microsoft Clarity</strong>: mapas de calor e gravações da navegação (cliques e rolagem), para encontrar partes do site que confundem. Só é carregado se você escolher “Só análise” ou “Aceitar todos” no aviso do site.</li>
+  <li><strong>Meta Pixel (Facebook e Instagram)</strong>: registra as visitas às páginas para medir os resultados dos anúncios da Hellou no Facebook e no Instagram e mostrar anúncios a quem já visitou o site. Usa cookies e só é carregado se você escolher “Aceitar todos” no aviso do site.</li>
   </ul>
 </li>
 </ul>
 
 <h2>Para que usamos</h2>
-<p>Para responder seus pedidos de orçamento e conversas, e para melhorar o site. Não vendemos dados, não usamos para publicidade e não compartilhamos com ninguém além das ferramentas citadas acima, que processam os dados em nosso nome.</p>
+<p>Para responder seus pedidos de orçamento e conversas, para melhorar o site e, se você aceitar os cookies de publicidade, para medir e direcionar os anúncios da Hellou no Facebook e no Instagram. Não vendemos dados e não compartilhamos com ninguém além das ferramentas citadas acima, que processam os dados em nosso nome.</p>
 
 <h2>Por quanto tempo</h2>
 <p>Conversas e e-mails ficam guardados enquanto houver relação comercial ou necessidade legal. Os dados de navegação seguem os prazos de retenção configurados em cada ferramenta.</p>
@@ -68,10 +70,10 @@ footer a{color:#8C162C}
 <p>Você pode pedir acesso, correção ou exclusão dos seus dados, saber com quem foram compartilhados e revogar seu consentimento a qualquer momento, escrevendo para <a href="mailto:contato@hcdstudio.com.br">contato@hcdstudio.com.br</a>.</p>
 
 <h2>Cookies</h2>
-<p>Você escolhe no aviso que aparece na primeira visita. Para mudar a escolha, clique abaixo; o aviso volta a aparecer na página inicial.</p>
-<p><button class="btn" type="button" id="reset" style="border:0;cursor:pointer">Rever minha escolha de cookies</button> <span id="ok" class="mono" hidden>Pronto. O aviso vai aparecer de novo.</span></p>
+<p>Você escolhe no aviso que aparece na primeira visita: aceitar todos (análise e publicidade), só análise ou recusar os opcionais. A escolha vale por 12 meses; depois disso, o aviso aparece de novo. Para mudar antes, clique abaixo: apagamos a sua escolha e os cookies opcionais deste site, e o aviso volta a aparecer na próxima página que você abrir.</p>
+<p><button class="btn" type="button" id="reset" style="border:0;cursor:pointer">Rever minha escolha de cookies</button> <span id="ok" class="mono" role="status" aria-live="polite"></span></p>
 </main>
-<script>document.getElementById('reset').addEventListener('click',function(){try{localStorage.removeItem('hellou-cookies')}catch(_){}document.getElementById('ok').hidden=false;});</script>
+<script>(function(){var ok=document.getElementById('ok'),d=function(t){return new Date(t).toLocaleDateString('pt-BR')};try{var e=hcConsent.escolha();if(e)ok.textContent='Sua escolha atual: '+(e.publicidade?'análise e publicidade':e.analise?'só análise':'nenhum cookie opcional')+', válida até '+d(e.ate)+'.'}catch(_){}document.getElementById('reset').addEventListener('click',function(){try{hcConsent.revogar()}catch(_){try{['hellou-analytics','hellou-marketing','hellou-cookies'].forEach(function(k){localStorage.removeItem(k)})}catch(_){}}ok.textContent='Pronto. Sua escolha foi apagada e os cookies opcionais foram removidos. O aviso vai aparecer de novo.'});})();</script>
 <footer><a href="/">Voltar ao início</a> · <a href="https://www.instagram.com/hellou.creativedesign/">Instagram</a> · <a href="mailto:contato@hcdstudio.com.br">contato@hcdstudio.com.br</a></footer>
 </body>
 </html>

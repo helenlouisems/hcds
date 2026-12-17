@@ -87,7 +87,7 @@ footer .big img{display:block;width:100%;height:auto}
 /* cookies */
 .cookie{position:fixed;z-index:50;left:16px;right:16px;bottom:16px;max-width:520px;background:var(--pap);border:1px solid var(--black);box-shadow:6px 6px 0 var(--wine);padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
 .cookie[hidden]{display:none}
-.cookie .btns{display:flex;gap:10px}
+.cookie .btns{display:flex;flex-wrap:wrap;gap:10px}
 .cookie button{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border:1px solid var(--black);cursor:pointer;background:var(--pap)}
 .cookie .ok{background:var(--wine);color:var(--pap);border-color:var(--wine)}
 
