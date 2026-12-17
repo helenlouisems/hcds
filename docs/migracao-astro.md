@@ -21,6 +21,7 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 | Banco de dados | Nenhum (sem Supabase sem necessidade comprovada) |
 | Diagnóstico | Preservar a lógica atual, sem refatoração durante a migração |
 | Analytics | Preservar os IDs (GA4 `G-2E3GCW7FXT`, Clarity `zl5tcz0uqs`, Pixel `2707347273038744`) e validar os eventos |
+| Privacidade e 404 | Ficam em `public/` como exceções estáticas deliberadas (decisão de 17/12/2026). Motivos: não usam o `BaseLayout` nem os componentes compartilhados; formam uma família própria (mesma barra superior, cabeçalho e rodapé, e quase o mesmo CSS); converter só para uniformizar a tecnologia acrescentaria uma camada nova, inclusive na página que gerencia o consentimento, sem benefício proporcional; mantidas em `public/`, seguem protegidas pela verificação byte a byte. A 404 do blog continua gerada por `api/blog.js`. Revisar quando o texto da política precisar mudar (revisão de privacidade) ou no fim da migração, como etapa de refatoração própria, se fizer sentido unificar as duas num layout simples |
 
 ## Regras
 1. Nada de deploy de produção enquanto a equivalência funcional não estiver comprovada.
@@ -61,6 +62,18 @@ Prévia da branch `astro` (commit `de1c47b`), protegida por login da Vercel e co
 - [x] Inspeção visual comparativa com a produção em desktop (1440×900) e celular (390×844), nas 9 páginas: mesmas alturas, imagens, fontes e status; única diferença é a barra de comentários da Vercel, que só existe em prévias
 - [ ] Envio dos formulários, consentimento com os scripts reais e Lighthouse (no domínio final ou numa próxima prévia)
 - [ ] `waitUntil` do diagnóstico com os dois e-mails (depende de chaves no ambiente Preview)
+
+## Alterações aprovadas no verificador de paridade
+A regra continua sendo identidade byte a byte com a referência `baseline-pre-astro` para tudo que não foi migrado. Uma mudança intencional num desses arquivos (por exemplo, o texto da `/privacidade`) só passa se estiver registrada em `scripts/alteracoes-aprovadas.json`:
+
+- **Uma entrada por arquivo e por versão:** caminho exato, relativo à raiz do site (a mesma forma usada em `MIGRADAS` e no relatório, por exemplo `privacidade.html`), sem curinga, prefixo, `./`, `../`, barra invertida ou caminho absoluto.
+- **Presa a dois hashes:** `sha256_referencia` (o arquivo na referência) e `sha256_aprovado` (a versão exata aprovada), com 64 caracteres hexadecimais minúsculos. Qualquer outra versão do arquivo reprova.
+- **Rastreável:** `motivo`, `autorizado_por`, `data` (AAAA-MM-DD) e `retirar_quando` são obrigatórios; valores de exemplo como `<preencher>` são rejeitados, assim como propriedades desconhecidas e tipos errados.
+- **Reprovam também:** entrada duplicada (inclusive caminho equivalente com maiúsculas diferentes), entrada para arquivo que não existe na referência, entrada para página migrada (consultando a própria lista `MIGRADAS`), entrada cujo `sha256_referencia` não bate e entrada não utilizada (o arquivo voltou a ser igual à referência ou a versão aprovada é igual à referência). Assim a lista não acumula exceções esquecidas.
+- **Transparência:** cada execução informa o registro usado, "lista vazia" ou o número de entradas, e cada alteração aprovada utilizada, com motivo e autorização.
+- **Como criar uma entrada:** `node scripts/paridade.mjs --propor <arquivo>` só consulta (não grava nada nem altera o `dist`): mostra os dois hashes, o tamanho de cada versão e a diferença, e imprime a proposta de entrada. A inclusão no registro é manual, revisada e feita em commit.
+- **Como retirar:** apagar a entrada quando o arquivo voltar ao original ou quando a referência for atualizada (por exemplo, depois do merge na `main`); nesses casos o verificador já reprova até a entrada ser retirada.
+- **Testes:** a variável `ALTERACOES_APROVADAS` substitui o registro só para testes, e o relatório avisa quando isso acontece. A execução normal (`npm run check:paridade`) não precisa de nenhuma variável ou parâmetro.
 
 ## Pendências anteriores à migração (para etapa futura)
 - **Selo giratório extrapola a largura no celular:** em `/identidade-visual`, `/site-para-pequenas-empresas` e `/diagnostico`, o `img.selo` animado avança de 8 a 25 px além da borda (conforme o ângulo da rotação), gerando rolagem horizontal leve. Acontece igualmente na produção, portanto não foi introduzido pela migração. Corrigir na fase de componentes, num commit próprio.
