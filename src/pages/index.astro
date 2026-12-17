@@ -1,46 +1,29 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hellou Creative Design Studio · Marca e sites em Belo Horizonte</title>
-<meta name="description" content="Seu negócio cresceu. Sua marca precisa acompanhar. A Hellou conecta estratégia, identidade e experiência digital para pequenas e médias empresas em Belo Horizonte e todo o Brasil.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Hellou Creative Design Studio">
-<meta property="og:url" content="https://hcdstudio.com.br/">
-<meta property="og:title" content="Hellou Creative Design Studio · Marca e sites em Belo Horizonte">
-<meta property="og:description" content="Seu negócio cresceu. Sua marca precisa acompanhar. A Hellou conecta estratégia, identidade e experiência digital para pequenas e médias empresas em Belo Horizonte e todo o Brasil.">
-<meta property="og:image" content="https://hcdstudio.com.br/img/og-hellou.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hcdstudio.com.br/img/og-hellou.jpg">
-<meta name="theme-color" content="#8C162C">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://hcdstudio.com.br/">
-<script type="application/ld+json">
+---
+// Home · página migrada para Astro (fase 6d).
+// Conteúdo, CSS, os três JSON-LD e o script próprio copiados de public/index.html sem alterações.
+// CSS, JSON-LD e script com is:inline: o Astro não aplica escopo nem reescreve o conteúdo.
+// O script fica no espaço "scripts" do layout, depois do site.js, como no original.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Hellou Creative Design Studio · Marca e sites em Belo Horizonte"
+  description="Seu negócio cresceu. Sua marca precisa acompanhar. A Hellou conecta estratégia, identidade e experiência digital para pequenas e médias empresas em Belo Horizonte e todo o Brasil."
+  path="/"
+  ogImage="/img/og-hellou.jpg"
+  ancorasLocais
+>
+<Fragment slot="head">
+<script type="application/ld+json" is:inline>
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://hcdstudio.com.br/#estudio","name":"Hellou Creative Design Studio","alternateName":"Hellou","url":"https://hcdstudio.com.br/","logo":"https://hcdstudio.com.br/apple-touch-icon.png","image":"https://hcdstudio.com.br/img/og-hellou.jpg","description":"Estratégia de marca, identidade visual e experiência digital para pequenas e médias empresas em crescimento.","telephone":"+55-31-99544-8017","email":"contato@hcdstudio.com.br","address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Belo Horizonte"},{"@type":"Country","name":"Brasil"}],"founder":{"@type":"Person","name":"Helen Louise"},"sameAs":["https://www.instagram.com/hellou.creativedesign/"],"knowsAbout":["Estratégia de marca","Branding","Identidade visual","Experiência digital","Criação de sites"]}
 </script>
-<script type="application/ld+json">
+<script type="application/ld+json" is:inline>
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://hcdstudio.com.br/#site","name":"Hellou Creative Design Studio","alternateName":["Hellou","Hellou Studio"],"url":"https://hcdstudio.com.br/","inLanguage":"pt-BR","publisher":{"@id":"https://hcdstudio.com.br/#estudio"}}
 </script>
-<script type="application/ld+json">
+<script type="application/ld+json" is:inline>
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo leva um projeto?","acceptedAnswer":{"@type":"Answer","text":"Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho."}},{"@type":"Question","name":"Como começa?","acceptedAnswer":{"@type":"Answer","text":"Por uma conversa. Você conta onde o negócio está e onde quer chegar, eu faço perguntas (muitas) e, se fizer sentido trabalharmos juntos, a proposta chega com escopo, etapas e investimento."}},{"@type":"Question","name":"Vocês atendem só em Belo Horizonte?","acceptedAnswer":{"@type":"Answer","text":"O estúdio é de BH, mas o trabalho funciona do mesmo jeito para qualquer lugar do Brasil. As conversas acontecem por vídeo, e a estratégia não precisa de CEP."}},{"@type":"Question","name":"Preciso ter a marca pronta para fazer o site?","acceptedAnswer":{"@type":"Answer","text":"Não. Se a marca ainda não acompanha o negócio, o Brand & Digital Experience começa por ela e só depois chega à página. Se ela já está resolvida, partimos dela."}},{"@type":"Question","name":"Vou poder escolher entre opções?","acceptedAnswer":{"@type":"Answer","text":"Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto."}},{"@type":"Question","name":"O que eu recebo no final?","acceptedAnswer":{"@type":"Answer","text":"A marca completa, com o guia de uso e os arquivos para cada aplicação. No caso do site, ele já publicado e funcionando."}},{"@type":"Question","name":"Vocês fazem só o logo?","acceptedAnswer":{"@type":"Answer","text":"Não. Um logo sozinho resolve pouco: quando o negócio cresceu, o que falta quase sempre é o que vem antes dele, como posicionamento, tom de voz e o jeito de se apresentar. Por isso, todo projeto começa pela estratégia."}},{"@type":"Question","name":"E depois que o site fica pronto?","acceptedAnswer":{"@type":"Answer","text":"Para os sites que a Hellou cria, existe o Digital Care: um acompanhamento mensal para manter o site atualizado, medir o que acontece nele e trabalhar junto com quem cuida dos seus anúncios."}}]}
 </script>
-<!-- ===== Monitoramento Hellou ===== -->
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<script src="/js/consent.js?v=1"></script>
-<!-- ===== /Monitoramento ===== -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&display=swap" rel="stylesheet">
-<link rel="preload" href="/fonts/palmore.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/mabry-pro-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
+</Fragment>
+<style is:inline slot="estilos">
 /* hero */
 .hero{background-color:var(--off);background-image:linear-gradient(90deg,var(--lav) 1px,transparent 1px);background-size:calc(100% / 12) 100%}
 .hero .top{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;padding-top:56px;padding-bottom:40px}
@@ -180,22 +163,6 @@
 .faq details p{padding:0 0 24px;max-width:64ch;font-size:17px;color:var(--ink)}
 .svc .mais{display:inline-block;margin-top:16px}
 </style>
-</head>
-<body>
-<a class="sr" href="#conteudo">Pular para o conteúdo</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="/"><img src="/img/logo-hellou.svg" width="117" height="32" alt="Hellou, página inicial"></a>
-    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul class="mono" id="menu">
-      <li><a href="#servicos">[01] Serviços</a></li>
-      <li><a href="#projetos">[02] Projetos</a></li>
-      <li><a href="#sobre">[03] Sobre</a></li>
-      <li><a href="/blog">[04] Conteúdo</a></li>
-    </ul>
-    <a class="btn" href="#contato">Vamos conversar <span class="arr">→</span></a>
-  </div>
-</header>
 <main id="conteudo">
 <section class="hero" id="topo">
   <div class="wrap top">
@@ -396,24 +363,8 @@
   </div>
 </section>
 </main>
-<footer>
-  <div class="wrap row mono">
-    <span>Estratégia · Identidade · Experiência digital</span>
-    <span style="display:flex;flex-wrap:wrap;gap:8px 20px">
-      <a href="https://wa.me/5531995448017?text=Oi%2C%20Helen%21%20Vim%20pelo%20site%20da%20Hellou." target="_blank" rel="noopener">WhatsApp (31) 99544-8017</a>
-      <a href="https://www.instagram.com/hellou.creativedesign/" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="mailto:contato@hcdstudio.com.br">contato@hcdstudio.com.br</a>
-    </span>
-    <span>© 2026 · Belo Horizonte, MG · <a href="/privacidade">Privacidade</a></span>
-  </div>
-  <p class="big"><img src="/img/logo-hellou.svg" width="66" height="18" alt="Hellou" loading="lazy"></p>
-</footer>
-<div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies opcionais de análise (Google Analytics e Microsoft Clarity), para entender como o site é usado e melhorá-lo, e de publicidade (Meta Pixel), para medir e direcionar os anúncios da Hellou no Facebook e no Instagram. Você escolhe o que liberar. <a href="/privacidade">Saiba mais</a>.</p>
-  <div class="btns"><button class="no" type="button" data-c="nenhum">Recusar opcionais</button><button class="no" type="button" data-c="analise">Só análise</button><button class="ok" type="button" data-c="todos">Aceitar todos</button></div>
-</div>
-<script src="/js/site.js?v=2" defer></script>
-<script>
+<Fragment slot="scripts">
+<script is:inline>
 (function(){
   /* ficha de sinais */
   var bs=[].slice.call(document.querySelectorAll('#sinais button')),n=document.getElementById('n-sinais'),v=document.getElementById('veredito');
@@ -468,5 +419,5 @@
   }).catch(function(){});
 })();
 </script>
-</body>
-</html>
+</Fragment>
+</BaseLayout>
