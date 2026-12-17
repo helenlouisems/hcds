@@ -287,7 +287,7 @@
 (function(){
   var f=document.getElementById('form-diag'),ps=[].slice.call(f.querySelectorAll('.passo')),i=0;
   var seguir=document.getElementById('p-seguir'),voltar=document.getElementById('p-voltar'),m=document.getElementById('diag-msg');
-  var barra=document.getElementById('p-barra'),pn=document.getElementById('p-n'),inicio=false;
+  var barra=document.getElementById('p-barra'),pn=document.getElementById('p-n'),inicio=false,leadMeta=false;
   function msg(t){m.textContent=t;m.classList.toggle('on',!!t)}
   function v(n){var e=f.elements[n];if(!e)return'';if(e.value!==undefined&&!(e instanceof RadioNodeList))return e.value.trim();return e.value||''}
   function mostra(n){ps.forEach(function(p,k){p.classList.toggle('on',k===n)});i=n;pn.textContent=n+1;barra.style.width=((n+1)/3*100)+'%';
@@ -312,6 +312,8 @@
     fetch('/api/diagnostico',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
       .then(function(){if(window.hcMark)hcMark('generate_lead',{origem:'diagnostico',segmento:d.segmento});
+        /* Meta Pixel: Lead sem dados pessoais, só com consentimento de publicidade e uma vez por página */
+        try{if(!leadMeta&&window.hcConsent&&hcConsent.permitido('marketing')&&typeof window.fbq==='function'){leadMeta=true;fbq('track','Lead')}}catch(_){}
         document.getElementById('feito-t').textContent='Valeu, '+d.nome.split(' ')[0]+'! Seu mini diagnóstico está sendo feito e chega no seu e-mail em alguns minutos. Se não aparecer, olhe a caixa de promoções.';
         f.hidden=true;document.querySelector('.ficha-d .hd').lastChild.textContent='✓';barra.style.width='100%';document.getElementById('diag-feito').classList.add('on')})
       .catch(function(){msg('Não conseguimos enviar agora. Tenta de novo em instantes ou chama a gente no WhatsApp: (31) 99544-8017.')})
