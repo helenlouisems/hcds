@@ -8,7 +8,9 @@
 (function () {
   'use strict';
   var GA = 'G-2E3GCW7FXT', CLARITY = 'zl5tcz0uqs';
-  var VERSAO = 1, VALIDADE = 365 * 864e5; // 12 meses
+  var VERSAO = 2, VALIDADE = 365 * 864e5; // 12 meses
+  /* VERSAO 2 (dez/2026): o aviso passou a incluir o Vercel Web Analytics na análise e a descrever o Meta Pixel só como medição.
+     Mudança relevante nas ferramentas ou finalidades = aumentar VERSAO: escolhas de versões anteriores deixam de valer. */
   var CHAVE = {analytics: 'hellou-analytics', marketing: 'hellou-marketing'};
   var ANTIGA = 'hellou-cookies';
   var COOKIES = {
