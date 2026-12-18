@@ -358,7 +358,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <label>MOMENTO DO NEGÓCIO<select name="momento"><option>Crescendo e a marca não acompanhou</option><option>Reposicionando ou mudando de fase</option><option>Lançando algo novo</option><option>Outro</option></select></label>
       <label class="full">MENSAGEM<textarea name="mensagem" rows="4"></textarea></label>
       <button class="btn full" type="submit">Enviar pelo WhatsApp <span class="arr">→</span></button>
-      <div class="ok" id="form-ok" role="status" tabindex="-1" hidden><p><strong>Seu WhatsApp está sendo aberto com as informações do projeto.</strong> Revise a mensagem e toque em enviar para concluir o contato.</p><p class="alt">Não abriu? <a id="ok-web" href="#" target="_blank" rel="noopener">Abrir no WhatsApp Web</a> · <button type="button" id="ok-copiar">Copiar mensagem</button> · <a id="ok-mail" href="#">Enviar por e-mail</a></p></div>
+      <div class="ok" id="form-ok" role="status" tabindex="-1" hidden><p><strong>Seu WhatsApp está sendo aberto com as informações do projeto.</strong> Revise a mensagem e toque em enviar para concluir o contato.</p><p class="alt">Não abriu? <button type="button" id="ok-web">Abrir no WhatsApp Web</button> · <button type="button" id="ok-copiar">Copiar mensagem</button> · <button type="button" id="ok-mail">Enviar por e-mail</button></p></div>
     </form>
   </div>
 </section>
@@ -396,8 +396,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     var q=encodeURIComponent(t);
     window.open('https://wa.me/5531995448017?text='+q,'_blank','noopener');
     var ok=document.getElementById('form-ok');
-    document.getElementById('ok-web').href='https://web.whatsapp.com/send?phone=5531995448017&text='+q;
-    document.getElementById('ok-mail').href='mailto:contato@hcdstudio.com.br?subject='+encodeURIComponent('Contato pelo site · '+d.get('nome'))+'&body='+q;
+    document.getElementById('ok-web').onclick=function(){window.open('https://web.whatsapp.com/send?phone=5531995448017&text='+q,'_blank','noopener')};
+    document.getElementById('ok-mail').onclick=function(){location.href='mailto:contato@hcdstudio.com.br?subject='+encodeURIComponent('Contato pelo site · '+d.get('nome'))+'&body='+q};
     var cp=document.getElementById('ok-copiar');
     cp.onclick=function(){var done=function(){cp.textContent='Mensagem copiada ✓'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}a.remove()}};
     ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'nearest',behavior:'smooth'});
