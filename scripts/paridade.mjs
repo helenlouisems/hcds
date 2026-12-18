@@ -25,7 +25,7 @@ const MIGRADAS = new Set(['projetos/divina.html', 'identidade-visual.html', 'sit
 // O que não era servido como arquivo estático no site antigo (código, CMS, configuração)
 const FORA = [/^api\//, /^cms\//, /^_arquivos-de-trabalho\//, /^\./, /^(package(-lock)?\.json|vercel\.json)$/];
 // Novos no build que são esperados nesta fase
-const NOVOS_OK = [/^fundacao\.html$/, /^_astro\//];
+const NOVOS_OK = [/^_astro\//];
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const git = (...a) => execFileSync('git', a, {maxBuffer: 1 << 30});

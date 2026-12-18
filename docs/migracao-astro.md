@@ -33,7 +33,7 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 ## Como a fundação está montada
 - `public/`: o site atual, sem alterações (páginas, CSS, JS, imagens, fontes, Studio). O Astro copia tudo para `dist/` como está.
 - `src/layouts/BaseLayout.astro`: `<head>` comum (monitoramento, `consent.js`, fontes, CSS). Todo `<script>` usa `is:inline` para manter a ordem de carregamento do consentimento.
-- `src/pages/fundacao.astro`: página técnica com `noindex`. **Apagar antes do merge.**
+- `src/pages/fundacao.astro`: página técnica com `noindex`, usada só para validar a fundação. **Removida antes do merge** (junto com a exceção `fundacao.html` em `NOVOS_OK` do `scripts/paridade.mjs`); nunca existiu em produção e nada a referenciava.
 - `api/`: funções da Vercel, intocadas (blog, posts, sitemap, diagnóstico). A exceção é `api/_layout.js`, que passou a ser gerado a partir do `BaseLayout` (ver "Layout do blog").
 - `vercel.json`: passa a declarar `framework: astro`, `npm ci`, `npm run build` e `dist`. Redirects, rewrites e cabeçalhos continuam iguais.
 - `scripts/paridade.mjs`: compara `dist/` com a tag de referência, byte a byte.
