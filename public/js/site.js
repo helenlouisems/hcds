@@ -7,11 +7,25 @@
     try { if (analise && window.clarity) { clarity('event', name); Object.keys(data).forEach(function (k) { clarity('set', k, String(data[k])); }); } } catch (_) {}
     try { if (window.va) va('event', Object.assign({name: name}, data)); } catch (_) {}
   };
+  /* Meta Pixel: Contact = intenção de contato pelo WhatsApp (não é conversa iniciada).
+     Só com consentimento de marketing e o Pixel carregado; sem fila: o que acontece antes do consentimento não é enviado depois.
+     Devolve true quando o evento foi enviado. */
+  var contato = window.hcContato = function (origem) {
+    try {
+      if (window.hcConsent && hcConsent.permitido('marketing') && typeof window.fbq === 'function') {
+        fbq('track', 'Contact', {content_name: 'whatsapp', content_category: origem});
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
     if (!a || a.dataset.form) return;
     var area = a.closest('section[id], header, footer');
-    mark('clique_whatsapp', {local: area ? (area.id || area.tagName.toLowerCase()) : 'site'});
+    var local = area ? (area.id || area.tagName.toLowerCase()) : 'site';
+    mark('clique_whatsapp', {local: local});
+    contato(local);
   });
 
   /* menu no celular */

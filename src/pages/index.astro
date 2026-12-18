@@ -386,12 +386,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){sel.selectedIndex=a.dataset.svc.indexOf('Digital')>-1?1:0})});
 
   /* formulário: abre o WhatsApp com a mensagem pronta */
-  var f=document.getElementById('form-contato');
+  var f=document.getElementById('form-contato'),contatoMeta=false;
   f.addEventListener('submit',function(e){
     e.preventDefault();var d=new FormData(f);
     if(!String(d.get('nome')||'').trim()){f.nome.focus();return}
     var t='Oi, Helen! Vim pelo site da Hellou.\nNome: '+d.get('nome')+(d.get('empresa')?'\nEmpresa: '+d.get('empresa'):'')+(d.get('email')?'\nE-mail: '+d.get('email'):'')+(d.get('site')?'\nSite/Instagram: '+d.get('site'):'')+'\nInteresse: '+d.get('servico')+'\nMomento: '+d.get('momento')+(d.get('mensagem')?'\n\n'+d.get('mensagem'):'');
     if(window.hcMark)hcMark('generate_lead',{servico:d.get('servico'),momento:d.get('momento'),sinais:marcados().length,nivel:niveis[nivel(marcados().length)]});
+    if(!contatoMeta&&window.hcContato&&hcContato('formulario'))contatoMeta=true; /* Meta Pixel Contact: no máximo um por carregamento */
     var q=encodeURIComponent(t);
     window.open('https://wa.me/5531995448017?text='+q,'_blank','noopener');
     var ok=document.getElementById('form-ok');
