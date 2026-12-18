@@ -109,6 +109,7 @@
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('consent', 'grant');
+      fbq('set', 'autoConfig', false, '2707347273038744'); // sem eventos automáticos (ex.: SubscribedButtonClick): só o que a política descreve
       fbq('init', '2707347273038744');
       fbq('track', 'PageView');
       /* End Meta Pixel Code */
