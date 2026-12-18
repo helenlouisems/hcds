@@ -5,7 +5,7 @@
     var analise = !!(window.hcConsent && hcConsent.permitido('analytics'));
     try { if (analise && window.gtag) gtag('event', name, data); } catch (_) {}
     try { if (analise && window.clarity) { clarity('event', name); Object.keys(data).forEach(function (k) { clarity('set', k, String(data[k])); }); } } catch (_) {}
-    try { if (window.va) va('event', Object.assign({name: name}, data)); } catch (_) {}
+    try { if (analise && window.va) va('event', Object.assign({name: name}, data)); } catch (_) {}
   };
   /* Meta Pixel: Contact = intenção de contato pelo WhatsApp (não é conversa iniciada).
      Só com consentimento de marketing e o Pixel carregado; sem fila: o que acontece antes do consentimento não é enviado depois.

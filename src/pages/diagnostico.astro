@@ -190,7 +190,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="sec pedido-sec" id="pedir"><div class="wrap"><p class="mono kicker" style="text-align:center" data-reveal>02 · Peça o seu</p><h2 class="h2" style="text-align:center;margin:14px 0 48px" data-reveal>Três passos, dois minutos</h2><div class="ficha-d" data-reveal>
   <div class="hd mono"><span>Pedido_de_diagnostico.txt</span><span><span id="p-n">1</span> / 3</span></div>
   <div class="barra" aria-hidden="true"><i id="p-barra"></i></div>
-  <form id="form-diag" novalidate>
+  <form id="form-diag" novalidate data-clarity-mask="true">
     <fieldset class="passo on" data-p="1" style="border:0;padding:0;margin:0">
       <h3>Primeiro, você</h3><p class="sub">Para quem a gente manda o relatório.</p>
       <div class="form-ed">
@@ -221,7 +221,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="msg" id="diag-msg" role="status" aria-live="polite"></p>
     <div class="nav-p"><button class="voltar" type="button" id="p-voltar" hidden>← Voltar</button><button class="btn" type="button" id="p-seguir">Continuar <span class="arr">→</span></button></div>
   </form>
-  <div class="feito" id="diag-feito" role="status" aria-live="polite">
+  <div class="feito" id="diag-feito" role="status" aria-live="polite" data-clarity-mask="true">
     <img class="selo spin" src="/img/selo-hellou.svg" width="110" height="110" alt="" aria-hidden="true">
     <h3>Pedido recebido!</h3>
     <p id="feito-t">Seu mini diagnóstico está sendo feito e chega no seu e-mail em alguns minutos. Se não aparecer, olhe a caixa de promoções.</p>

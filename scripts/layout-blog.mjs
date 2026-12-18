@@ -49,7 +49,7 @@ function recorta(texto, inicio, fim, onde) {
 // 2. Recortar os três trechos.
 let head = recorta(html, '<!DOCTYPE html>', '<body>\n', 'head');
 const nav = recorta(html, '<a class="sr" href="#conteudo">', '</header>\n', 'nav');
-const foot = recorta(html, '<footer>', '<script src="/js/site.js?v=2" defer></script>\n', 'foot');
+const foot = recorta(html, '<footer>', '<script src="/js/site.js?v=3" defer></script>\n', 'foot');
 
 // 3. Chaves literais viram {{ e }} (formato do modelo lido por api/blog.js); depois entram os campos.
 head = head.replace(/[{}]/g, (c) => c + c);
