@@ -110,6 +110,19 @@ Inspeção e testes sem alterar arquivos, com build numa cópia isolada (instala
   - Rollback definido: promover de volta o deployment `dpl_8AYJ8DM1rHQEePSv1vnmL6QvJWKX` (`eca50f7`).
   - Testes logo depois de publicar, por `curl` e sem JavaScript: páginas, blog, sitemap, redirects, 404 e `/api/diagnostico` só com 405, 400 e honeypot, sem envio real.
 
+## Publicação em produção (17/12/2026)
+A migração estrutural foi concluída e a Hellou passou a ser publicada em Astro, com o diagnóstico como exceção expressa à Regra 1 (ver "Exceções à Regra 1").
+- **Publicação:** merge direto (*fast-forward*) da `astro` na `main`, sem commit de merge, autorizado expressamente e enviado ao GitHub pela responsável pelo projeto. Deployment de produção `dpl_3YPWRZP6BXdARNrZur7Wt6ZMoprR`, branch `main`, commit `4c38170`, ativo em 17/12/2026, às 21:34 em Brasília (18/12, 00:34 UTC), em `hcdstudio.com.br` e `www.hcdstudio.com.br`.
+- **Validação em produção** (por `curl`, sem JavaScript, portanto sem visitas registradas nas análises e sem envio real):
+  - `/`, `/projetos/divina`, `/identidade-visual`, `/site-para-pequenas-empresas`, `/diagnostico`, `/privacidade`, `robots.txt`, `js/consent.js` e `js/site.js`: 200 e idênticos byte a byte ao build local auditado.
+  - Blog e sitemap: `/blog` 200, o post de referência 200, post inexistente 404, `/sitemap.xml` 200 e `/api/posts?limit=3` 200, com o mesmo tamanho e o mesmo SHA-256 registrados na validação da 6f.
+  - Redirects do `vercel.json` (`/about`, `/sobre`, `/contato`, `/work`, `/projects` e `/hellou-site`, com e sem subcaminho): 308 para os destinos configurados; `www` redireciona para o domínio principal.
+  - Arquivos não publicados: página inexistente, `/fundacao`, `/modelo-layout-blog`, `docs/`, `package.json`, `api/_layout` e `_arquivos-de-trabalho/` respondem 404.
+  - Sem `x-robots-tag` em produção: o site continua indexável.
+- **Diagnóstico:** permanece em stand-by e sem homologação funcional. Em produção foram conferidos só os três casos que encerram a requisição antes do processamento: `GET` → 405 com `{"ok":false}`; `POST` incompleto → 400 com `{"ok":false,"erro":"campos obrigatórios"}`; `POST` só com o honeypot `empresa_site` → 200 com `{"ok":true}`. Nenhum dos três chega ao `waitUntil(processa(p))`, portanto não acionaram a Anthropic nem o Resend.
+- **Rollback:** promover de volta o deployment `dpl_8AYJ8DM1rHQEePSv1vnmL6QvJWKX` (`main`/`eca50f7`, a versão anterior em HTML estático), que a Vercel mantém como candidato a rollback.
+- **Git após a publicação:** `main`, `origin/main`, `astro` e `origin/astro` sincronizadas em `4c38170`. Registro histórico, sem alteração retroativa da regra: a Regra 2 ("a `main` não é tocada durante a migração") valia para a fase de migração e foi respeitada até a publicação; a `main` só recebeu os commits da migração no merge autorizado. A branch `astro` deixa de ser uma versão pendente de publicação; a estratégia de trabalho para alterações futuras (branches, prévias e quando publicar) ainda será definida.
+
 ## Alterações aprovadas no verificador de paridade
 A regra continua sendo identidade byte a byte com a referência `baseline-pre-astro` para tudo que não foi migrado. Uma mudança intencional num desses arquivos (por exemplo, o texto da `/privacidade`) só passa se estiver registrada em `scripts/alteracoes-aprovadas.json`:
 
