@@ -3,6 +3,7 @@
 // Revisada em 19/12/2026 para a nova arquitetura de serviços (Brand Strategy & Identity, Digital Experience e Digital Care).
 // Script próprio (ficha de sinais, formulário, eventos e blog) sem alterações.
 // Formulário: opções de "Serviço de interesse" renomeadas em 19/12/2026 (só o valor textual de `servico` no generate_lead muda; ver docs/migracao-astro.md).
+// O campo virou grupo de opções (radio, mesmo name e mesmos valores) para o texto não ser cortado; a primeira vem marcada, como no select.
 // CSS, JSON-LD e script com is:inline: o Astro não aplica escopo nem reescreve o conteúdo.
 // O script fica no espaço "scripts" do layout, depois do site.js, como no original.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -157,6 +158,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .form .ok .alt{margin-top:10px;font-size:14px;color:var(--ink)}
 .form .ok a,.form .ok button{all:unset;cursor:pointer;color:var(--wine);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .form .ok a:focus-visible,.form .ok button:focus-visible{outline:2px solid var(--orange)}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form legend{font:700 11px var(--mono);letter-spacing:.12em;color:var(--wine);padding:0;margin-bottom:8px}
+.form .opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.form .opcoes label{flex-direction:row;align-items:flex-start;gap:12px;border:1px solid var(--ink);background:var(--off);padding:13px 14px;font:16px/1.35 var(--sans);letter-spacing:0;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.form .opcoes input,.form .opcoes input:focus{accent-color:var(--wine);width:18px;height:18px;margin:2px 0 0;padding:0;flex:none;border:0;box-shadow:none;cursor:pointer}
+.form .opcoes label:has(input:checked){border-color:var(--wine);box-shadow:3px 3px 0 var(--wine)}
+.form .opcoes label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
 .perguntas{background:var(--butter)}
 .pq{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}.pq-a{flex:1 1 360px}.pq-b{flex:999 1 560px}
 .faq{border-top:1px solid var(--wine)}.faq details{border-bottom:1px solid var(--wine)}
@@ -384,7 +392,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <label>EMPRESA<input name="empresa" autocomplete="organization"></label>
       <label>E-MAIL<input name="email" type="email" autocomplete="email"></label>
       <label>SITE OU INSTAGRAM<input name="site"></label>
-      <label>SERVIÇO DE INTERESSE<select name="servico"><option>Brand Strategy &amp; Identity (marca)</option><option>Digital Experience (site ou landing page)</option><option>Marca e site</option><option>Ainda não sei</option></select></label>
+      <fieldset class="full"><legend>SERVIÇO DE INTERESSE</legend><div class="opcoes"><label><input type="radio" name="servico" value="Brand Strategy &amp; Identity (marca)" checked><span>Brand Strategy &amp; Identity (marca)</span></label><label><input type="radio" name="servico" value="Digital Experience (site ou landing page)"><span>Digital Experience (site ou landing page)</span></label><label><input type="radio" name="servico" value="Marca e site"><span>Marca e site</span></label><label><input type="radio" name="servico" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
       <label>MOMENTO DO NEGÓCIO<select name="momento"><option>Crescendo e a marca não acompanhou</option><option>Reposicionando ou mudando de fase</option><option>Lançando algo novo</option><option>Outro</option></select></label>
       <label class="full">MENSAGEM<textarea name="mensagem" rows="4"></textarea></label>
       <button class="btn full" type="submit">Enviar pelo WhatsApp <span class="arr">→</span></button>
@@ -412,8 +420,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   });
 
   /* serviço escolhido nos cards já vem marcado no formulário */
-  var sel=document.querySelector('#form-contato select[name=servico]');
-  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){sel.selectedIndex=a.dataset.svc.indexOf('Digital')>-1?1:0})});
+  var svcs=document.querySelectorAll('#form-contato input[name=servico]');
+  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){svcs[a.dataset.svc.indexOf('Digital')>-1?1:0].checked=true})});
 
   /* formulário: abre o WhatsApp com a mensagem pronta */
   var f=document.getElementById('form-contato'),contatoMeta=false;
