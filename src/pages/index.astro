@@ -89,6 +89,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .svc ul{margin-top:8px;padding-left:18px;line-height:1.75}
 .svc .ft{background:var(--yellow);border-top:1px solid var(--black);padding:18px 28px}
 .svc .ft a{color:var(--wine)}
+/* card inteiro clicável: o link do rodapé se estende sobre o card (mesmo destino do título) */
+.svc{position:relative;cursor:pointer}
+.svc .ft a::after{content:"";position:absolute;inset:0}
+.svc:hover .ft .link{background-size:100% 1px}
+.svc:hover .ft .arr{transform:translateX(4px)}
+@supports selector(:has(*)){.svc .ft a:focus-visible{outline:none}.svc:has(.ft a:focus-visible){outline:2px solid var(--orange);outline-offset:4px}}
 /* processo */
 .proc{background-color:var(--off);background-image:linear-gradient(var(--lav) 1px,transparent 1px),linear-gradient(90deg,var(--lav) 1px,transparent 1px);background-size:40px 40px}
 .proc .top{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;margin-bottom:64px}
