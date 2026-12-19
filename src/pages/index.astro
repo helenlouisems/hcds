@@ -1,26 +1,27 @@
 ---
-// Home · página migrada para Astro (fase 6d).
-// Conteúdo, CSS, os três JSON-LD e o script próprio copiados de public/index.html sem alterações.
+// Home · página migrada para Astro (fase 6d). Também é a página geral de serviços (/servicos redireciona para /#servicos).
+// Revisada em 19/12/2026 para a nova arquitetura de serviços (Brand Strategy & Identity, Digital Experience e Digital Care).
+// Script próprio (ficha de sinais, formulário, eventos e blog) sem alterações.
 // CSS, JSON-LD e script com is:inline: o Astro não aplica escopo nem reescreve o conteúdo.
 // O script fica no espaço "scripts" do layout, depois do site.js, como no original.
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
-  title="Hellou Creative Design Studio · Marca e sites em Belo Horizonte"
-  description="Seu negócio cresceu. Sua marca precisa acompanhar. A Hellou conecta estratégia, identidade e experiência digital para pequenas e médias empresas em Belo Horizonte e todo o Brasil."
+  title="Hellou Creative Design Studio · Estratégia, branding e sites em Belo Horizonte"
+  description="Estúdio independente de estratégia, branding e experiência digital. Marcas e sites para empresas em crescimento, em Belo Horizonte e em todo o Brasil."
   path="/"
   ogImage="/img/og-hellou.jpg"
   ancorasLocais
 >
 <Fragment slot="head">
 <script type="application/ld+json" is:inline>
-{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://hcdstudio.com.br/#estudio","name":"Hellou Creative Design Studio","alternateName":"Hellou","url":"https://hcdstudio.com.br/","logo":"https://hcdstudio.com.br/apple-touch-icon.png","image":"https://hcdstudio.com.br/img/og-hellou.jpg","description":"Estratégia de marca, identidade visual e experiência digital para pequenas e médias empresas em crescimento.","telephone":"+55-31-99544-8017","email":"contato@hcdstudio.com.br","address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Belo Horizonte"},{"@type":"Country","name":"Brasil"}],"founder":{"@type":"Person","name":"Helen Louise"},"sameAs":["https://www.instagram.com/hellou.creativedesign/"],"knowsAbout":["Estratégia de marca","Branding","Identidade visual","Experiência digital","Criação de sites"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://hcdstudio.com.br/#estudio","name":"Hellou Creative Design Studio","alternateName":"Hellou","url":"https://hcdstudio.com.br/","logo":"https://hcdstudio.com.br/apple-touch-icon.png","image":"https://hcdstudio.com.br/img/og-hellou.jpg","description":"Estúdio independente de estratégia, branding e experiência digital para empresas em crescimento.","telephone":"+55-31-99544-8017","email":"contato@hcdstudio.com.br","address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Belo Horizonte"},{"@type":"Country","name":"Brasil"}],"founder":{"@type":"Person","name":"Helen Louise"},"sameAs":["https://www.instagram.com/hellou.creativedesign/"],"knowsAbout":["Estratégia de marca","Branding","Identidade visual","Experiência digital","Criação de sites"]}
 </script>
 <script type="application/ld+json" is:inline>
 {"@context":"https://schema.org","@type":"WebSite","@id":"https://hcdstudio.com.br/#site","name":"Hellou Creative Design Studio","alternateName":["Hellou","Hellou Studio"],"url":"https://hcdstudio.com.br/","inLanguage":"pt-BR","publisher":{"@id":"https://hcdstudio.com.br/#estudio"}}
 </script>
 <script type="application/ld+json" is:inline>
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo leva um projeto?","acceptedAnswer":{"@type":"Answer","text":"Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho."}},{"@type":"Question","name":"Como começa?","acceptedAnswer":{"@type":"Answer","text":"Por uma conversa. Você conta onde o negócio está e onde quer chegar, eu faço perguntas (muitas) e, se fizer sentido trabalharmos juntos, a proposta chega com escopo, etapas e investimento."}},{"@type":"Question","name":"Vocês atendem só em Belo Horizonte?","acceptedAnswer":{"@type":"Answer","text":"O estúdio é de BH, mas o trabalho funciona do mesmo jeito para qualquer lugar do Brasil. As conversas acontecem por vídeo, e a estratégia não precisa de CEP."}},{"@type":"Question","name":"Preciso ter a marca pronta para fazer o site?","acceptedAnswer":{"@type":"Answer","text":"Não. Se a marca ainda não acompanha o negócio, o Brand & Digital Experience começa por ela e só depois chega à página. Se ela já está resolvida, partimos dela."}},{"@type":"Question","name":"Vou poder escolher entre opções?","acceptedAnswer":{"@type":"Answer","text":"Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto."}},{"@type":"Question","name":"O que eu recebo no final?","acceptedAnswer":{"@type":"Answer","text":"A marca completa, com o guia de uso e os arquivos para cada aplicação. No caso do site, ele já publicado e funcionando."}},{"@type":"Question","name":"Vocês fazem só o logo?","acceptedAnswer":{"@type":"Answer","text":"Não. Um logo sozinho resolve pouco: quando o negócio cresceu, o que falta quase sempre é o que vem antes dele, como posicionamento, tom de voz e o jeito de se apresentar. Por isso, todo projeto começa pela estratégia."}},{"@type":"Question","name":"E depois que o site fica pronto?","acceptedAnswer":{"@type":"Answer","text":"Para os sites que a Hellou cria, existe o Digital Care: um acompanhamento mensal para manter o site atualizado, medir o que acontece nele e trabalhar junto com quem cuida dos seus anúncios."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo leva um projeto?","acceptedAnswer":{"@type":"Answer","text":"Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho."}},{"@type":"Question","name":"Como começa?","acceptedAnswer":{"@type":"Answer","text":"Por uma conversa. Você conta onde o negócio está e onde quer chegar, eu faço perguntas (muitas) e, se fizer sentido trabalharmos juntos, a proposta chega com escopo, etapas e investimento."}},{"@type":"Question","name":"Posso contratar só um dos serviços?","acceptedAnswer":{"@type":"Answer","text":"Pode. Brand Strategy & Identity e Digital Experience têm escopos próprios e podem ser contratados separadamente. Também é possível começar por um e seguir para o outro depois, quando fizer sentido."}},{"@type":"Question","name":"Como os dois serviços se integram?","acceptedAnswer":{"@type":"Answer","text":"Quando o projeto inclui os dois, a estratégia e a identidade definidas no branding orientam a estrutura, o conteúdo e o design do site. As etapas são planejadas juntas, para que a marca e a presença digital falem a mesma língua."}},{"@type":"Question","name":"Já tenho identidade visual. Preciso refazer a marca para fazer o site?","acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. O Digital Experience parte da identidade existente. Se identificarmos que a marca precisa de ajustes para sustentar a nova presença digital, esse trabalho é avaliado e orçado separadamente."}},{"@type":"Question","name":"Que tipo de site vocês desenvolvem?","acceptedAnswer":{"@type":"Answer","text":"Sites institucionais, landing pages e projetos digitais sob demanda, com estratégia, UX/UI, desenvolvimento e SEO técnico. Lojas virtuais não fazem parte da entrega padrão e são avaliadas caso a caso."}},{"@type":"Question","name":"Vocês atendem só em Belo Horizonte?","acceptedAnswer":{"@type":"Answer","text":"O estúdio é de BH, mas o trabalho funciona do mesmo jeito para qualquer lugar do Brasil. As conversas acontecem por vídeo, e a estratégia não precisa de CEP."}},{"@type":"Question","name":"Vou poder escolher entre opções?","acceptedAnswer":{"@type":"Answer","text":"Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto."}},{"@type":"Question","name":"O que eu recebo no final?","acceptedAnswer":{"@type":"Answer","text":"Depende do serviço. No Brand Strategy & Identity, a estratégia, a identidade e o guia de marca, com os arquivos de cada aplicação prevista. No Digital Experience, o site publicado e funcionando."}},{"@type":"Question","name":"Vocês fazem só o logo?","acceptedAnswer":{"@type":"Answer","text":"Não. Um logo sozinho resolve pouco: quando o negócio cresceu, o que falta quase sempre é o que vem antes dele, como posicionamento, tom de voz e o jeito de se apresentar. Por isso, todo projeto de marca começa pela estratégia."}}]}
 </script>
 </Fragment>
 <style is:inline slot="estilos">
@@ -162,14 +163,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font:700 22px var(--mono);transition:transform .3s var(--ease)}.faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 24px;max-width:64ch;font-size:17px;color:var(--ink)}
 .svc .mais{display:inline-block;margin-top:16px}
+.svc .bd>p.kicker{margin-top:24px;font-size:11px}
+.svc .bd>p.res{margin-top:8px;font-size:16px}
+/* digital care */
+.care{background:var(--pap)}
+.care .card{align-self:stretch}
+.care .card:hover{transform:none;box-shadow:none}
+.care .hd{padding:14px 24px;border-bottom:1px solid var(--black);background:var(--lime);color:var(--wine)}
+.care ul{list-style:none;padding:8px 24px 4px}
+.care li{position:relative;padding:16px 0 16px 30px;border-bottom:1px dashed var(--wine);font-size:17px;line-height:1.45;color:var(--ink)}
+.care li::before{content:"✶";position:absolute;left:0;top:18px;font:700 14px var(--mono);color:var(--orange)}
+.care .ft{padding:16px 24px 22px;font-size:15px;color:var(--dark)}
 </style>
 <main id="conteudo">
 <section class="hero" id="topo">
   <div class="wrap top">
     <div class="txt">
       <p class="mono kicker" style="margin-bottom:28px">→ Estratégia, marca e experiência digital / Belo Horizonte</p>
-      <h1>Seu negócio cresceu. Sua marca precisa <span class="key">ACOMPANHAR.</span></h1>
-      <p class="sub">Conectamos estratégia, identidade e experiência digital para pequenas e médias empresas que já entregam mais do que a marca consegue mostrar.</p>
+      <h1>Marcas e experiências digitais para negócios <span class="key">EM EVOLUÇÃO.</span></h1>
+      <p class="sub">Ajudamos empresas em crescimento a construir marcas consistentes e experiências digitais que comunicam seu valor e acompanham a evolução do negócio.</p>
     </div>
     <div class="pic">
       <div class="ph">
@@ -182,10 +194,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
   <div class="wrap">
     <div class="pipe" data-reveal>
-      <div><p class="mono kicker">No início <span class="seta" aria-hidden="true"></span></p><b>ESTRATÉGIA</b><p class="d">Posicionamento, público e diferenciais.</p></div>
-      <div><p class="mono kicker">No meio <span class="seta" aria-hidden="true"></span></p><b>IDENTIDADE</b><p class="d">Visual e verbal, num sistema só.</p></div>
-      <div><p class="mono kicker">No final <span class="seta" aria-hidden="true"></span></p><b>EXPERIÊNCIA DIGITAL</b><p class="d">Sites que transformam informação em decisão.</p></div>
-      <a href="#servicos"><span class="mono">Como podemos ajudar</span><span class="big">Veja por onde começar ↓</span></a>
+      <div><p class="mono kicker">O que dizer</p><b>ESTRATÉGIA</b><p class="d">Posicionamento, público e diferenciais.</p></div>
+      <div><p class="mono kicker">Como se apresentar</p><b>IDENTIDADE</b><p class="d">Visual e verbal, num sistema só.</p></div>
+      <div><p class="mono kicker">Onde o cliente decide</p><b>EXPERIÊNCIA DIGITAL</b><p class="d">Sites que transformam informação em decisão.</p></div>
+      <a href="#servicos"><span class="mono">Como podemos ajudar</span><span class="big">Conhecer os serviços ↓</span></a>
     </div>
   </div>
 </section>
@@ -199,31 +211,62 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="wrap">
     <div class="l" data-reveal>
       <p class="pill">Soa familiar? ✶</p>
-      <h2 class="h2" id="h-sinais" style="margin-top:20px">QUANDO A MARCA FICA PARA TRÁS</h2>
-      <p class="lead" style="margin-top:20px;max-width:44ch">O negócio evoluiu: mais clientes, novos serviços, outro patamar de preço. A marca ficou no mesmo lugar.</p>
+      <h2 class="h2" id="h-sinais" style="margin-top:20px">QUANDO O NEGÓCIO MUDA DE FASE</h2>
+      <p class="lead" style="margin-top:20px;max-width:44ch">O negócio evoluiu: mais clientes, novos serviços, outro patamar. A marca e a presença digital nem sempre acompanham.</p>
       <p class="mono kicker" style="margin-top:28px">Marque o que acontece com você →</p>
     </div>
     <div class="ficha" data-reveal>
       <div class="hd mono"><span>Ficha_de_sinais.txt</span><span><span id="n-sinais">0</span> / 6</span></div>
       <div class="stamp mono" aria-hidden="true">Pré-diagnóstico</div>
       <ul id="sinais">
-        <li><button type="button" data-s="Valor só fica claro na reunião" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O cliente só entende o seu valor depois da reunião. Antes dela, a marca não ajudou.</span></button></li>
-        <li><button type="button" data-s="Site, Instagram e proposta desalinhados" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Site, Instagram e proposta comercial parecem de três empresas diferentes.</span></button></li>
-        <li><button type="button" data-s="Identidade feita às pressas" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>A identidade foi feita às pressas no começo. Funcionou. Até agora.</span></button></li>
-        <li><button type="button" data-s="Site desatualizado" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O site ainda descreve o negócio de três anos atrás e não ajuda ninguém a decidir.</span></button></li>
-        <li><button type="button" data-s="Comunicação igual à do segmento" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>A comunicação diz o mesmo que todo o seu segmento. O diferencial fica por sua conta.</span></button></li>
-        <li><button type="button" data-s="Não sabe por onde começar" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Você sabe que precisa se posicionar melhor, mas não sabe por onde começar.</span></button></li>
+        <li><button type="button" data-s="Marca não representa o nível do negócio" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Minha marca não representa mais o nível do meu negócio.</span></button></li>
+        <li><button type="button" data-s="Dificuldade de comunicar diferenciais" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Tenho dificuldade em comunicar meus diferenciais.</span></button></li>
+        <li><button type="button" data-s="Site desatualizado" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Meu site está desatualizado ou não transmite confiança.</span></button></li>
+        <li><button type="button" data-s="Comunicação não acompanhou o crescimento" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Minha empresa cresceu, mas a comunicação não acompanhou.</span></button></li>
+        <li><button type="button" data-s="Presença digital pouco profissional" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Preciso profissionalizar minha presença digital.</span></button></li>
+        <li><button type="button" data-s="Não sabe por onde começar" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Sei que preciso evoluir, mas não sei por onde começar.</span></button></li>
       </ul>
       <div class="ft"><span id="veredito" aria-live="polite">Sua marca pode estar acompanhando o seu negócio. Que tal avaliar os próximos desafios?</span><a class="link" id="ficha-cta" href="#contato"><span id="ficha-cta-t">Vamos conversar</span> <span class="arr">→</span></a></div>
     </div>
   </div>
 </section>
 
+<section class="sec serv" id="servicos" aria-labelledby="h-serv">
+  <div class="wrap">
+    <div data-reveal>
+      <p class="mono" style="color:var(--rose)">Serviços</p>
+      <h2 class="h2" id="h-serv" style="margin-top:16px">DOIS SERVIÇOS, SEPARADOS OU COMBINADOS</h2>
+      <p class="lead" style="margin:20px 0 56px;max-width:62ch">Um cuida da marca, o outro da presença digital. Cada serviço tem escopo próprio e pode ser contratado sozinho. Quando o momento pede os dois, eles são planejados juntos, e você sabe desde o início o que está incluído e o que não está.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:32px">
+      <article class="svc" data-reveal>
+        <div class="hd mono">Serviço 01 · Estratégia e identidade de marca</div>
+        <div class="bd"><h3><a href="/identidade-visual" style="color:inherit;text-decoration:none">Brand Strategy &amp; Identity</a></h3><p style="margin-top:16px;font-size:17px">Estratégia e identidade para construir uma marca, organizar a comunicação ou reposicionar a imagem para uma nova fase do negócio.</p>
+          <p class="mono kicker">Para quem é</p><p class="res">Empresas que cresceram e precisam de uma marca que comunique melhor o seu valor, ou que estão começando e querem uma base sólida.</p>
+          <p class="mono kicker">Principais entregas</p>
+          <ul><li>Diagnóstico, posicionamento e proposta de valor</li><li>Personalidade, tom de voz e identidade verbal</li><li>Identidade visual e sistema de marca</li><li>Guia de marca e diretrizes de uso</li></ul>
+          <p class="mono kicker">Resultado esperado</p><p class="res">Uma marca clara e coerente, com critérios para se comunicar com consistência em qualquer canal.</p></div>
+        <div class="ft"><a class="link" href="/identidade-visual">Conhecer o serviço <span class="arr">→</span></a></div>
+      </article>
+      <article class="svc" data-reveal>
+        <div class="hd mono">Serviço 02 · Sites e presença digital</div>
+        <div class="bd"><h3><a href="/site-para-pequenas-empresas" style="color:inherit;text-decoration:none">Digital Experience</a></h3><p style="margin-top:16px;font-size:17px">Estratégia, design e desenvolvimento de sites para profissionalizar a presença digital e apresentar as soluções com clareza.</p>
+          <p class="mono kicker">Para quem é</p><p class="res">Empresas que já têm identidade visual e precisam de um site à altura do que entregam: institucional, landing page ou projeto sob demanda.</p>
+          <p class="mono kicker">Principais entregas</p>
+          <ul><li>Estratégia, pesquisa e arquitetura de informação</li><li>Organização de conteúdo e UX/UI</li><li>Design responsivo e desenvolvimento</li><li>SEO técnico, mensuração e integrações, conforme o projeto</li></ul>
+          <p class="mono kicker">Resultado esperado</p><p class="res">Um site que transmite confiança, explica o que a empresa oferece e facilita o próximo passo de quem chega até ele.</p></div>
+        <div class="ft"><a class="link" href="/site-para-pequenas-empresas">Conhecer o serviço <span class="arr">→</span></a></div>
+      </article>
+    </div>
+    <p class="lead" style="margin-top:48px;max-width:62ch" data-reveal>Se o site pede uma marca mais madura, o branding é orçado à parte. Depois da publicação, o <a href="#digital-care" style="color:var(--pap)">Digital Care</a> dá continuidade ao trabalho.</p>
+  </div>
+</section>
+
 <section class="sec abord" aria-labelledby="h-abord">
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;margin-bottom:56px" data-reveal>
-      <div style="flex:1 1 480px"><p class="mono kicker">Nossa abordagem</p><h2 class="h2" id="h-abord" style="margin-top:16px">ESTRATÉGIA ANTES DA ESTÉTICA</h2></div>
-      <p class="lead" style="flex:1 1 380px">Bonito é consequência. O que buscamos é uma marca clara, coerente e preparada para a próxima fase do negócio. Por isso todo projeto começa entendendo a empresa, não escolhendo cores.</p>
+      <div style="flex:1 1 480px"><p class="mono kicker">Como os serviços se conectam</p><h2 class="h2" id="h-abord" style="margin-top:16px">SUA MARCA NÃO TERMINA NO LOGOTIPO. E SUA PRESENÇA DIGITAL NÃO COMEÇA NO LAYOUT.</h2></div>
+      <p class="lead" style="flex:1 1 380px">Estratégia, identidade e experiência digital resolvem partes diferentes do mesmo desafio: fazer o cliente entender o valor do seu negócio. Nem todo projeto precisa das três frentes ao mesmo tempo. O ponto de partida depende do que já existe e do que o momento pede.</p>
     </div>
     <div class="cols">
       <div class="card pilar" data-reveal><div class="hd mono" style="background:var(--rose)">01 / Estratégia</div><div class="bd"><h3>O que a marca precisa dizer</h3><p>Posicionamento, público, proposta de valor e diferenciais, definidos a partir do negócio real e dos objetivos dele.</p></div></div>
@@ -233,54 +276,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 </section>
 
-<section class="sec serv" id="servicos" aria-labelledby="h-serv">
-  <div class="wrap">
-    <div data-reveal>
-      <p class="mono" style="color:var(--rose)">Serviços</p>
-      <h2 class="h2" id="h-serv" style="margin-top:16px">DOIS CAMINHOS, UM MESMO MÉTODO</h2>
-      <p class="lead" style="margin:20px 0 56px;max-width:62ch">Todo projeto começa com imersão e diagnóstico da marca atual. O escopo é ajustado ao momento do negócio, e você sabe desde o início o que está incluído e o que não está.</p>
-    </div>
-    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:32px">
-      <article class="svc" data-reveal>
-        <div class="hd mono">Estratégia e identidade de marca</div>
-        <div class="bd"><h3><a href="/identidade-visual" style="color:inherit;text-decoration:none">Brand Strategy &amp; Identity</a></h3><p style="margin-top:16px;font-size:17px">Para empresas que precisam construir, organizar ou reposicionar a marca.</p>
-          <p class="mono kicker" style="margin-top:24px;font-size:11px">O que envolve</p>
-          <ul><li>Imersão e diagnóstico da marca atual</li><li>Posicionamento, proposta de valor e diferenciais</li><li>Personalidade e tom de voz</li><li>Direção criativa e identidade visual</li><li>Identidade verbal e guia de marca</li></ul></div>
-        <div class="ft"><a class="link" href="/identidade-visual">Conhecer o serviço <span class="arr">→</span></a></div>
-      </article>
-      <article class="svc" data-reveal>
-        <div class="hd mono">Marca e experiência digital</div>
-        <div class="bd"><h3><a href="/site-para-pequenas-empresas" style="color:inherit;text-decoration:none">Brand &amp; Digital Experience</a></h3><p style="margin-top:16px;font-size:17px">Para empresas que precisam levar a estratégia para uma presença digital consistente e funcional.</p>
-          <p class="mono kicker" style="margin-top:24px;font-size:11px">O que envolve</p>
-          <ul><li>Branding novo ou alinhamento da marca existente</li><li>Arquitetura e estratégia de conteúdo do site</li><li>Design de interface, responsivo</li><li>Desenvolvimento e publicação</li><li>SEO técnico e gerenciador de conteúdo, quando fizer sentido</li></ul></div>
-        <div class="ft"><a class="link" href="/site-para-pequenas-empresas">Conhecer o serviço <span class="arr">→</span></a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="sec proc" id="processo" aria-labelledby="h-proc">
   <div class="wrap">
     <div class="top" data-reveal>
-      <div style="flex:1 1 520px"><p class="mono kicker">Como funciona</p><h2 class="h2" id="h-proc" style="margin-top:16px">SEIS ETAPAS, NENHUM PALPITE</h2></div>
-      <p class="nota tape">Cada decisão de design tem um motivo que dá para explicar. Você acompanha de perto e sabe sempre em qual etapa estamos.</p>
+      <div style="flex:1 1 520px"><p class="mono kicker">Como funciona</p><h2 class="h2" id="h-proc" style="margin-top:16px">UM MÉTODO, AJUSTADO A CADA PROJETO</h2></div>
+      <p class="nota tape">Estratégia antes da estética: cada decisão tem um motivo que dá para explicar. As etapas se ajustam ao serviço. Um site não exige refazer a marca, e um projeto de marca não inclui site. Você sabe desde o início quais etapas entram no seu projeto.</p>
     </div>
     <ol class="tickets">
       <li class="tk" style="--c:#F8B6B8;--r:-1.5deg;" data-reveal><div class="st"><small>Etapa</small><b>1</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">01 / 06 ✶ Hellou</span><strong>Imersão</strong><span>Entender história, modelo de negócio, objetivos e o momento da empresa.</span></div></li>
       <li class="tk" style="--c:#FBB94B;--r:1deg;" data-reveal><div class="st"><small>Etapa</small><b>2</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">02 / 06 ✶ Hellou</span><strong>Diagnóstico</strong><span>Ver o que funciona, o que atrapalha e onde estão as oportunidades, com evidências.</span></div></li>
-      <li class="tk" style="--c:#C7B73E;--r:-0.5deg;" data-reveal><div class="st"><small>Etapa</small><b>3</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">03 / 06 ✶ Hellou</span><strong>Estratégia</strong><span>Definir quem a marca quer alcançar, por que escolheriam você e como se apresentar.</span></div></li>
-      <li class="tk" style="--c:#E9DCF5;--r:1.5deg;" data-reveal><div class="st"><small>Etapa</small><b>4</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">04 / 06 ✶ Hellou</span><strong>Direção criativa</strong><span>Até dois caminhos visuais e verbais, os dois justificados pela estratégia.</span></div></li>
-      <li class="tk" style="--c:#F37521;--r:-1deg;--n:#1E1E1E;" data-reveal><div class="st"><small>Etapa</small><b>5</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">05 / 06 ✶ Hellou</span><strong>Identidade</strong><span>O sistema completo, com guia de uso feito para ser usado, não arquivado.</span></div></li>
-      <li class="tk" style="--c:#8C162C;--r:0.5deg;--n:#F9FAF5;" data-reveal><div class="st"><small>Etapa</small><b>6</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">06 / 06 ✶ Hellou</span><strong>Experiência</strong><span>A marca aplicada onde o cliente decide: site, páginas de serviço e pontos de contato.</span></div></li>
+      <li class="tk" style="--c:#C7B73E;--r:-0.5deg;" data-reveal><div class="st"><small>Etapa</small><b>3</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">03 / 06 ✶ Hellou</span><strong>Estratégia</strong><span>Definir o que a marca ou o site precisa comunicar, para quem e em que ordem.</span></div></li>
+      <li class="tk" style="--c:#E9DCF5;--r:1.5deg;" data-reveal><div class="st"><small>Etapa</small><b>4</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">04 / 06 ✶ Hellou</span><strong>Criação</strong><span>Na marca, a direção criativa e a identidade. No site, a arquitetura e a interface.</span></div></li>
+      <li class="tk" style="--c:#F37521;--r:-1deg;--n:#1E1E1E;" data-reveal><div class="st"><small>Etapa</small><b>5</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">05 / 06 ✶ Hellou</span><strong>Desenvolvimento</strong><span>O sistema de marca com guia de uso feito para ser usado, ou o site construído, testado e publicado.</span></div></li>
+      <li class="tk" style="--c:#8C162C;--r:0.5deg;--n:#F9FAF5;" data-reveal><div class="st"><small>Etapa</small><b>6</b></div><div class="bd"><span class="mono kicker" style="font-size:11px">06 / 06 ✶ Hellou</span><strong>Continuidade</strong><span>Entrega organizada e, para os sites, o Digital Care, quando contratado.</span></div></li>
     </ol>
     <p class="mono kicker" style="margin-top:56px;text-align:center">✶ Do primeiro briefing ao último detalhe ✶</p>
-  </div>
-</section>
-
-<section class="sec perguntas" id="perguntas" aria-labelledby="h-faq">
-  <div class="wrap pq">
-    <div class="pq-a" data-reveal><p class="mono kicker">Perguntas frequentes</p><h2 class="h2" id="h-faq" style="margin-top:16px">PERGUNTAS QUE A GENTE OUVE ANTES DO PRIMEIRO ALÔ</h2></div>
-    <div class="pq-b" data-reveal><div class="faq"><details><summary>Quanto tempo leva um projeto?</summary><p>Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho.</p></details><details><summary>Como começa?</summary><p>Por uma conversa. Você conta onde o negócio está e onde quer chegar, eu faço perguntas (muitas) e, se fizer sentido trabalharmos juntos, a proposta chega com escopo, etapas e investimento.</p></details><details><summary>Vocês atendem só em Belo Horizonte?</summary><p>O estúdio é de BH, mas o trabalho funciona do mesmo jeito para qualquer lugar do Brasil. As conversas acontecem por vídeo, e a estratégia não precisa de CEP.</p></details><details><summary>Preciso ter a marca pronta para fazer o site?</summary><p>Não. Se a marca ainda não acompanha o negócio, o Brand &amp; Digital Experience começa por ela e só depois chega à página. Se ela já está resolvida, partimos dela.</p></details><details><summary>Vou poder escolher entre opções?</summary><p>Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto.</p></details><details><summary>O que eu recebo no final?</summary><p>A marca completa, com o guia de uso e os arquivos para cada aplicação. No caso do site, ele já publicado e funcionando.</p></details><details><summary>Vocês fazem só o logo?</summary><p>Não. Um logo sozinho resolve pouco: quando o negócio cresceu, o que falta quase sempre é o que vem antes dele, como posicionamento, tom de voz e o jeito de se apresentar. Por isso, todo projeto começa pela estratégia.</p></details><details><summary>E depois que o site fica pronto?</summary><p>Para os sites que a Hellou cria, existe o Digital Care: um acompanhamento mensal para manter o site atualizado, medir o que acontece nele e trabalhar junto com quem cuida dos seus anúncios.</p></details></div></div>
   </div>
 </section>
 
@@ -288,6 +298,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="wrap">
     <p class="mono kicker" data-reveal>Projetos</p>
     <h2 class="h2" id="h-proj" style="margin:16px 0 48px" data-reveal>MARCAS QUE PASSARAM POR AQUI</h2>
+    <p class="mono kicker" style="margin-bottom:24px" data-reveal>Branding e identidade</p>
     <div class="grid">
       <a class="card case-card" href="/projetos/divina" data-reveal>
         <img src="/img/divina/capa-home.jpg" width="1400" height="1400" alt="Sacola azul da Divina Semijoias com alça de cetim e papel de seda estampado com estrelas douradas" loading="lazy">
@@ -308,6 +319,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="sec care" id="digital-care" aria-labelledby="h-care">
+  <div class="wrap pq">
+    <div class="pq-a" data-reveal><p class="mono kicker">Continuidade</p><h2 class="h2" id="h-care" style="margin-top:16px">DIGITAL CARE</h2><p class="lead" style="margin-top:20px">Depois da publicação, o trabalho pode continuar. O Digital Care é o acompanhamento estratégico e técnico dos sites criados pela Hellou, contratado à parte, para manter a estrutura funcionando e evoluir a presença digital com base no que os dados mostram.</p></div>
+    <div class="pq-b card" data-reveal>
+      <div class="hd mono">O que entra no acompanhamento</div>
+      <ul><li>Manutenção e atualizações técnicas previstas no plano</li><li>Acompanhamento de indicadores</li><li>Análise do comportamento dos visitantes</li><li>Recomendações de otimização</li><li>Melhorias na experiência do site</li><li>Alinhamento com as estratégias de aquisição e tráfego, quando aplicável</li></ul>
+      <p class="ft">Não inclui gestão de tráfego pago, produção contínua de conteúdo nem gestão de marketing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec perguntas" id="perguntas" aria-labelledby="h-faq">
+  <div class="wrap pq">
+    <div class="pq-a" data-reveal><p class="mono kicker">Perguntas frequentes</p><h2 class="h2" id="h-faq" style="margin-top:16px">PERGUNTAS QUE A GENTE OUVE ANTES DO PRIMEIRO ALÔ</h2></div>
+    <div class="pq-b" data-reveal><div class="faq"><details><summary>Quanto tempo leva um projeto?</summary><p>Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho.</p></details><details><summary>Como começa?</summary><p>Por uma conversa. Você conta onde o negócio está e onde quer chegar, eu faço perguntas (muitas) e, se fizer sentido trabalharmos juntos, a proposta chega com escopo, etapas e investimento.</p></details><details><summary>Posso contratar só um dos serviços?</summary><p>Pode. Brand Strategy &amp; Identity e Digital Experience têm escopos próprios e podem ser contratados separadamente. Também é possível começar por um e seguir para o outro depois, quando fizer sentido.</p></details><details><summary>Como os dois serviços se integram?</summary><p>Quando o projeto inclui os dois, a estratégia e a identidade definidas no branding orientam a estrutura, o conteúdo e o design do site. As etapas são planejadas juntas, para que a marca e a presença digital falem a mesma língua.</p></details><details><summary>Já tenho identidade visual. Preciso refazer a marca para fazer o site?</summary><p>Não necessariamente. O Digital Experience parte da identidade existente. Se identificarmos que a marca precisa de ajustes para sustentar a nova presença digital, esse trabalho é avaliado e orçado separadamente.</p></details><details><summary>Que tipo de site vocês desenvolvem?</summary><p>Sites institucionais, landing pages e projetos digitais sob demanda, com estratégia, UX/UI, desenvolvimento e SEO técnico. Lojas virtuais não fazem parte da entrega padrão e são avaliadas caso a caso.</p></details><details><summary>Vocês atendem só em Belo Horizonte?</summary><p>O estúdio é de BH, mas o trabalho funciona do mesmo jeito para qualquer lugar do Brasil. As conversas acontecem por vídeo, e a estratégia não precisa de CEP.</p></details><details><summary>Vou poder escolher entre opções?</summary><p>Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto.</p></details><details><summary>O que eu recebo no final?</summary><p>Depende do serviço. No Brand Strategy &amp; Identity, a estratégia, a identidade e o guia de marca, com os arquivos de cada aplicação prevista. No Digital Experience, o site publicado e funcionando.</p></details><details><summary>Vocês fazem só o logo?</summary><p>Não. Um logo sozinho resolve pouco: quando o negócio cresceu, o que falta quase sempre é o que vem antes dele, como posicionamento, tom de voz e o jeito de se apresentar. Por isso, todo projeto de marca começa pela estratégia.</p></details></div></div>
   </div>
 </section>
 
@@ -346,7 +375,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="l" data-reveal>
       <p class="mono kicker">Contato</p>
       <h2 id="h-contato" style="margin-top:16px">MANDA UM ALÔ.</h2>
-      <p class="lead" style="margin-top:24px;max-width:40ch;color:var(--ink)">Conte em que momento o seu negócio está. A primeira conversa serve para entender o contexto e ver se faz sentido trabalharmos juntos.</p>
+      <p class="lead" style="margin-top:24px;max-width:40ch;color:var(--ink)">Conte o que o seu negócio precisa agora: a marca, o site ou os dois. A primeira conversa serve para entender o contexto e avaliar o melhor caminho, inclusive se faz sentido trabalharmos juntos.</p>
       <p class="mono kicker" style="margin-top:32px;line-height:2">contato@hcdstudio.com.br<br>WhatsApp (31) 99544-8017<br>@hellou.creativedesign</p>
     </div>
     <form class="form" id="form-contato" data-reveal novalidate data-clarity-mask="true">
