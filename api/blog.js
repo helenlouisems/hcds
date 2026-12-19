@@ -68,7 +68,7 @@ function shell({title, desc, url, og, body, extra = ''}) {
 // para onde cada categoria leva: serviço da Hellou mais próximo do assunto
 const SERVICOS = {
   marca: {kicker: 'Brand Strategy & Identity', h: 'Sua marca acompanhou o seu negócio?', sub: 'Estratégia, posicionamento e identidade visual para empresas que cresceram e precisam ser percebidas à altura.'},
-  digital: {kicker: 'Brand & Digital Experience', h: 'Seu site trabalha por você?', sub: 'Sites, landing pages e experiências digitais que explicam, geram confiança e conduzem para o contato.'},
+  digital: {kicker: 'Digital Experience', h: 'Seu site trabalha por você?', sub: 'Sites e landing pages com estratégia, UX/UI e desenvolvimento, para apresentar o seu negócio com clareza.'},
 };
 const SVC_POR_CAT = {'site-e-experiencia': 'digital', 'trafego-e-conversao': 'digital'};
 
