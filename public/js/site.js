@@ -7,13 +7,13 @@
     try { if (analise && window.clarity) { clarity('event', name); Object.keys(data).forEach(function (k) { clarity('set', k, String(data[k])); }); } } catch (_) {}
     try { if (analise && window.va) va('event', Object.assign({name: name}, data)); } catch (_) {}
   };
-  /* Meta Pixel: Contact = intenção de contato pelo WhatsApp (não é conversa iniciada).
+  /* Meta Pixel: IntencaoContato (evento personalizado) = o WhatsApp foi aberto. Não prova contato, por isso não usa os padrões Contact nem Lead.
      Só com consentimento de marketing e o Pixel carregado; sem fila: o que acontece antes do consentimento não é enviado depois.
      Devolve true quando o evento foi enviado. */
   var contato = window.hcContato = function (origem) {
     try {
       if (window.hcConsent && hcConsent.permitido('marketing') && typeof window.fbq === 'function') {
-        fbq('track', 'Contact', {content_name: 'whatsapp', content_category: origem});
+        fbq('trackCustom', 'IntencaoContato', {content_name: 'whatsapp', content_category: origem});
         return true;
       }
     } catch (_) {}

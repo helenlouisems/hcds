@@ -51,7 +51,7 @@ const DESAFIOS = ['Atrair mais clientes', 'Passar mais confiança', 'Me diferenc
 (function(){
   var f=document.getElementById('form-diag'),ps=[].slice.call(f.querySelectorAll('.passo')),i=0;
   var $=function(id){return document.getElementById(id)};
-  var seguir=$('p-seguir'),voltar=$('p-voltar'),m=$('diag-msg'),feito=$('diag-feito'),inicio=false,lead=false;
+  var seguir=$('p-seguir'),voltar=$('p-voltar'),m=$('diag-msg'),feito=$('diag-feito'),inicio=false,contatoAnalise=false,contatoMeta=false;
   function v(n){return(f.elements[n].value||'').trim()}
   function mark(n,d){if(window.hcMark)hcMark(n,d)}
   function mostra(n){ps.forEach(function(p,k){p.classList.toggle('on',k===n)});i=n;$('p-n').textContent=n+1;$('p-barra').style.width=((n+1)/3*100)+'%';
@@ -74,9 +74,9 @@ const DESAFIOS = ['Atrair mais clientes', 'Passar mais confiança', 'Me diferenc
     if(!inicio){inicio=true;mark('diagnostico_inicio',{})}
     if(i<2){mostra(i+1);mark('diagnostico_passo',{passo:i+1});return}
     m.textContent='';
-    /* os mesmos eventos do formulário anterior, uma vez por página e sem dados pessoais: contam formulário completo, não mensagem enviada */
-    if(!lead){lead=true;mark('generate_lead',{origem:'diagnostico',segmento:v('segmento')});
-      try{if(window.hcConsent&&hcConsent.permitido('marketing')&&typeof window.fbq==='function')fbq('track','Lead')}catch(_){}}
+    /* intenção de contato, sem dados pessoais e no máximo uma vez por carregamento: o site não sabe se a mensagem foi enviada, então não é Lead */
+    if(!contatoAnalise&&window.hcConsent&&hcConsent.permitido('analytics')){contatoAnalise=true;mark('intencao_contato',{local:'form-diagnostico',segmento:v('segmento')})}
+    if(!contatoMeta&&window.hcContato&&hcContato('form-diagnostico'))contatoMeta=true;
     abre();f.hidden=true;feito.hidden=false;$('feito-h').focus({preventScroll:true})});
   voltar.addEventListener('click',function(){if(i>0)mostra(i-1)});
   $('p-rever').addEventListener('click',function(){feito.hidden=true;f.hidden=false;mostra(0)});

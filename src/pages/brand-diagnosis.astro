@@ -1,23 +1,23 @@
 ---
 // Brand Diagnosis (/brand-diagnosis) · página comercial do serviço independente e pago.
-// Contratação ainda NÃO liberada: sem checkout, sem formulário, sem data de início e fora do Google (robots).
-// Também fora do menu e do sitemap. A página não anuncia a pausa (decisão de 30/12/2026): quem responde no WhatsApp
-// precisa dizer que ainda não há data de início. Quando o serviço for liberado: rever robots, sitemap e menu.
+// Apresentado na home, na frente de Branding. Continua fora do Google (robots) e do sitemap até o serviço ser liberado.
 // O valor não aparece na página (decisão de 30/12/2026). Prazo e limites: proposta comercial aprovada em 29 e 30/12/2026.
-// O formulário de interesse já está pronto em src/components/FormInteresse.astro, mas NÃO entra na página antes da
-// orientação sobre dados (decisão de 30/12/2026). Até lá, o botão final abre o WhatsApp.
+// Interesse: FormBrandDiagnosis monta a mensagem no navegador e abre o WhatsApp, como o formulário da home. Nada vai a servidor.
+// A metodologia ainda está em experimentação: não apresentar como validada nem prometer resultado.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Simbolos from '../components/Simbolos.astro';
-import Bilhete from '../components/Bilhete.astro';
+import FormBrandDiagnosis from '../components/FormBrandDiagnosis.astro';
 
-const WHATSAPP = 'https://wa.me/5531995448017?text=' + encodeURIComponent('Oi, Helen! Vi a página do Brand Diagnosis e quero conversar sobre o diagnóstico.');
+const SERVICO = 'Brand Diagnosis';
+const DESCRICAO = 'Diagnóstico estratégico para marcas em operação: entenda a situação atual da sua marca, o que merece atenção e quais decisões priorizar.';
 
-const PERGUNTAS = [
-  'A marca acompanha o crescimento do negócio?',
-  'O que está funcionando e merece ser preservado?',
-  'Onde o que a empresa quer comunicar contradiz o que as pessoas encontram?',
-  'O que precisa ser resolvido primeiro?',
-  'O que ainda precisa ser investigado?',
+const SITUACOES = [
+  'A empresa cresceu, e não está claro se a marca acompanhou.',
+  'Você pensa em mudar a identidade ou refazer o site, mas quer entender antes se o problema está mesmo ali.',
+  'O que a empresa quer comunicar não combina com o que os clientes parecem entender.',
+  'A marca foi ajustada aos poucos, e cada canal mostra a empresa de um jeito.',
+  'Há opiniões diferentes dentro da empresa sobre o que precisa mudar.',
+  'Existem vários pontos para resolver, e falta critério para definir a ordem.',
 ];
 const GRUPOS = [
   {nome: 'Contexto', cor: 'rose', dim: [['Fundamentos do negócio', 'O que a empresa vende, o que a sustenta e o que não pode mudar agora.'], ['Público e mercado', 'O que a pessoa procura e o que mais ela poderia escolher.']]},
@@ -25,45 +25,68 @@ const GRUPOS = [
   {nome: 'Expressão', cor: 'lav', dim: [['Identidade verbal', 'O nome e os textos em uso.'], ['Identidade visual', 'Os elementos visuais e como eles são aplicados.']]},
   {nome: 'Vivência', cor: 'lime', dim: [['Experiência', 'Do primeiro contato ao que acontece depois da compra.'], ['Presença digital', 'Os canais digitais combinados para o trabalho.']]},
 ];
-const RECEBE = [
-  ['Avisos durante o trabalho', 'Se identificarmos informações incorretas que possam prejudicar clientes, comunicaremos isso durante o trabalho.'],
-  ['Relatório de diagnóstico', 'Em PDF: o que preservar, os problemas e contradições encontrados, o que priorizar e o que ainda não pode ser concluído.'],
-  ['Conversa de apresentação', 'Por vídeo, para percorrer o relatório e tirar dúvidas.'],
-  ['Uma rodada de correções', 'Para corrigir fatos, esclarecer pontos e fazer ajustes que surgirem na apresentação.'],
-  ['Versão final do relatório', 'Com as correções feitas.'],
-];
 const PASSOS = [
   ['Enquadramento e contratação', 'Combinamos o que entra, os canais que serão lidos e quem participa.'],
   ['Recebimento dos materiais', 'Uma lista curta do que precisamos ler antes de conversar. Nunca pedimos senhas.'],
   ['Conversa principal', 'Cerca de 90 minutos com quem decide.'],
   ['Investigação', 'A Hellou lê textos, visual, canais, avaliações públicas e as alternativas que o público tem.'],
-  ['Análise e relatório', 'Antes de fechar o relatório, uma conversa curta confirma fatos e esclarece dúvidas.'],
-  ['Apresentação', 'Percorremos juntos o que foi encontrado e o que recomendamos priorizar.'],
+  ['Análise e diagnóstico', 'Cruzamos o que foi encontrado e registramos as conclusões no relatório. Antes de fechar, uma conversa curta confirma fatos e esclarece dúvidas.'],
+  ['Apresentação dos achados e recomendações', 'Percorremos juntos o que foi encontrado, o que recomendamos e o que priorizar.'],
   ['Correções e entrega final', 'Você envia as correções, e nós entregamos a versão final.'],
 ];
-const PARA = [
-  'Negócios que já estão em operação.',
-  'Empresas que estão crescendo ou se profissionalizando.',
-  'Organizações que precisam compreender a situação da marca antes de decidir o que mudar.',
+const RECEBE = [
+  ['Relatório de diagnóstico', 'Em PDF: o diagnóstico, as evidências que o sustentam, os pontos de atenção, as recomendações e as prioridades. Também registra o que vale preservar e o que ainda não pode ser concluído.'],
+  ['Conversa de apresentação', 'Por vídeo, para percorrer o relatório e tirar dúvidas.'],
+  ['Uma rodada de correções', 'Para corrigir fatos, esclarecer pontos e fazer ajustes que surgirem na apresentação.'],
+  ['Versão final do relatório', 'Com as correções feitas.'],
+  ['Avisos durante o trabalho', 'Se identificarmos informações incorretas que possam prejudicar clientes, comunicaremos isso antes do relatório.'],
 ];
 const FORA = [
+  'Execução das recomendações',
+  'Estratégia completa ou plataforma de marca',
+  'Naming',
+  'Identidade verbal',
+  'Identidade visual',
+  'Desenvolvimento de site',
   'Conversas com compradores',
   'Verificação jurídica de nome ou marca',
-  'Estratégia ou plataforma de marca',
-  'Identidade verbal ou visual',
-  'Criação de nome',
-  'Site',
-  'Execução das mudanças',
 ];
+
+const RAIZ = 'https://hcdstudio.com.br';
+const JSONLD = JSON.stringify({'@context': 'https://schema.org', '@graph': [
+  {'@type': 'Service', '@id': `${RAIZ}/brand-diagnosis#servico`, name: SERVICO, serviceType: 'Diagnóstico de marca', description: DESCRICAO, url: `${RAIZ}/brand-diagnosis`, provider: {'@id': `${RAIZ}/#estudio`}, areaServed: {'@type': 'Country', name: 'Brasil'}},
+  {'@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Início', item: `${RAIZ}/`}, {'@type': 'ListItem', position: 2, name: SERVICO, item: `${RAIZ}/brand-diagnosis`}]},
+]});
 ---
 <BaseLayout
   title="Brand Diagnosis | Diagnóstico de Marca | Hellou"
-  description="Uma investigação profissional de como a sua marca funciona hoje: o que preservar, o que pede atenção, o que priorizar e o que ainda não dá para concluir."
+  description={DESCRICAO}
   path="/brand-diagnosis"
   robots="noindex, follow"
   bodyClass="dg"
 >
+<script type="application/ld+json" is:inline slot="head" set:html={JSONLD} />
 <link rel="stylesheet" href="/css/diagnosticos.css?v=2" slot="estilos">
+<style is:inline slot="estilos">
+/* só desta página: o diagnosticos.css é compartilhado com o Mini Diagnóstico e não muda */
+.bd-nota{margin-top:24px;max-width:36ch;font-size:17px;line-height:1.5;color:var(--ink)}
+.bd-como{background:var(--lav)}
+.bd-rec{background:var(--off)}
+.bd-dif{display:grid;gap:28px;margin-top:26px}
+.bd-dif>div{padding-top:18px;border-top:1px solid rgba(140,22,44,.35)}
+.bd-dif h3{font:500 clamp(21px,1.8vw,25px)/1.25 var(--sans);letter-spacing:-.015em;color:var(--wine)}
+.bd-dif p{margin-top:6px;max-width:44ch;font-size:18px;line-height:1.5;color:var(--ink)}
+.bd-dif .txl{display:inline-block;margin-top:6px;padding:8px 0;font-size:18px}
+.bd-fim .dois{align-items:start}
+.bd-fim .corpo{margin-top:22px;max-width:40ch}
+.bd-fim .ped{scroll-margin-top:110px}
+.bd-fim .ped [aria-invalid="true"]{border-width:2px}
+.bd-fim .ped .feito h3{font:400 clamp(34px,3.2vw,46px)/.98 var(--disp);text-transform:uppercase;color:var(--wine)}
+.bd-fim .ped .feito h3:focus{outline:none}
+.bd-fim .ped .alt{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.bd-fim .ped .alt button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--wine);font:500 17px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.bd-fim .ped .alt button:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+</style>
 <Simbolos />
 <main id="conteudo">
 <section class="bd-abre"><div class="wrap">
@@ -80,15 +103,15 @@ const FORA = [
   <div class="fecho">
     <p class="tit-g" aria-hidden="true"><span class="fin">Hoje.</span></p>
     <div class="ao-lado">
-      <p>O Brand Diagnosis é uma investigação profissional da situação atual da sua marca, conduzida pela Hellou. É para empresas em operação que estão crescendo ou se profissionalizando e precisam entender antes de decidir.</p>
-      <a class="acao" href="#interesse">Tenho interesse<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></a>
+      <p>O Brand Diagnosis é um diagnóstico estratégico para marcas em operação. A Hellou investiga a situação atual, interpreta as evidências e mostra o que merece atenção e o que vem primeiro, para você decidir com base no que existe hoje.</p>
+      <a class="acao" href="#interesse" data-bd="abertura">Tenho interesse<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></a>
     </div>
   </div>
 </div></section>
 
 <section class="bd-perg faixa"><div class="wrap dois">
-  <h2 class="gruda">O que ele ajuda a responder</h2>
-  <ul class="fios">{PERGUNTAS.map((q) => <li>{q}</li>)}</ul>
+  <div class="gruda"><h2>Quando faz sentido</h2><p class="bd-nota">Nem toda marca precisa de um diagnóstico. Se a empresa ainda vai começar, ou se já está claro o que precisa ser construído, talvez o caminho seja outro.</p></div>
+  <ul class="fios">{SITUACOES.map((t) => <li>{t}</li>)}</ul>
 </div></section>
 
 <section class="faixa"><div class="wrap">
@@ -103,33 +126,37 @@ const FORA = [
   </div>
 </div></section>
 
+<section class="bd-como faixa"><div class="wrap dois">
+  <div class="gruda"><h2>Como funciona</h2><p class="prazo"><b>Previsão de até seis semanas</b>entre a conversa principal, com os materiais já recebidos, e a apresentação do relatório. As datas são combinadas por escrito. As correções e a versão final vêm depois da apresentação.</p></div>
+  <ol class="passos-d">{PASSOS.map(([t, d]) => <li><div><strong>{t}</strong><span>{d}</span></div></li>)}</ol>
+</div></section>
+
 <section class="bd-rec faixa"><div class="wrap dois">
   <div class="gruda"><h2>O que você recebe</h2><p class="corpo">O relatório ajuda a compreender a situação e a orientar decisões. Ele não dá nota para a marca, não entrega uma estratégia pronta e não executa mudanças.</p></div>
   <ul class="fios">{RECEBE.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul>
 </div></section>
 
-<section class="faixa"><div class="wrap dois">
-  <div class="gruda"><h2>Como funciona</h2><p class="prazo"><b>Previsão de até seis semanas</b>entre a conversa principal, com os materiais já recebidos, e a apresentação do relatório. As datas são combinadas por escrito. As correções e a versão final vêm depois da apresentação.</p></div>
-  <ol class="passos-d">{PASSOS.map(([t, d]) => <li><div><strong>{t}</strong><span>{d}</span></div></li>)}</ol>
-</div></section>
-
 <section class="bd-quem faixa"><div class="wrap">
   <div class="par">
-    <div><h2>Para quem é</h2><ul class="fios">{PARA.map((t) => <li>{t}</li>)}</ul></div>
-    <div><h2>O que fica fora</h2><ul class="fios">{FORA.map((t) => <li>{t}</li>)}</ul></div>
+    <div><h2>O que não está incluído</h2><ul class="fios">{FORA.map((t) => <li>{t}</li>)}</ul></div>
+    <div><h2>Dois serviços de marca, duas funções</h2>
+      <div class="bd-dif">
+        <div><h3>Brand Diagnosis</h3><p>Para entender a situação atual da marca e identificar o que merece atenção.</p></div>
+        <div><h3>Brand Strategy &amp; Identity</h3><p>Para construir, organizar ou reposicionar a marca por meio de decisões estratégicas e criativas.</p><a class="txl" href="/identidade-visual">Conhecer o Brand Strategy &amp; Identity</a></div>
+      </div>
+    </div>
   </div>
-  <p class="outro">O diagnóstico investiga e interpreta a situação atual da marca. Construir ou reorganizar a estratégia e desenvolver a identidade é outro serviço, o <a class="txl" href="/identidade-visual">Brand Strategy &amp; Identity</a>. Um não obriga a contratar o outro.</p>
+  <p class="outro">Um não é etapa do outro, e contratar um não obriga a contratar o outro. O diagnóstico aponta o que merece atenção, mas não resolve os problemas encontrados. Com o relatório em mãos, você decide se, quando e com quem seguir.</p>
 </div></section>
 
-<section class="bd-fim faixa" id="interesse"><div class="wrap">
-  <Bilhete esq="Brand Diagnosis" dir="Diagnóstico de marca" cor="vinho" href={WHATSAPP} acao="Quero conversar sobre o diagnóstico" externo>
+<section class="bd-fim faixa" id="interesse"><div class="wrap dois">
+  <div>
     <h2>Vamos conversar sobre a sua marca?</h2>
-    <div>
-      <p>O Brand Diagnosis é um serviço independente, que pode ser contratado sem compromisso com projetos posteriores da Hellou.</p>
-      <p>Conte um pouco sobre o seu negócio e o que motivou seu interesse. Vamos avaliar se o diagnóstico faz sentido para o seu momento e entrar em contato para conversar sobre os próximos passos.</p>
-    </div>
-  </Bilhete>
-  <p class="avisos">Nessa primeira conversa, não envie documentos nem informações confidenciais. Se preferir, escreva para <a class="txl" href="mailto:contato@hcdstudio.com.br?subject=Interesse%20no%20Brand%20Diagnosis">contato@hcdstudio.com.br</a>.</p>
+    <p class="corpo">Conte um pouco sobre o negócio e o que motivou o seu interesse. A primeira conversa serve para verificar se o diagnóstico faz sentido para o seu momento e se o escopo atende ao que você precisa.</p>
+    <p class="corpo">Enviar a mensagem não é contratar o serviço.</p>
+    <p class="avisos">Nessa primeira conversa, não envie documentos nem informações confidenciais. Se preferir, escreva para <a class="txl" href="mailto:contato@hcdstudio.com.br?subject=Interesse%20no%20Brand%20Diagnosis" data-bd="email">contato@hcdstudio.com.br</a>. Veja também a <a class="txl" href="/privacidade">Política de privacidade</a>.</p>
+  </div>
+  <FormBrandDiagnosis />
 </div></section>
 </main>
 </BaseLayout>

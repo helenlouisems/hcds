@@ -43,7 +43,7 @@ Referência do estado anterior: tag `baseline-pre-astro` (commit `eca50f7`, em p
 - **Decisão expressa da responsável pelo projeto:** a versão automática do Mini Diagnóstico fica suspensa, não cancelada, até a orientação profissional sobre tratamento e compartilhamento de dados. Substitui, no item acima, a orientação de não suspender o formulário nem modificar a página e a API.
 - **Servidor:** `SUSPENSO = true` em `api/diagnostico.js`. Todo `POST` recebe 503 antes de o corpo ser lido; nada é registrado, enviado à Anthropic ou à Resend. `GET` continua 405. Não existe fila, banco nem tarefa agendada: um pedido antigo não pode ser processado de novo.
 - **Página:** `/diagnostico` funciona sem avisos de pausa, por decisão da responsável. O formulário de três etapas (`src/components/FormDiagnostico.astro`) monta o texto no navegador e abre o WhatsApp; nada passa pelo servidor, e o pedido só chega quando a pessoa envia a mensagem. O relatório é preparado pela Hellou, por isso a página não fala em envio automático nem em prazo de minutos. O campo "WhatsApp" saiu, por ser redundante. A versão que chamava a API está no commit `9d419f0`.
-- **Eventos:** `diagnostico_inicio`, `diagnostico_passo`, `generate_lead` e `Lead` continuam, sem dados pessoais e só com consentimento. Os dois últimos passam a contar formulário completo, e não mensagem enviada.
+- **Eventos:** `diagnostico_inicio` e `diagnostico_passo` continuam, sem dados pessoais e só com consentimento. `generate_lead` e `Lead` foram substituídos por `intencao_contato` e `IntencaoContato` (ver "Regra de Lead do site").
 - **Bio (`/links`):** o primeiro ticket, "Diagnostique sua marca", leva a `/diagnostico` (decisão de 30/12/2026).
 - **`/briefing`:** deixa de levar ao Tally e passa a levar a `/brand-diagnosis` até a contratação ser liberada.
 - **Não reverter** a produção para uma versão anterior à pausa: ela reabre o envio à IA.
@@ -187,6 +187,52 @@ A regra continua sendo identidade byte a byte com a referência `baseline-pre-as
 - **Como retirar:** apagar a entrada quando o arquivo voltar ao original ou quando a referência for atualizada (por exemplo, depois do merge na `main`); nesses casos o verificador já reprova até a entrada ser retirada.
 - **Depois do merge:** a referência continua sendo `baseline-pre-astro` (o site anterior), e o verificador segue válido enquanto o objetivo for "idêntico ao site anterior". Ele não pode adotar um commit posterior ao merge como referência, porque lê os arquivos da referência e lá as páginas migradas já são `.astro`, não `.html`. Na primeira mudança visual intencional, o verificador é aposentado como ferramenta da migração; as mudanças seguintes passam a ser conferidas comparando o `dist` antes e depois de cada mudança, com a ferramenta definida nessa ocasião.
 - **Testes:** a variável `ALTERACOES_APROVADAS` substitui o registro só para testes, e o relatório avisa quando isso acontece. A execução normal (`npm run check:paridade`) não precisa de nenhuma variável ou parâmetro.
+
+## Medição do Brand Diagnosis (30/12/2026, implementada e testada localmente; não publicada)
+Usa a instrumentação que já existe (`consent.js` e `site.js`). Nenhum script, ID ou configuração novos. O formulário é o `FormBrandDiagnosis.astro`, que abre o WhatsApp; o `FormInteresse.astro`, que envia a um servidor, continua suspenso.
+
+| Evento | Gatilho | Destino | Consentimento |
+|---|---|---|---|
+| Visualização da página | carregamento de `/brand-diagnosis` (já era global) | GA4, Clarity e Vercel | análise |
+| `PageView` | o mesmo | Meta Pixel | publicidade |
+| `brand_diagnosis_cta` (`local: abertura`) | clique em "Tenho interesse", que só rola até o formulário | GA4, Clarity e Vercel | análise |
+| `brand_diagnosis_inicio` | primeiro caractere digitado, uma vez por carregamento | GA4, Clarity e Vercel | análise |
+| `intencao_contato` (`local: form-brand-diagnosis`) | formulário completo e WhatsApp acionado, uma vez por carregamento | GA4, Clarity e Vercel | análise |
+| `IntencaoContato` (`content_name: whatsapp`, `content_category: form-brand-diagnosis`) | o mesmo, uma vez por carregamento | Meta Pixel | publicidade |
+| `clique_whatsapp` (`local: footer`) e `IntencaoContato` | link de WhatsApp do rodapé (já era global) | análise e Meta Pixel | o de cada grupo |
+| `contato_alternativo` (`via: web`, `copiar` ou `mail`) | alternativas depois do envio e link de e-mail ao lado do formulário | GA4, Clarity e Vercel | análise |
+
+- **Sem `Lead` e sem `generate_lead`:** o site não consegue confirmar que a mensagem foi enviada no WhatsApp. `intencao_contato` e `IntencaoContato` são intenção de contato, não conversa iniciada.
+- **Dados pessoais:** nenhum evento leva nome, empresa, site ou texto. O endereço do WhatsApp é aberto por `window.open`, fora da medição de cliques, e o formulário tem `data-clarity-mask`.
+- **E-mail:** não gera `IntencaoContato`, porque o `hcContato` identifica o canal como WhatsApp e a política (item 3.6) só descreve WhatsApp e formulário.
+
+## Regra de Lead do site (30/12/2026, implementada e testada localmente; não publicada)
+Abrir o WhatsApp não é Lead, em nenhum formulário. Substitui o que os registros anteriores deste diário dizem sobre `generate_lead` e `Lead`.
+
+| Nível | O que é | Como é medido |
+|---|---|---|
+| Intenção de contato | a pessoa clicou num link de WhatsApp ou completou um formulário, e o WhatsApp foi acionado | `clique_whatsapp` (links) ou `intencao_contato` (formulários), na análise; `IntencaoContato`, no Meta |
+| Contato iniciado | a mensagem foi de fato enviada e chegou à Hellou | o site não tem como saber; conferir no WhatsApp ou no e-mail |
+| Lead recebido | contato que chegou e a Hellou reconhece como oportunidade | registro da Hellou; nenhum evento do site |
+
+| Formulário | Antes | Agora (uma vez por carregamento) |
+|---|---|---|
+| Home | `generate_lead` a cada envio e `Contact` | `intencao_contato` (`local: form-contato`, com `servico`, `momento`, `sinais` e `nivel`) e `IntencaoContato` (`formulario`) |
+| Mini Diagnóstico | `generate_lead` e `Lead` | `intencao_contato` (`local: form-diagnostico`, com `segmento`) e `IntencaoContato` (`form-diagnostico`) |
+| Brand Diagnosis | não publicado | `intencao_contato` (`local: form-brand-diagnosis`) e `IntencaoContato` (`form-brand-diagnosis`) |
+
+- **Consentimento:** igual ao de antes: análise para GA4, Clarity e Vercel; publicidade para o Meta.
+- **Mini Diagnóstico:** só a medição mudou. `SUSPENSO = true`, a API, o texto, as etapas e a abertura do WhatsApp continuam iguais.
+- **Meta, em todo o site:** o `hcContato` (`site.js`) deixou de enviar o evento padrão `Contact`, inclusive nos links de WhatsApp, e passou a enviar o personalizado `IntencaoContato` (`fbq('trackCustom', …)`), com os mesmos parâmetros e o mesmo consentimento. A versão na URL subiu para `site.js?v=4`, e o `api/_layout.js` do blog foi regenerado. Substitui a seção "Evento `Contact` do Meta Pixel".
+- **Efeito esperado:** depois de publicar, `generate_lead` (GA4), `Lead` e `Contact` (Meta) param de receber eventos do site.
+
+### Configuração do Google conferida em 30/12/2026 (só leitura, nada alterado)
+Fonte: o script público `gtag/js?id=G-2E3GCW7FXT`, que traz as regras em vigor, lido ao longo do dia (última leitura às 18h48). A conferência final é no painel.
+- **`form_start` e `form_submit`:** a medição automática está **ligada**. `form_submit` **não** está marcado como evento principal.
+- **Eventos principais:** `close_convert_lead`, `qualify_lead`, `purchase`, `briefing_enviado` e `generate_lead`. O `clique_whatsapp` foi desmarcado pela responsável em 30/12/2026, e o script confirma.
+- **Por que os formulários não usam `clique_whatsapp`:** ele estava marcado como evento principal, e a intenção contaria como conversão.
+- **Dados fornecidos pelo usuário, na tag do Google:** capacidade geral **ligada** (`vtp_isEnabled: true`), com detecção automática de e-mail, telefone e endereço. **Decisão (30/12/2026): desligar na tag e na propriedade**, e não só a detecção automática. O estado da propriedade não aparece no script. A responsável informou ter feito a alteração no painel em 30/12/2026, mas às 18h48 o script ainda trazia a capacidade ligada: **pendente de confirmação**.
+- **Como confirmar:** no script, o bloco `__ogt_1p_data_v2` deve sumir ou trazer `vtp_isEnabled: false`.
 
 ## Pendências anteriores à migração (para etapa futura)
 - **Selo giratório extrapola a largura no celular:** em `/identidade-visual`, `/site-para-pequenas-empresas` e `/diagnostico`, o `img.selo` animado avança de 8 a 25 px além da borda (conforme o ângulo da rotação), gerando rolagem horizontal leve. Acontece igualmente na produção, portanto não foi introduzido pela migração. Corrigir na fase de componentes, num commit próprio.

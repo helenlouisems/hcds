@@ -1,0 +1,61 @@
+---
+// Manifestação de interesse no Brand Diagnosis (/brand-diagnosis). Mesmo padrão do formulário de contato da home:
+// a mensagem é montada no navegador e aberta no WhatsApp. Nada passa por servidor, e a Hellou só recebe quando a pessoa envia.
+// Não é contratação: não pergunta orçamento nem promete início, prazo ou vaga.
+// Medição: o site não tem como confirmar que a mensagem foi enviada, então aqui NÃO existe Lead nem generate_lead.
+// Só início do preenchimento e intenção de contato. Eventos e consentimento: docs/migracao-astro.md.
+// O FormInteresse.astro, que envia a um servidor, continua suspenso e não é usado aqui.
+---
+<div class="ped" id="form-bd">
+  <p class="cab mono"><span>Brand Diagnosis</span><svg class="flor" aria-hidden="true"><use href="#flor"/></svg><span>Interesse</span></p>
+  <form class="unico" novalidate data-clarity-mask="true">
+    <div class="campos">
+      <label><span>Seu nome</span><input name="nome" autocomplete="name" maxlength="80" required aria-describedby="bd-msg"></label>
+      <label><span>Nome da empresa ou marca</span><input name="empresa" autocomplete="organization" maxlength="100" required aria-describedby="bd-msg"></label>
+      <label class="full"><span>Site ou Instagram da marca <small>(opcional)</small></span><input name="canal" maxlength="150"></label>
+      <label class="full"><span>O que fez você pensar em um diagnóstico agora?</span><textarea name="motivo" rows="4" maxlength="800" required aria-describedby="bd-msg"></textarea></label>
+    </div>
+    <p class="msg" id="bd-msg" role="alert"></p>
+    <div class="pe"><button class="acao" type="submit">Enviar pelo WhatsApp<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></button></div>
+  </form>
+  <div class="feito" data-clarity-mask="true" hidden>
+    <h3 tabindex="-1">Falta só enviar</h3>
+    <p>O WhatsApp está sendo aberto com a sua mensagem pronta. Revise e toque em enviar para ela chegar até a gente.</p>
+    <p class="alt">Não abriu? <button type="button" data-via="web">Abrir no WhatsApp Web</button><button type="button" data-via="copiar">Copiar mensagem</button><button type="button" data-via="mail">Enviar por e-mail</button></p>
+    <div class="pe"><button class="voltar" type="button" data-rever>Rever o que escrevi</button></div>
+  </div>
+</div>
+<noscript><p class="corpo">Para falar sobre o Brand Diagnosis, chame a Hellou no WhatsApp: (31) 99544-8017.</p></noscript>
+<script is:inline>
+(function(){
+  var c=document.getElementById('form-bd'),f=c.querySelector('form'),m=c.querySelector('.msg'),ok=c.querySelector('.feito'),feitos={},contato=false;
+  function v(n){return f.elements[n].value.trim()}
+  function mark(n,d){if(window.hcMark)hcMark(n,d)}
+  /* no máximo uma vez por carregamento; só conta como feito se havia consentimento de análise */
+  function umaVez(n,d){if(!feitos[n]&&window.hcConsent&&hcConsent.permitido('analytics')){feitos[n]=true;mark(n,d)}}
+  var AVISOS={nome:'Como podemos te chamar?',empresa:'Faltou o nome da empresa ou marca.',motivo:'Conte em poucas palavras o que motivou o seu interesse.'};
+  function texto(){return'Oi, Helen! Vi a página do Brand Diagnosis e quero conversar sobre o serviço.\n\nNome: '+v('nome')+'\nEmpresa ou marca: '+v('empresa')+(v('canal')?'\nSite ou Instagram: '+v('canal'):'')+'\n\nO que me fez pensar em um diagnóstico: '+v('motivo')}
+  f.addEventListener('input',function(){umaVez('brand_diagnosis_inicio',{})});
+  /* chamada da abertura (só rola até aqui) e e-mail ao lado do formulário */
+  document.querySelectorAll('[data-bd]').forEach(function(a){a.addEventListener('click',function(){
+    if(a.dataset.bd==='email')mark('contato_alternativo',{via:'mail'});else mark('brand_diagnosis_cta',{local:a.dataset.bd})})});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    Object.keys(AVISOS).forEach(function(n){f.elements[n].removeAttribute('aria-invalid')});
+    var x=Object.keys(AVISOS).find(function(n){return!v(n)});
+    if(x){m.textContent=AVISOS[x];f.elements[x].setAttribute('aria-invalid','true');f.elements[x].focus();return}
+    m.textContent='';
+    /* intenção de contato (formulário completo e WhatsApp aberto), sem nada do que foi preenchido */
+    umaVez('intencao_contato',{local:'form-brand-diagnosis'});
+    if(!contato&&window.hcContato&&hcContato('form-brand-diagnosis'))contato=true;
+    /* window.open, e não link: o endereço leva o que a pessoa escreveu e não pode entrar na medição de cliques */
+    window.open('https://wa.me/5531995448017?text='+encodeURIComponent(texto()),'_blank','noopener');
+    f.hidden=true;ok.hidden=false;ok.querySelector('h3').focus({preventScroll:true});c.scrollIntoView({block:'nearest'})});
+  ok.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-rever')){ok.hidden=true;f.hidden=false;f.elements.nome.focus();return}
+    var via=b.dataset.via,q=encodeURIComponent(texto());mark('contato_alternativo',{via:via});
+    if(via==='web')window.open('https://web.whatsapp.com/send?phone=5531995448017&text='+q,'_blank','noopener');
+    if(via==='mail')location.href='mailto:contato@hcdstudio.com.br?subject='+encodeURIComponent('Interesse no Brand Diagnosis')+'&body='+q;
+    if(via==='copiar'&&navigator.clipboard)navigator.clipboard.writeText(texto()).then(function(){b.textContent='Mensagem copiada ✓'},function(){b.textContent='Não foi possível copiar'})});
+})();
+</script>
