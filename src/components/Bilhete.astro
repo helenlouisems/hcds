@@ -1,0 +1,11 @@
+---
+// Bilhete com picote, vindo da página da bio (/links). Estilo em /css/diagnosticos.css.
+// Sem href, vira só um aviso: não tem picote nem botão. svc: serviço do botão, vira data-svc.
+interface Props { esq: string; dir: string; cor?: string; id?: string; href?: string; acao?: string; externo?: boolean; svc?: string }
+const {esq, dir, cor = 'lav', id, href, acao, externo = false, svc} = Astro.props;
+---
+<div class:list={['bil', `bil-${cor}`, {'bil-aviso': !href}]} id={id}><div class="in">
+  <p class="cab mono"><span>{esq}</span><svg class="flor" aria-hidden="true"><use href="#flor"/></svg><span>{dir}</span></p>
+  <div class="tx"><slot /></div>
+  {href && <a class="ir" href={href} target={externo ? '_blank' : undefined} rel={externo ? 'noopener' : undefined} data-svc={svc}>{acao}<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></a>}
+</div></div>

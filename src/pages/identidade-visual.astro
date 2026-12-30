@@ -1,125 +1,273 @@
 ---
-// Brand Strategy & Identity (/identidade-visual) · página migrada para Astro (fase 6b).
-// Revisada em 19/12/2026 para a nova arquitetura de serviços: estratégia e identidade de marca,
-// sem site incluído (o site é o serviço Digital Experience, contratado à parte).
-// CSS e JSON-LD com is:inline: o Astro não aplica escopo nem reescreve o conteúdo.
+// Brand Strategy & Identity (/identidade-visual) · página comercial do serviço de estratégia e identidade de marca.
+// Reescrita em 30/12/2026, com texto e arquitetura aprovados na mesma data: duas opções (essencial e completa),
+// sem diagnóstico como etapa, sem identidade verbal como entregável, sem preço, prazo ou número de caminhos.
+// Fora do escopo do serviço: site (Digital Experience) e Brand Diagnosis (serviço independente, sem link enquanto não é divulgado).
+// Visual: linguagem da página da bio (/links), pelos mesmos estilos e componentes de /diagnostico e /brand-diagnosis.
+// As perguntas alimentam a página e o JSON-LD pela mesma lista. JSON-LD e CSS com is:inline: o Astro não reescreve.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Simbolos from '../components/Simbolos.astro';
+import Bilhete from '../components/Bilhete.astro';
+
+const SERVICO = 'Brand Strategy & Identity';
+const DESCRICAO = 'Estratégia e identidade de marca para empresas que precisam construir, organizar ou reposicionar sua comunicação e fortalecer sua presença no mercado.';
+const WHATSAPP = 'https://wa.me/5531995448017?text=' + encodeURIComponent('Oi, Helen! Vi a página de Brand Strategy & Identity e quero conversar sobre a minha marca.');
+
+const PARA = [
+  'A identidade atual ficou pequena para o que a empresa entrega.',
+  'Cada canal mostra a empresa de um jeito.',
+  'Quem conhece o trabalho se surpreende, porque a marca prometia menos.',
+  'O negócio mudou de público ou de oferta, e a marca ainda conta a história antiga.',
+  'Você está criando uma marca e não quer começar no improviso.',
+  'Fica difícil explicar o que diferencia a sua empresa das outras.',
+];
+const NAO = 'Não inclui';
+const ENTREGA = [
+  ['Entendimento', 'Imersão ao vivo', 'Imersão ao vivo, com relatório'],
+  ['Cenário', NAO, 'Benchmarking'],
+  ['Posicionamento', NAO, 'Definido e registrado em documento'],
+  ['Criação', 'Conceito criativo', 'Direção criativa'],
+  ['Identidade visual', 'Logotipo, cores e tipografia', 'Sistema visual completo'],
+  ['Marca em uso', NAO, 'Protótipo visual, com a marca simulada em pontos de contato'],
+  ['Orientação', 'Mini guia de uso', 'Guia completo da marca'],
+  ['Arquivos', 'Arquivos finais, nos formatos combinados', 'Kit da marca, com os arquivos finais organizados'],
+];
+const OPCOES = [{nome: 'Essencial', col: 1, cor: 'lav'}, {nome: 'Completa', col: 2, cor: 'yellow'}];
+const PASSOS = [
+  ['Conversa', 'Você conta o momento da empresa e o que incomoda na marca. Se fizer sentido seguir, a proposta chega com as duas opções, o prazo e o investimento.'],
+  ['Imersão', 'Um encontro ao vivo sobre a história, o público, os objetivos e o que a marca já tem.'],
+  ['Conceito ou direção criativa', 'Na essencial, o conceito que orienta o desenho. Na completa, relatório, benchmarking, posicionamento e direção criativa.'],
+  ['Identidade', 'Na essencial, logotipo, cores e tipografia. Na completa, o sistema visual e o protótipo.'],
+  ['Guia e entrega', 'Os arquivos finais, com o mini guia na essencial ou o guia e o kit da marca na completa.'],
+];
+const PERGUNTAS = [
+  ['Vocês fazem marca do zero ou reposicionamento?', 'Os dois. Também organizamos marcas que cresceram sem ordem. O ponto de partida muda, e a imersão serve para entender qual é o seu.'],
+  ['Já tenho uma identidade visual. Preciso refazer tudo?', 'Não necessariamente. Antes de propor qualquer mudança, olhamos o que já existe. O que funciona pode continuar, e o que muda vem com o motivo explicado.'],
+  ['Posso contratar só a identidade visual?', 'A opção mais próxima disso é a essencial: uma imersão e, em seguida, o desenvolvimento visual. Conta o que você precisa e conversamos sobre o seu caso.'],
+  ['Qual é a diferença entre a essencial e a completa?', 'A essencial vai da imersão ao desenvolvimento visual: logotipo, cores, tipografia e mini guia. A completa inclui também relatório, benchmarking, posicionamento, direção criativa, protótipo visual, guia completo e kit da marca.'],
+  ['O Brand Diagnosis está incluído?', 'Não. O Brand Diagnosis é um serviço independente, que investiga como a marca funciona hoje e indica prioridades. Você não precisa dele para contratar o Brand Strategy & Identity. Se já tiver um diagnóstico, ele pode ser aproveitado quando for adequado.'],
+  ['O site está incluído?', 'Não. O site é desenvolvido no Digital Experience, um serviço com escopo próprio.'],
+  ['Posso fazer o site depois?', 'Pode. O guia e os arquivos da marca orientam o site, feito com a Hellou ou com outra pessoa. Se os dois fizerem sentido agora, planejamos juntos.'],
+  ['Quanto tempo leva?', 'Depende da opção, do tamanho do projeto e do ritmo das aprovações. A proposta traz o cronograma de cada etapa e diz quando ele começa a contar.'],
+  ['Como funciona a direção criativa?', 'É quando decidimos o rumo antes de desenhar tudo. Na completa, ela parte da imersão, do benchmarking e do posicionamento, explica o porquê de cada escolha e só avança com a sua aprovação. Na essencial, o conceito criativo cumpre esse papel.'],
+];
+const LEITURAS = [
+  ['/blog/como-saber-se-sua-identidade-visual-ainda-representa-seu-negocio', 'Como saber se sua identidade visual ainda representa seu negócio'],
+  ['/blog/branding-nao-comeca-pelo-logotipo', 'Branding não começa pelo logotipo'],
+];
+
+const RAIZ = 'https://hcdstudio.com.br';
+const JSONLD = JSON.stringify({'@context': 'https://schema.org', '@graph': [
+  {'@type': 'Service', '@id': `${RAIZ}/identidade-visual#servico`, name: SERVICO, serviceType: 'Estratégia e identidade de marca', description: DESCRICAO, url: `${RAIZ}/identidade-visual`, provider: {'@id': `${RAIZ}/#estudio`}, areaServed: {'@type': 'Country', name: 'Brasil'}},
+  {'@type': 'FAQPage', mainEntity: PERGUNTAS.map(([q, r]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: r}}))},
+  {'@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Início', item: `${RAIZ}/`}, {'@type': 'ListItem', position: 2, name: SERVICO, item: `${RAIZ}/identidade-visual`}]},
+]});
 ---
 <BaseLayout
   title="Brand Strategy & Identity | Estratégia e Identidade de Marca | Hellou"
-  description="Estratégia e identidade de marca para empresas que precisam construir, organizar ou reposicionar sua comunicação e fortalecer sua presença no mercado."
+  description={DESCRICAO}
   path="/identidade-visual"
   ogImage="/img/divina/caixa.jpg"
-  bodyClass="ed"
+  bodyClass="dg"
 >
-<script type="application/ld+json" is:inline slot="head">
-{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://hcdstudio.com.br/identidade-visual#servico","name":"Brand Strategy & Identity","serviceType":"Estratégia e identidade de marca","description":"Estratégia e identidade de marca para empresas que precisam construir, organizar ou reposicionar sua comunicação e fortalecer sua presença no mercado.","url":"https://hcdstudio.com.br/identidade-visual","provider":{"@id":"https://hcdstudio.com.br/#estudio"},"areaServed":{"@type":"Country","name":"Brasil"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vocês fazem marca do zero ou reposicionamento?","acceptedAnswer":{"@type":"Answer","text":"Os dois. Numa marca nova, a estratégia ajuda a começar com clareza sobre público, posicionamento e diferenciais. Num reposicionamento, o diagnóstico mostra o que da marca atual ainda funciona e o que precisa mudar para acompanhar a nova fase do negócio."}},{"@type":"Question","name":"Já tenho uma identidade visual. Preciso refazer tudo?","acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. O diagnóstico começa pelo que já existe. Às vezes a marca precisa de ajustes, de uma linguagem mais clara e de um sistema mais organizado, não de um logotipo novo. Quando a mudança precisa ser maior, explicamos o porquê antes de propor."}},{"@type":"Question","name":"Posso contratar só a identidade visual?","acceptedAnswer":{"@type":"Answer","text":"A identidade visual da Hellou sempre parte de uma base estratégica, porque é ela que orienta as escolhas de forma, cor e linguagem. O tamanho dessa etapa se ajusta ao momento do negócio, mas um logotipo desenhado sem esse entendimento resolve pouco."}},{"@type":"Question","name":"O site está incluído?","acceptedAnswer":{"@type":"Answer","text":"Não. O Brand Strategy & Identity entrega a estratégia e a identidade da marca. O site é desenvolvido no Digital Experience, um serviço contratado à parte."}},{"@type":"Question","name":"Posso fazer o site depois?","acceptedAnswer":{"@type":"Answer","text":"Pode. A marca é entregue com guia e arquivos prontos para orientar o site, seja com a Hellou, no Digital Experience, seja com outro profissional. Se fizer sentido contratar os dois serviços, planejamos as etapas juntas."}},{"@type":"Question","name":"Quanto tempo leva um projeto?","acceptedAnswer":{"@type":"Answer","text":"Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho."}},{"@type":"Question","name":"Vou poder escolher entre opções?","acceptedAnswer":{"@type":"Answer","text":"Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://hcdstudio.com.br/"},{"@type":"ListItem","position":2,"name":"Brand Strategy & Identity","item":"https://hcdstudio.com.br/identidade-visual"}]}]}
-</script>
+<script type="application/ld+json" is:inline slot="head" set:html={JSONLD} />
+<link rel="stylesheet" href="/css/diagnosticos.css?v=2" slot="estilos">
 <style is:inline slot="estilos">
-.ed{background:var(--off)}
-.ed .wrap{max-width:1200px}
-.crumb{display:flex;gap:10px;color:var(--wine)}
-.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
-.hero-ed .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center;padding-block:72px 96px}
-@media (max-width:900px){.hero-ed .wrap{grid-template-columns:1fr;gap:56px;padding-block:48px 72px}}
-.hero-ed h1{margin-top:28px;font:400 clamp(42px,5.4vw,80px)/.95 var(--disp);color:var(--wine);text-transform:uppercase;letter-spacing:-.005em}
-.hero-ed h1 em{font-style:normal;color:var(--black)}
-.hero-ed .f{margin-top:32px;font-size:20px;line-height:1.55;max-width:46ch;color:var(--ink)}
-.hero-ed .acts{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
-.hero-ed .tags{margin-top:28px;color:var(--wine)}
-.cen{list-style:none;padding:0;margin-top:32px;border-top:1px solid rgba(140,22,44,.35)}
-.cen li{position:relative;padding:18px 0 18px 32px;border-bottom:1px solid rgba(140,22,44,.35);font-size:19px;line-height:1.45;color:var(--ink)}
-.cen li::before{content:"✶";position:absolute;left:0;top:19px;font:700 15px var(--mono);color:var(--orange)}
-.frentes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
-@media (max-width:640px){.frentes{grid-template-columns:1fr}}
-.frentes>div{background:var(--pap);border:1px solid var(--black);padding:26px 24px 28px}
-.frentes .mono{color:var(--wine)}
-.frentes h3{margin-top:12px;font:500 22px/1.25 var(--sans);color:var(--black)}
-.frentes p:last-child{margin-top:10px;color:var(--dark)}
-.obs{margin-top:32px;font-size:18px;color:var(--dark);max-width:60ch}
-.obs a{color:var(--wine)}
-.pola{position:relative;background:var(--pap);border:1px solid var(--black);padding:14px 14px 0;transform:rotate(var(--r,0deg));box-shadow:0 1px 0 rgba(0,0,0,.04)}
-.pola::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;background:var(--rose);opacity:.92;transform:rotate(-3deg)}
-.pola img{width:100%;height:auto;display:block}
-.pola figcaption{padding:12px 2px 14px;color:var(--dark)}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
-.duas .pola:last-child{background:var(--straw)}
-.duas .pola:last-child img{image-rendering:auto}
-.cap-sel{position:relative}
-.cap-sel .selo{position:absolute;right:-28px;bottom:-34px;width:92px;height:92px}
-.row-ed{border-top:1px solid var(--black)}
-.row-ed .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding-block:88px}
-@media (max-width:900px){.row-ed .wrap{grid-template-columns:1fr;gap:28px;padding-block:64px}}
-.lbl{display:flex;gap:14px;align-items:baseline;color:var(--wine)}
-.lbl b{font:400 56px/1 var(--disp);color:var(--wine)}
-.lbl span{max-width:16ch}
-@media (min-width:901px){.lbl-wrap{position:sticky;top:110px;align-self:start}}
-.pull{font:500 clamp(26px,2.6vw,36px)/1.3 var(--sans);color:var(--black);max-width:30ch;text-wrap:pretty}
-.pull mark{background:none;color:var(--wine)}
-.inc{list-style:none;padding:0;counter-reset:i}
-.inc li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid rgba(140,22,44,.35);font-size:20px;line-height:1.45;color:var(--ink);counter-increment:i}
-.inc li:first-child{border-top:1px solid rgba(140,22,44,.35)}
-.inc li::before{content:counter(i,decimal-leading-zero);font:700 13px var(--mono);color:var(--wine);padding-top:6px}
-.nota{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:32px;align-items:center}
-@media (max-width:640px){.nota{grid-template-columns:1fr}}
-.nota blockquote{font:400 clamp(28px,3vw,40px)/1.15 var(--disp);color:var(--wine);text-transform:uppercase}
-.nota p{margin-top:16px;font-size:18px;color:var(--ink);max-width:44ch}
-.passos{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
-@media (max-width:640px){.passos{grid-template-columns:1fr}}
-.passos li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:26px 0;border-top:1px solid rgba(140,22,44,.35)}
-.passos b{font:400 44px/1 var(--disp);color:var(--orange)}
-.passos strong{display:block;font:500 20px/1.3 var(--sans);color:var(--black)}
-.passos span{display:block;margin-top:6px;color:var(--dark)}
-.caso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
-@media (max-width:900px){.caso{grid-template-columns:1fr}}
-.caso h3{font:400 clamp(30px,3.4vw,46px)/1.05 var(--disp);color:var(--wine);text-transform:uppercase}
-.caso p{margin-top:18px;font-size:18px;color:var(--ink);max-width:52ch}
-.faq{border-top:1px solid rgba(140,22,44,.35)}
-.faq details{border-bottom:1px solid rgba(140,22,44,.35)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:500 21px/1.35 var(--sans);color:var(--black)}
-.faq summary:hover{color:var(--wine)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:700 22px var(--mono);color:var(--wine);transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 26px;max-width:62ch;font-size:18px;color:var(--ink)}
-.leia{list-style:none;padding:0}
-.leia a{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(140,22,44,.35);text-decoration:none;color:var(--black);font:500 clamp(20px,2vw,26px)/1.3 var(--sans)}
-.leia li:last-child a{border-bottom:1px solid rgba(140,22,44,.35)}
-.leia a:hover{color:var(--wine)}
-.leia a .arr{font:700 16px var(--mono);color:var(--wine);transition:transform .35s var(--ease)}
-.leia a:hover .arr{transform:translateX(6px)}
-.fim{background:var(--wine);color:var(--pap)}
-.fim .wrap{padding-block:112px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:end}
-@media (max-width:900px){.fim .wrap{grid-template-columns:1fr;padding-block:80px}}
-.fim h2{font:400 clamp(44px,6vw,88px)/.95 var(--disp);color:var(--pap);text-transform:uppercase}
-.fim p.lead{margin-top:24px;color:var(--butter);font-size:20px}
-.fim .btn{margin-top:36px;background:var(--pap);color:var(--wine)}
-.fim .btn:hover{background:var(--rose)}
-.fim .outros{display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(248,244,209,.4);padding-top:20px}
-.fim .outros span{color:var(--rose)}
-.fim .outros a{color:var(--pap);text-decoration:none;font:500 20px/1.3 var(--sans)}
-.fim .outros a:hover{color:var(--yellow)}
+/* abertura: o título grande da bio, com uma foto no lugar dos bilhetes */
+.bs-abre{padding-block:clamp(28px,4vw,56px) clamp(64px,7vw,104px);overflow:clip}
+.bs-abre .wrap,.bs-duas .wrap{position:relative;z-index:1}
+.bs-abre .crumb{display:flex;gap:10px;color:var(--wine)}
+.bs-abre .crumb a{display:inline-block;padding:6px 0;margin:-6px 0;text-decoration:none}.bs-abre .crumb a:hover{text-decoration:underline}
+.bs-abre .tit-g{margin-top:clamp(24px,3vw,40px);line-height:1.06}
+.bs-abre .fin{font-size:28.4vw;margin-top:.09em;padding-top:.05em}
+.bs-abre .larga{display:none}
+.bs-abre .texto{margin-top:34px;font-size:clamp(18px,1.5vw,22px);line-height:1.42;color:var(--ink);max-width:40ch}
+.bs-abre .foto{position:relative;margin-top:56px;rotate:1.6deg}
+.bs-abre .foto img{width:100%;aspect-ratio:1;object-fit:cover;object-position:52% 50%;border-radius:18px}
+.bs-rota{display:none;left:0;top:0;width:100%;height:100%}
+.bs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:28px}
+.bs-acts .txl{padding:10px 0;font-size:18px}
+.bs-rumos{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:26px;color:var(--wine);font-size:13px}
+.bs-rumos li{display:flex;align-items:center;gap:12px}
+.bs-rumos .flor{width:14px;height:14px;color:var(--orange)}
+@media (max-width:380px){.bs-rumos{gap:6px 8px;font-size:12px;letter-spacing:.05em}.bs-rumos li{gap:8px}}
+@media (min-width:640px) and (max-width:1000px){.bs-abre .tit-g{font-size:9.6vw}.bs-abre .foto{max-width:560px}}
+@media (min-width:1001px){
+  .bs-abre .grade{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(40px,5vw,84px);align-items:center}
+  .bs-abre .tit-g{font-size:min(4.55vw,60px)}
+  .bs-abre .larga{display:flex}.bs-abre .estreita{display:none}
+  .bs-abre .fin{font-size:min(15.1vw,216px)}
+  .bs-abre .foto{margin-top:0}
+  .bs-rota{display:block}
+}
+
+/* para quem é */
+.bs-para{background:var(--lav)}
+.bs-fala{font:500 clamp(25px,2.7vw,40px)/1.2 var(--sans);letter-spacing:-.025em;color:var(--black);text-wrap:pretty}
+.bs-fala b{font-weight:500;color:var(--wine)}
+.bs-para .fios{margin-top:clamp(32px,3.6vw,52px)}
+.bs-para .fios>li{padding:17px 0;font-size:clamp(18px,1.4vw,20px);line-height:1.45;color:var(--ink)}
+.bs-fecho{margin-top:32px;max-width:36ch;font:500 clamp(21px,1.8vw,26px)/1.32 var(--sans);letter-spacing:-.015em;color:var(--wine)}
+.bs-nota{margin-top:24px;max-width:38ch;font-size:17px;line-height:1.5;color:var(--ink)}
+
+/* as duas opções */
+.bs-duas .topo{display:grid;gap:22px;max-width:900px}
+.bs-duas .par{position:relative;display:grid;gap:26px;margin-top:clamp(40px,5vw,72px)}
+.bs-duas .bil{display:grid}
+.bs-duas .bil-yellow{--f:var(--yellow)}
+.bs-duas .bil h3{font:400 clamp(46px,5.4vw,80px)/.95 var(--disp);text-transform:uppercase}
+.bs-duas .bil .tx{padding-bottom:clamp(30px,3.4vw,48px)}
+.bs-duas .bil .tx .sub{margin-top:10px;max-width:26ch;font:500 clamp(21px,1.9vw,27px)/1.25 var(--sans);letter-spacing:-.015em;color:var(--wine)}
+.bs-duas .bs-fecho{margin-top:clamp(40px,4.4vw,64px);max-width:44ch}
+@media (min-width:860px){
+  .bs-duas .par{grid-template-columns:1fr 1fr;gap:22px}
+  .bs-duas .bil:first-child{rotate:-1.3deg}
+  .bs-duas .bil:last-child{rotate:1.1deg;translate:0 22px}
+  .bs-duas .bs-fecho{padding-top:22px}
+}
+@media (hover:hover) and (min-width:860px){.bs-duas .bil:hover{rotate:0deg}}
+
+/* comparação: tabela no computador, uma lista por opção no celular */
+.bs-comp{background:var(--butter)}
+.bs-etq{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:99px;background:var(--b);color:var(--wine);font:500 21px/1 var(--sans);letter-spacing:-.01em}
+.bs-tab{width:100%;margin-top:clamp(32px,4vw,56px);border-collapse:collapse;table-layout:fixed;text-align:left}
+.bs-tab th,.bs-tab td{padding:20px 28px 20px 0;vertical-align:top;border-bottom:1px solid rgba(140,22,44,.35);font-size:19px;line-height:1.4;color:var(--black)}
+.bs-tab thead th{padding-bottom:22px;font-weight:400}
+.bs-tab thead td{width:26%}
+.bs-tab tbody th{font:500 17px/1.55 var(--sans);color:var(--wine)}
+.bs-tab .nao,.bs-list .nao{color:var(--dark);font-size:17px}
+.bs-list{display:none}
+.bs-list dl{margin-top:16px}
+.bs-list dl>div{padding:14px 0;border-top:1px solid rgba(140,22,44,.35)}
+.bs-list dl>div:last-child{border-bottom:1px solid rgba(140,22,44,.35)}
+.bs-list dt{font:500 15px/1.4 var(--sans);color:var(--wine)}
+.bs-list dd{margin-top:2px;font-size:18px;line-height:1.4;color:var(--black)}
+@media (max-width:760px){.bs-tab{display:none}.bs-list{display:grid;gap:48px;margin-top:36px}}
+.bs-fora{display:grid;gap:12px 28px;margin-top:clamp(40px,4.4vw,64px)}
+.bs-fora h3{font:500 21px/1.3 var(--sans);letter-spacing:-.01em;color:var(--wine)}
+.bs-fora p{max-width:62ch;font-size:18px;line-height:1.55;color:var(--ink)}
+@media (min-width:761px){.bs-fora{grid-template-columns:minmax(0,26%) minmax(0,1fr);gap:0}}
+
+/* o case */
+.bs-caso{background:var(--lav)}
+.bs-caso .grade{display:grid;gap:clamp(36px,5vw,84px);align-items:center}
+@media (min-width:901px){.bs-caso .grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bs-caso h3{margin-top:22px;font:500 clamp(25px,2.4vw,36px)/1.15 var(--sans);letter-spacing:-.025em;color:var(--black)}
+.bs-caso .corpo{margin-top:16px}
+.bs-caso .nota{margin-top:16px;max-width:46ch;font-size:16px;line-height:1.5;color:var(--dark)}
+.bs-caso .txl{display:inline-block;margin-top:18px;padding:10px 0;font-size:19px}
+.bs-caso figure{rotate:-1.2deg}
+.bs-caso img{width:100%;border-radius:18px}
+.bs-caso figcaption{padding-top:14px;color:var(--wine)}
+
+.bs-ler{margin-top:clamp(48px,5vw,72px)}
+.bs-ler h3{color:var(--wine)}
+.bs-ler .fios{margin-top:14px}
+.bs-ler a{display:block;padding:20px 0;color:var(--black);text-decoration:none;font:500 clamp(19px,1.6vw,23px)/1.3 var(--sans);letter-spacing:-.01em}
+.bs-ler a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.bs-fim{padding-top:0}
+.bs-fim .pos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;margin-top:38px;font-size:18px;color:var(--ink)}
+.bs-fim .pos .txl{display:inline-block;padding:8px 0}
 </style>
+<Simbolos />
 <main id="conteudo">
-<section class="hero-ed"><div class="wrap">
-  <div data-reveal>
-    <p class="crumb mono"><a href="/#servicos">Serviços</a><span>/</span><span>Brand Strategy &amp; Identity</span></p>
-    <h1>Sua marca precisa representar <em>o negócio que você construiu.</em></h1>
-    <p class="f">Estratégia e identidade para empresas que cresceram, amadureceram e precisam de uma marca que comunique melhor seu valor.</p>
-    <p class="tags mono">Estratégia de marca · Identidade visual · Identidade verbal</p>
-    <p class="acts"><a class="btn" href="/#contato" data-svc="Brand Strategy &amp; Identity">Vamos conversar <span class="arr">→</span></a><a class="link" href="https://wa.me/5531995448017?text=Oi%2C%20Helen%21%20Vim%20pela%20p%C3%A1gina%20de%20identidade%20visual%20da%20Hellou." target="_blank" rel="noopener">Chamar no WhatsApp <span class="arr">→</span></a></p>
+<section class="bs-abre">
+<svg class="rota bs-rota" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true"><path d="M1440 70C1330 10 1180 20 1090 170M1320 590C1450 690 1390 800 1180 800S700 770 480 815 120 835 0 780"/></svg>
+<div class="wrap">
+  <p class="crumb mono"><a href="/#servicos">Serviços</a><span aria-hidden="true">/</span><span>Brand Strategy &amp; Identity</span></p>
+  <h1 class="sr">Sua marca precisa representar o negócio que você construiu.</h1>
+  <div class="grade">
+    <div>
+      <div class="tit-g" aria-hidden="true">
+        <span class="l larga">Sua marca precisa</span>
+        <span class="l larga">representar</span>
+        <span class="l larga">o negócio que você</span>
+        <span class="l estreita">Sua marca</span>
+        <span class="l estreita">precisa</span>
+        <span class="l estreita">representar</span>
+        <span class="l estreita">o negócio</span>
+        <span class="l estreita">que você</span>
+        <span class="fin">construiu.</span>
+      </div>
+      <p class="texto">Construção, organização ou reposicionamento de marca para empresas que cresceram, amadureceram e querem ser vistas pelo que são hoje.</p>
+      <ul class="bs-rumos mono">{['Construir', 'Organizar', 'Reposicionar'].map((t, i) => <li>{i > 0 && <svg class="flor" aria-hidden="true"><use href="#flor"/></svg>}{t}</li>)}</ul>
+      <p class="bs-acts"><a class="acao" href="/#contato" data-svc={SERVICO}>Vamos conversar<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></a><a class="txl" href={WHATSAPP} target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+    </div>
+    <div class="foto"><img src="/img/banner-identidade.webp" width="1199" height="898" alt="Mão com anéis dourados usando um notebook sobre um sofá de veludo amarelo" fetchpriority="high"></div>
   </div>
-  <div data-reveal><div class="cap-sel"><figure class="pola" style="--r:-2deg"><img src="/img/divina/caixa.jpg" width="1400" height="1400" alt="Caixa, papel de seda, fita e cartão com a marca Divina" fetchpriority="high"><figcaption class="mono">Divina Semijoias Católicas · identidade e embalagem</figcaption></figure><img class="selo spin" src="/img/selo-hellou.svg" width="92" height="92" alt="" aria-hidden="true"></div></div>
 </div></section>
-<section class="row-ed" style="background:var(--off)"><div class="wrap"><div class="lbl-wrap" data-reveal><h2 class="lbl mono"><b>01</b> <span>Para quem é</span></h2></div><div data-reveal><p class="pull">Sua empresa mudou. Talvez tenha ampliado os serviços, conquistado novos clientes ou alcançado um posicionamento diferente. <mark>Mas será que a marca acompanhou essa evolução?</mark></p><ul class="cen"><li>Você está construindo uma marca do zero e quer começar com uma base estratégica.</li><li>A identidade atual não representa mais o nível do negócio.</li><li>Fica difícil explicar o que diferencia a sua empresa das outras.</li><li>A comunicação visual e verbal está desorganizada, cada canal de um jeito.</li><li>Você quer profissionalizar a forma como a marca é percebida.</li></ul><p class="lead" style="margin-top:24px;color:var(--dark)">Atendemos empresas de todo o Brasil, com as conversas por vídeo.</p></div></div></section>
-<section class="row-ed" style="background:var(--off)"><div class="wrap"><div class="lbl-wrap" data-reveal><h2 class="lbl mono"><b>02</b> <span>O que vamos construir</span></h2></div><div data-reveal><p class="pull">Estratégia de marca e identidade visual são trabalhos diferentes, <mark>e um depende do outro.</mark></p><p class="lead" style="margin-top:24px;color:var(--dark)">A estratégia define o que a marca precisa dizer, para quem e por que ela é a escolha certa. A identidade dá forma a essas decisões, no visual e na linguagem. Por isso, na Hellou, a parte visual é a última a nascer.</p><div class="frentes"><div><p class="mono">01 / Diagnóstico e estratégia</p><h3>O que a marca precisa dizer</h3><p>Entendimento do negócio, do cenário competitivo e do público. Daqui saem a proposta de valor, o posicionamento e os diferenciais.</p></div><div><p class="mono">02 / Personalidade e linguagem</p><h3>Como a marca fala</h3><p>Personalidade, atributos, tom de voz, mensagens-chave e o direcionamento verbal para falar com consistência em qualquer canal.</p></div><div><p class="mono">03 / Identidade visual</p><h3>Como a marca se apresenta</h3><p>Logotipo e símbolo, tipografia, cores, elementos gráficos e o sistema visual que une tudo.</p></div><div><p class="mono">04 / Sistema e aplicação</p><h3>Como a marca se mantém</h3><p>Guia de marca, diretrizes de uso e as aplicações prioritárias definidas no escopo.</p></div></div></div></div></section>
-<section class="row-ed" style="background:var(--off)"><div class="wrap"><div class="lbl-wrap" data-reveal><h2 class="lbl mono"><b>03</b> <span>O que você recebe</span></h2></div><div data-reveal><ol class="inc"><li>Documento de estratégia e posicionamento</li><li>Diretrizes de personalidade e identidade verbal</li><li>Arquivos da identidade visual, organizados para cada uso</li><li>Sistema de cores, tipografia e elementos gráficos</li><li>Guia de aplicação da marca</li><li>Aplicações previstas na proposta aprovada</li></ol><p class="obs">Papelaria, embalagens, peças para redes sociais e site não entram em todo projeto: fazem parte do escopo quando estão previstos na proposta. O site, quando fizer sentido, é desenvolvido no <a href="/site-para-pequenas-empresas">Digital Experience</a>, contratado à parte.</p></div></div></section>
-<section class="row-ed" style="background:var(--pap)"><div class="wrap"><div class="lbl-wrap" data-reveal><h2 class="lbl mono"><b>04</b> <span>Como funciona</span></h2></div><div data-reveal><ol class="passos"><li><b>1</b><div><strong>Imersão</strong><span>História, modelo de negócio, objetivos e o momento da empresa.</span></div></li><li><b>2</b><div><strong>Diagnóstico</strong><span>O que funciona, o que atrapalha e onde estão as oportunidades.</span></div></li><li><b>3</b><div><strong>Estratégia</strong><span>Quem a marca quer alcançar, por que escolheriam você e como se apresentar.</span></div></li><li><b>4</b><div><strong>Direção criativa</strong><span>Até dois caminhos visuais e verbais, os dois justificados pela estratégia.</span></div></li><li><b>5</b><div><strong>Identidade</strong><span>O sistema completo, com guia de uso feito para ser usado.</span></div></li><li><b>6</b><div><strong>Aplicação e entrega</strong><span>A marca aplicada nos pontos de contato previstos no escopo, com os arquivos finais prontos para o dia a dia.</span></div></li></ol></div></div></section>
-<section class="row-ed" style="background:var(--off)"><div class="wrap"><div class="lbl-wrap" data-reveal><h2 class="lbl mono"><b>05</b> <span>Um projeto de verdade</span></h2></div><div data-reveal><div class="caso"><div><p class="mono kicker">Case · Divina Semijoias Católicas</p><h3 style="margin-top:14px">Bonita, mas parecida com todas</h3><p>A Divina Semijoias Católicas tinha um logo feito às pressas: coroa, folhas, estrelas e três estilos de letra disputando a atenção, e quase nada se lia no perfil do Instagram. O diagnóstico veio antes do desenho, e a marca nova ganhou um símbolo só, que se lê do perfil ao letreiro.</p><p style="margin-top:24px"><a class="link" href="/projetos/divina">Ver o case completo <span class="arr">→</span></a></p></div><figure class="pola" style="--r:-1.5deg"><img src="/img/divina/construcao.jpg" width="1400" height="881" alt="Construção do símbolo da Divina: letra A como manto e coroa de 12 estrelas" loading="lazy"><figcaption class="mono">O símbolo da Divina em construção</figcaption></figure></div></div></div></section>
-<section class="row-ed" style="background:var(--off)"><div class="wrap"><div class="lbl-wrap" data-reveal><h2 class="lbl mono"><b>06</b> <span>Perguntas frequentes</span></h2></div><div data-reveal><div class="faq"><details><summary>Vocês fazem marca do zero ou reposicionamento?</summary><p>Os dois. Numa marca nova, a estratégia ajuda a começar com clareza sobre público, posicionamento e diferenciais. Num reposicionamento, o diagnóstico mostra o que da marca atual ainda funciona e o que precisa mudar para acompanhar a nova fase do negócio.</p></details><details><summary>Já tenho uma identidade visual. Preciso refazer tudo?</summary><p>Não necessariamente. O diagnóstico começa pelo que já existe. Às vezes a marca precisa de ajustes, de uma linguagem mais clara e de um sistema mais organizado, não de um logotipo novo. Quando a mudança precisa ser maior, explicamos o porquê antes de propor.</p></details><details><summary>Posso contratar só a identidade visual?</summary><p>A identidade visual da Hellou sempre parte de uma base estratégica, porque é ela que orienta as escolhas de forma, cor e linguagem. O tamanho dessa etapa se ajusta ao momento do negócio, mas um logotipo desenhado sem esse entendimento resolve pouco.</p></details><details><summary>O site está incluído?</summary><p>Não. O Brand Strategy &amp; Identity entrega a estratégia e a identidade da marca. O site é desenvolvido no Digital Experience, um serviço contratado à parte.</p></details><details><summary>Posso fazer o site depois?</summary><p>Pode. A marca é entregue com guia e arquivos prontos para orientar o site, seja com a Hellou, no Digital Experience, seja com outro profissional. Se fizer sentido contratar os dois serviços, planejamos as etapas juntas.</p></details><details><summary>Quanto tempo leva um projeto?</summary><p>Depende do tamanho da mudança, mas a conta é em semanas, não em meses. Na proposta você recebe o cronograma etapa por etapa, com as datas das nossas conversas e das entregas. Sem prazo surpresa no meio do caminho.</p></details><details><summary>Vou poder escolher entre opções?</summary><p>Vai. Na direção criativa apresentamos até dois caminhos, visuais e verbais, cada um com o porquê por trás. A escolha é sua, com a nossa opinião junto.</p></details></div><p class="mono kicker" style="margin:56px 0 8px">Para ler antes de decidir · The Growth Edit</p><ul class="leia"><li><a href="/blog/como-saber-se-sua-identidade-visual-ainda-representa-seu-negocio">Como saber se sua identidade visual ainda representa seu negócio<span class="arr">→</span></a></li><li><a href="/blog/branding-nao-comeca-pelo-logotipo">Branding não começa pelo logotipo<span class="arr">→</span></a></li></ul></div></div></section>
-<section class="fim"><div class="wrap">
-  <div data-reveal><h2>Sua marca ainda está na versão do primeiro passo?</h2><p class="lead">Me conta como ela está hoje e onde o negócio quer chegar.</p><a class="btn" href="/#contato" data-svc="Brand Strategy &amp; Identity">Vamos conversar <span class="arr">→</span></a></div>
-  <div class="outros mono" data-reveal><span>Outro serviço</span><a href="/site-para-pequenas-empresas">Digital Experience: sites estratégicos →</a></div>
+
+<section class="bs-para faixa"><div class="wrap dois">
+  <div class="gruda"><h2>Para quem é</h2><p class="bs-nota">Atendemos empresas de todo o Brasil.</p></div>
+  <div>
+    <p class="bs-fala">Sua empresa mudou. Talvez tenha ampliado os serviços, conquistado novos clientes ou alcançado um posicionamento diferente. <b>Mas será que a marca acompanhou essa evolução?</b></p>
+    <ul class="fios">{PARA.map((t) => <li>{t}</li>)}</ul>
+    <p class="bs-fecho">Nem toda marca precisa recomeçar. Às vezes, o trabalho é organizar o que já funciona e mudar só o que ficou para trás.</p>
+  </div>
+</div></section>
+
+<section class="bs-duas faixa">
+<svg class="rota bs-rota" viewBox="0 0 1440 1050" preserveAspectRatio="none" aria-hidden="true"><path d="M1440 120C1260 50 1030 110 1060 420"/></svg>
+<div class="wrap">
+  <div class="topo">
+    <h2>Duas formas de construir</h2>
+    <p class="corpo">Antes de desenhar, a gente entende o negócio. Isso vale para as duas opções. O que muda é quanto caminho existe entre essa conversa e a identidade.</p>
+  </div>
+  <div class="par">
+    <Bilhete esq="Opção 1" dir="Brand Strategy & Identity" cor="lav">
+      <h3>Essencial</h3>
+      <p class="sub">Dar forma ao que já está claro</p>
+      <p>Uma imersão e, em seguida, o desenvolvimento visual. Indicada quando você já sabe para quem vende e o que quer transmitir, e falta uma identidade à altura.</p>
+    </Bilhete>
+    <Bilhete esq="Opção 2" dir="Brand Strategy & Identity" cor="yellow">
+      <h3>Completa</h3>
+      <p class="sub">Pensar a marca antes de redesenhar</p>
+      <p>Depois da imersão, estudamos o cenário em que a marca disputa atenção, registramos o que foi descoberto e definimos o posicionamento e a direção criativa. Só então vem o sistema visual. Indicada quando há mais em jogo: uma mudança de fase, um reposicionamento ou um mercado em que todo mundo se parece.</p>
+    </Bilhete>
+  </div>
+  <p class="bs-fecho">Você não precisa chegar sabendo qual é a sua. A proposta traz as duas, lado a lado.</p>
+</div></section>
+
+<section class="bs-comp faixa"><div class="wrap">
+  <h2 id="entrega">O que cada opção entrega</h2>
+  <table class="bs-tab" aria-labelledby="entrega">
+    <thead><tr><td></td>{OPCOES.map((o) => <th scope="col"><span class="bs-etq" style={`--b:var(--${o.cor})`}>{o.nome}</span></th>)}</tr></thead>
+    <tbody>{ENTREGA.map((l) => <tr><th scope="row">{l[0]}</th>{OPCOES.map((o) => <td class:list={[{nao: l[o.col] === NAO}]}>{l[o.col]}</td>)}</tr>)}</tbody>
+  </table>
+  <div class="bs-list">{OPCOES.map((o) => <div><h3 class="bs-etq" style={`--b:var(--${o.cor})`}>{o.nome}</h3><dl>{ENTREGA.map((l) => <div><dt>{l[0]}</dt><dd class:list={[{nao: l[o.col] === NAO}]}>{l[o.col]}</dd></div>)}</dl></div>)}</div>
+  <div class="bs-fora"><h3>O que não vem junto</h3><p>Site, papelaria, embalagens, peças para redes sociais, criação de nome, produção de textos e registro de marca não estão incluídos. O que o projeto pedir além disso é conversado antes, e só entra se estiver escrito na proposta.</p></div>
+</div></section>
+
+<section class="faixa"><div class="wrap dois">
+  <div class="gruda"><h2>Como funciona</h2><p class="bs-nota">Cada etapa termina com uma apresentação e a sua aprovação. Quem conversa com você no começo é quem conduz o projeto até a entrega: Helen Louise, fundadora da Hellou.</p></div>
+  <ol class="passos-d">{PASSOS.map(([t, d]) => <li><div><strong>{t}</strong><span>{d}</span></div></li>)}</ol>
+</div></section>
+
+<section class="bs-caso faixa"><div class="wrap grade">
+  <div>
+    <h2>A marca na prática</h2>
+    <h3>Um símbolo só, do perfil à embalagem</h3>
+    <p class="corpo">O símbolo da Divina Semijoias Católicas une o manto de Maria e a coroa de 12 estrelas em uma letra A. A mesma marca funciona no tamanho do perfil do Instagram e veste caixa, sacola, papel de seda e cartão.</p>
+    <p class="nota">A embalagem fez parte deste projeto e não está incluída nas duas opções.</p>
+    <a class="txl" href="/projetos/divina">Ver o case completo</a>
+  </div>
+  <figure><img src="/img/divina/caixa.jpg" width="1400" height="1400" alt="Caixa, papel de seda, fita e cartão com a marca Divina" loading="lazy"><figcaption class="mono">Divina Semijoias Católicas · identidade e embalagem</figcaption></figure>
+</div></section>
+
+<section class="faixa"><div class="wrap dois">
+  <h2 class="gruda">Perguntas frequentes</h2>
+  <div>
+    <div class="faq-d">{PERGUNTAS.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}</div>
+    <div class="bs-ler"><h3 class="mono">Para ler antes de decidir · The Growth Edit</h3><ul class="fios">{LEITURAS.map(([u, t]) => <li><a href={u}>{t}</a></li>)}</ul></div>
+  </div>
+</div></section>
+
+<section class="bd-fim bs-fim faixa"><div class="wrap">
+  <Bilhete esq="Brand Strategy & Identity" dir="Manda um alô" cor="vinho" href="/#contato" acao="Vamos conversar" svc={SERVICO}>
+    <h2>O negócio cresceu. <br>E a marca?</h2>
+    <div><p>Me conta como ela está hoje e onde o negócio quer chegar. A primeira conversa é direto comigo.</p></div>
+  </Bilhete>
+  <p class="pos"><a class="txl" href={WHATSAPP} target="_blank" rel="noopener">Chamar no WhatsApp</a><span>Outro serviço: <a class="txl" href="/site-para-pequenas-empresas">Digital Experience: sites estratégicos</a></span></p>
 </div></section>
 </main>
 </BaseLayout>
