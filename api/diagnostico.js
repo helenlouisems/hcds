@@ -6,6 +6,12 @@ import {relatorioHTML, relatorioTexto, leadHTML} from './_relatorio.js';
 
 export const config = {maxDuration: 300};
 
+// PAUSA (decisão de 30/12/2026): a versão automática fica parada até a orientação sobre tratamento de dados.
+// Os pedidos da página vão para o WhatsApp e não passam por aqui.
+// Com true, todo POST é recusado antes de ler o corpo, e nada chama a Anthropic nem a Resend. É fixo no código de
+// propósito: reativar exige uma alteração revisada e autorização expressa. Ver docs/migracao-astro.md.
+const SUSPENSO = true;
+
 const DE = 'Hellou <contato@hcdstudio.com.br>';
 const COPIA = process.env.HELLOU_EMAIL || 'contato@hcdstudio.com.br';
 const MODELO = process.env.DIAG_MODEL || 'claude-sonnet-5-5';
@@ -118,6 +124,7 @@ async function email(msg) {
 }
 
 async function processa(p) {
+  if (SUSPENSO) return; // segunda trava: sem IA e sem e-mail durante a pausa
   try {
     const rel = await claude(p);
     const html = relatorioHTML(rel, p);
@@ -136,6 +143,7 @@ async function processa(p) {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ok: false}); }
+  if (SUSPENSO) return res.status(503).json({ok: false, erro: 'suspenso'}); // não lê, não registra e não encaminha o pedido
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   if (body?.empresa_site) return res.status(200).json({ok: true}); // robô

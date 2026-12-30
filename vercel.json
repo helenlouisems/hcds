@@ -152,12 +152,12 @@
     },
     {
       "source": "/briefing",
-      "destination": "https://tally.so/r/2j4XjM",
+      "destination": "/brand-diagnosis",
       "permanent": false
     },
     {
       "source": "/briefing/:path*",
-      "destination": "https://tally.so/r/2j4XjM",
+      "destination": "/brand-diagnosis",
       "permanent": false
     }
   ],

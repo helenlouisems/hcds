@@ -1,0 +1,38 @@
+---
+// Formulário de interesse do Brand Diagnosis, PRONTO E FORA DO AR (decisão de 30/12/2026). Nenhuma página importa este
+// arquivo, então ele não entra no build e não coleta nada. Só pode entrar em /brand-diagnosis depois da orientação
+// profissional sobre dados, com autorização expressa. Falta, antes disso: o aviso ou a autorização que a orientação pedir,
+// o endereço que recebe o contato (destino) e o e-mail comprovado. Sem destino, o botão fica desativado.
+// De propósito, não pergunta orçamento, disponibilidade para contratar nem detalhes profundos da marca.
+interface Props { destino?: string }
+const {destino} = Astro.props;
+---
+<div class="ped" id="form-interesse">
+  <p class="cab mono"><span>Brand Diagnosis</span><svg class="flor" aria-hidden="true"><use href="#flor"/></svg><span>Interesse</span></p>
+  <form class="unico" action={destino} method="post" novalidate data-clarity-mask="true">
+    <div class="campos">
+      <label><span>Seu nome</span><input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label><span>Nome da empresa ou marca</span><input name="empresa" autocomplete="organization" maxlength="100" required></label>
+      <label><span>Site ou Instagram da marca <small>(opcional)</small></span><input name="canal" maxlength="150"></label>
+      <label class="full"><span>O que fez você buscar um diagnóstico para sua marca?</span><textarea name="motivo" rows="4" maxlength="800" required></textarea></label>
+    </div>
+    <p class="msg" role="alert"></p>
+    <div class="pe"><button class="acao" type="submit" disabled={!destino}>Enviar interesse<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></button></div>
+  </form>
+  <div class="feito" data-clarity-mask="true" hidden><p tabindex="-1">Recebemos seu contato. Vamos analisar as informações e retornar pelo e-mail indicado.</p></div>
+</div>
+<script is:inline>
+(function(){
+  var c=document.getElementById('form-interesse'),f=c.querySelector('form'),m=c.querySelector('.msg'),b=f.querySelector('[type=submit]'),ok=c.querySelector('.feito');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var x=[].slice.call(f.elements).find(function(i){return i.required&&!i.value.trim()||i.type==='email'&&!i.checkValidity()});
+    if(x){m.textContent=x.type==='email'?'Confere o e-mail? É por ele que vamos responder.':'Faltou preencher: '+x.parentNode.querySelector('span').textContent;x.focus();return}
+    m.textContent='';b.disabled=true;
+    /* a confirmação só aparece quando o servidor confirma que recebeu */
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+      .then(function(r){if(!r.ok)throw r;f.hidden=true;ok.hidden=false;ok.firstChild.focus()})
+      .catch(function(){m.textContent='Não conseguimos enviar agora. Escreva para contato@hcdstudio.com.br.'})
+      .finally(function(){b.disabled=false})});
+})();
+</script>

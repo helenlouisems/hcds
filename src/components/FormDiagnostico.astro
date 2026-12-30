@@ -1,0 +1,85 @@
+---
+// Formulário do Mini Diagnóstico, em três etapas (decisão de 30/12/2026: o pedido vai para o WhatsApp).
+// Nada passa pelo servidor nem pela IA: o texto é montado no navegador e aberto no WhatsApp, e só chega à Hellou
+// quando a pessoa toca em enviar. O WhatsApp abre por window.open, e não por um link: assim o endereço, que leva
+// nome e e-mail, não entra na medição de cliques. A versão que chamava /api/diagnostico está no Git (9d419f0).
+const SEGMENTOS = ['Alimentação', 'Beleza e estética', 'Moda', 'Saúde e bem-estar', 'Casa e decoração', 'Serviços', 'Educação', 'Varejo', 'Outro'];
+const DESAFIOS = ['Atrair mais clientes', 'Passar mais confiança', 'Me diferenciar', 'Vender mais on-line', 'Organizar a marca', 'Ainda não sei'];
+---
+<div class="ped" id="pedir">
+  <p class="cab mono"><span>Peça o seu</span><svg class="flor" aria-hidden="true"><use href="#flor"/></svg><span><span id="p-n">1</span> / 3</span></p>
+  <div class="barra" aria-hidden="true"><i id="p-barra"></i></div>
+  <form id="form-diag" novalidate data-clarity-mask="true">
+    <fieldset class="passo on" aria-labelledby="p1">
+      <h2 id="p1" tabindex="-1">Primeiro, você</h2><p class="sub">Para quem a gente manda o relatório.</p>
+      <div class="campos">
+        <label><span>Seu nome</span><input name="nome" autocomplete="given-name" maxlength="80" required></label>
+        <label><span>E-mail <small>(o relatório chega aqui)</small></span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      </div>
+    </fieldset>
+    <fieldset class="passo" aria-labelledby="p2">
+      <h2 id="p2" tabindex="-1">Agora, o negócio</h2><p class="sub">Site ou Instagram: precisamos de pelo menos um para ler.</p>
+      <div class="campos">
+        <label><span>Nome do negócio</span><input name="negocio" autocomplete="organization" maxlength="100" required></label>
+        <label><span>Cidade</span><input name="cidade" autocomplete="address-level2" placeholder="Belo Horizonte, MG" maxlength="80" required></label>
+        <label><span>Site <small>(se tiver)</small></span><input name="site" inputmode="url" placeholder="seunegocio.com.br" maxlength="150"></label>
+        <label><span>Instagram</span><input name="instagram" placeholder="@seunegocio" maxlength="60"></label>
+      </div>
+      <p class="rot" id="r-seg">Segmento</p>
+      <div class="opcoes" role="radiogroup" aria-labelledby="r-seg">{SEGMENTOS.map((s) => <label><input type="radio" name="segmento" value={s} /><span>{s}</span></label>)}</div>
+    </fieldset>
+    <fieldset class="passo" aria-labelledby="p3">
+      <h2 id="p3" tabindex="-1">Por último, o desafio</h2><p class="sub">É isso que guia o que a gente olha primeiro.</p>
+      <p class="rot" id="r-des">Maior desafio hoje</p>
+      <div class="opcoes" role="radiogroup" aria-labelledby="r-des">{DESAFIOS.map((s) => <label><input type="radio" name="desafio" value={s} /><span>{s}</span></label>)}</div>
+      <div class="campos">
+        <label class="full"><span>Concorrentes que você conhece <small>(opcional, até 3)</small></span><textarea name="concorrentes" rows="2" maxlength="250" placeholder="Nome ou @ de quem disputa cliente com você"></textarea></label>
+        <label class="ck full"><input type="checkbox" name="consentimento"><span>Autorizo a Hellou a usar estes dados para gerar e enviar o meu mini diagnóstico e a entrar em contato sobre ele. Nada de spam. <a class="txl" href="/privacidade">Política de privacidade</a>.</span></label>
+      </div>
+    </fieldset>
+    <p class="msg" id="diag-msg" role="alert"></p>
+    <div class="pe"><button class="voltar" type="button" id="p-voltar" hidden>Voltar</button><button class="acao" type="submit"><span id="p-seguir">Continuar</span><span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></button></div>
+  </form>
+  <div class="feito" id="diag-feito" data-clarity-mask="true" hidden>
+    <h2 id="feito-h" tabindex="-1">Falta só enviar</h2>
+    <p id="feito-t">O seu pedido abriu no WhatsApp com o texto pronto. Toque em enviar por lá para ele chegar até a gente.</p>
+    <div class="pe"><button class="voltar" type="button" id="p-rever">Rever</button><button class="acao" type="button" id="p-abrir">Abrir o WhatsApp<span class="seta" aria-hidden="true"><svg><use href="#seta"/></svg></span></button></div>
+  </div>
+</div>
+<noscript><p class="corpo">Para pedir o seu, chame a Hellou no WhatsApp: (31) 99544-8017.</p></noscript>
+<script is:inline>
+(function(){
+  var f=document.getElementById('form-diag'),ps=[].slice.call(f.querySelectorAll('.passo')),i=0;
+  var $=function(id){return document.getElementById(id)};
+  var seguir=$('p-seguir'),voltar=$('p-voltar'),m=$('diag-msg'),feito=$('diag-feito'),inicio=false,lead=false;
+  function v(n){return(f.elements[n].value||'').trim()}
+  function mark(n,d){if(window.hcMark)hcMark(n,d)}
+  function mostra(n){ps.forEach(function(p,k){p.classList.toggle('on',k===n)});i=n;$('p-n').textContent=n+1;$('p-barra').style.width=((n+1)/3*100)+'%';
+    voltar.hidden=n===0;seguir.textContent=n===2?'Pedir pelo WhatsApp':'Continuar';m.textContent='';ps[n].querySelector('h2').focus({preventScroll:true});
+    var c=$('pedir');if(c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})}
+  /* devolve [campo, mensagem] do primeiro problema da etapa */
+  function falta(n){
+    if(n===0){if(!v('nome'))return['nome','Como podemos te chamar?'];if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return['email','Confere o e-mail? É para lá que o relatório vai.']}
+    if(n===1){if(!v('negocio'))return['negocio','Faltou o nome do negócio.'];if(!v('cidade'))return['cidade','Faltou a cidade.'];if(!v('site')&&!v('instagram'))return['site','Coloque o site ou o Instagram, para a gente ter o que ler.'];if(!v('segmento'))return['segmento','Escolha o segmento que mais combina.']}
+    if(n===2){if(!v('desafio'))return['desafio','Escolha o maior desafio de hoje.'];if(!f.consentimento.checked)return['consentimento','Para pedir, marque a autorização.']}
+    return null}
+  function texto(){
+    return['Oi, Helen! Quero o meu Mini Diagnóstico.',''].concat([['Nome','nome'],['E-mail','email'],['Negócio','negocio'],['Cidade','cidade'],['Segmento','segmento'],['Site','site'],['Instagram','instagram'],['Maior desafio','desafio'],['Concorrentes','concorrentes']]
+      .filter(function(c){return v(c[1])}).map(function(c){return c[0]+': '+v(c[1]).replace(/\s+/g,' ')})).join('\n')}
+  function abre(){
+    var u='https://wa.me/5531995448017?text='+encodeURIComponent(texto()),w=window.open(u,'_blank');
+    if(w){try{w.opener=null}catch(_){}}else location.href=u} /* navegador que bloqueia nova aba: abre na mesma */
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var x=falta(i);if(x){m.textContent=x[1];var c=f.elements[x[0]];(c.length&&!c.tagName?c[0]:c).focus();return}
+    if(!inicio){inicio=true;mark('diagnostico_inicio',{})}
+    if(i<2){mostra(i+1);mark('diagnostico_passo',{passo:i+1});return}
+    m.textContent='';
+    /* os mesmos eventos do formulário anterior, uma vez por página e sem dados pessoais: contam formulário completo, não mensagem enviada */
+    if(!lead){lead=true;mark('generate_lead',{origem:'diagnostico',segmento:v('segmento')});
+      try{if(window.hcConsent&&hcConsent.permitido('marketing')&&typeof window.fbq==='function')fbq('track','Lead')}catch(_){}}
+    abre();f.hidden=true;feito.hidden=false;$('feito-h').focus({preventScroll:true})});
+  voltar.addEventListener('click',function(){if(i>0)mostra(i-1)});
+  $('p-rever').addEventListener('click',function(){feito.hidden=true;f.hidden=false;mostra(0)});
+  $('p-abrir').addEventListener('click',abre);
+})();
+</script>
